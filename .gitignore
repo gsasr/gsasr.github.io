@@ -8,5 +8,6 @@
 /evidence/browser/
 /evidence/lighthouse*/
 /evidence/public/
+/evidence/*.bundle
 **/__pycache__/
 /.env*

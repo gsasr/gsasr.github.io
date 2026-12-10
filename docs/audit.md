@@ -6,6 +6,8 @@
 
 A raiz [gsasr.github.io](https://gsasr.github.io/) retornou HTTP 404, assim como a consulta pública ao repositório homônimo. A consulta anônima não revela se o nome está reservado. As quatro demos abaixo retornaram HTTP 200. O [perfil público](https://github.com/gsasr) apresenta liderança de RH, ValoraLab e IA aplicada, com banner próprio, conteúdo bilíngue e transparência sobre o modo de execução. No recorte observado, faltavam um destino central e destaque para o Copilot. Os fixados visíveis eram Onboarding, DIO Agent na Prática, Nora e Voice.
 
+O título e a descrição públicos do LinkedIn confirmam a associação de Gabriel à ValoraLab e a atuação sênior em liderança de RH. A síntese da vitrine usa esses elementos e a função de fundador indicada no GitHub. [LinkedIn público](https://www.linkedin.com/in/gabrielsantarosa/)
+
 | Aplicação | Primeira impressão e evidência | Atrito de navegação |
 | --- | --- | --- |
 | [Copilot](https://gsasr.github.io/people-analytics-ai-copilot/) | Painel executivo, exploração, consultas e simulação. Avaliação compara regras e classificação local. | O painel exige entender recorte e abas. A página do GitHub em cache indicou repositório vazio, mas a árvore e os arquivos públicos responderam. |
@@ -30,7 +32,7 @@ A Fase 5 dá contexto e ações nos primeiros 30 segundos, coloca o Copilot prim
 
 ## Benchmark público
 
-Inspeção editorial das páginas públicas. As observações sobre telas pequenas são heurísticas de layout e volume de leitura. Os caminhos de conversão são chamadas observáveis, sem acesso a dados de conversão.
+Inspeção editorial das páginas públicas e renderização de primeira dobra em Chromium a 390 px. Os cinco documentos responderam HTTP 200 e couberam na largura testada. O teste carregou recursos da própria origem e manteve JavaScript desativado, o que deixou alguns estilos e imagens externas ausentes em Insight222 e David Green. A leitura desses dois casos se apoia na estrutura e na hierarquia editorial. Os caminhos de conversão são chamadas observáveis, sem acesso a dados de conversão.
 
 | Referência | Posicionamento, visual e narrativa | Projetos, mobile e conversão | Aplicação |
 | --- | --- | --- | --- |

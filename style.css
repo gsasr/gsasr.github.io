@@ -155,7 +155,11 @@ p { max-width: 70ch; }
   .masthead nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
   .masthead .language { grid-column: 2; grid-row: 1; }
   .hero-inner { padding-block: 3.2rem; }
-  .hero::before { inset-inline-start: 0; }
+  .hero::before {
+    inset-inline-start: 0;
+    opacity: .32;
+    mask-image: none;
+  }
   .featured, .case-grid, .about { grid-template-columns: 1fr; }
   .featured .project-image { border-right: 0; border-bottom: 1px solid var(--line); }
   .skill-map > div { grid-template-columns: 1fr; gap: .25rem; }
