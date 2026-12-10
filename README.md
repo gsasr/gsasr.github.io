@@ -35,3 +35,13 @@ Defina `CHROME_PATH` para usar uma instalação local de Chrome. O vídeo do Pla
 5. Rode o build, os testes de links e o teste em navegador. O workflow de Pages valida a revisão da `main` antes de publicar.
 
 A pesquisa de partida, o benchmark e a escolha tecnológica estão no [diagnóstico](docs/audit.md). O catálogo também alimenta sitemap, dados estruturados e llms.txt. O índice suplementar descreve as páginas disponíveis.
+
+## Publicar pela conta proprietária
+
+Se o GitHub CLI estiver autenticado no seu terminal e a sessão do agente não puder usar a mesma credencial, execute no diretório do projeto:
+
+```sh
+node tools/publish.mjs
+```
+
+O comando confere a conta, verifica o destino público, cria o repositório vazio quando necessário, envia o commit de `main`, habilita o GitHub Pages com GitHub Actions e dispara a publicação. Ele interrompe a operação se encontrar conteúdo remoto incompatível. Se o GitHub recusar o envio por falta do escopo `workflow`, conceda-o no terminal com `gh auth refresh --hostname github.com --scopes workflow` e repita o comando.
