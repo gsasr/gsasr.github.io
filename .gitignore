@@ -1,0 +1,12 @@
+/dist/
+/node_modules/
+/.npm-cache/
+/.python-tools/
+/.playwright/
+/.portfolio-git/
+/evidence/sources/
+/evidence/browser/
+/evidence/lighthouse*/
+/evidence/public/
+**/__pycache__/
+/.env*

@@ -1,0 +1,14 @@
+{
+  "name": "gabriel-santa-rosa-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify:browser": "node tools/browser.mjs",
+    "verify:lighthouse": "node tools/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "lighthouse": "13.8.0",
+    "playwright": "1.65.2"
+  }
+}

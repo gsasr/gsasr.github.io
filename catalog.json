@@ -1,0 +1,164 @@
+{
+  "projects": [
+    {
+      "slug": "people-analytics-ai-copilot",
+      "name": "People Analytics AI Copilot",
+      "status": "published",
+      "lastValidated": "2026-12-10",
+      "repository": "https://github.com/gsasr/people-analytics-ai-copilot",
+      "demo": "https://gsasr.github.io/people-analytics-ai-copilot/",
+      "evidence": {"report": "docs/evaluation.md", "architecture": "docs/architecture.md", "desktop": "docs/evidence/desktop.png", "mobile": "docs/evidence/mobile.png", "video": "docs/evidence/demonstracao.webm"},
+      "skills": ["analytics", "data", "automation", "governance", "generative"],
+      "metrics": [
+        {"value": "58/60", "pt": "Intenções corretas · motor público", "en": "Correct intents · public engine", "kind": "deterministic"},
+        {"value": "24/24", "pt": "Solicitações recusadas quando exigido", "en": "Requests refused when required", "kind": "deterministic"},
+        {"value": "33/37", "pt": "Rótulos corretos · chamadas ao modelo local guiado", "en": "Correct labels · guided local model calls", "kind": "inference"}
+      ],
+      "pt": {
+        "category": "People Analytics",
+        "description": "Explore como rotatividade, absenteísmo e custo de pessoal se relacionam com produtividade, crescimento e margem.",
+        "problem": "Uma liderança precisa identificar onde os indicadores de pessoas mudaram, entender o recorte e avaliar o possível impacto econômico antes de decidir onde investigar.",
+        "approach": "Construí uma empresa fictícia com unidades, períodos e indicadores reproduzíveis. Modelei consultas permitidas e explicitei fórmulas, população e recortes.",
+        "solution": "Um painel executivo com comparação de unidades e coortes, consultas em linguagem natural e uma análise de sensibilidade para custo de saídas.",
+        "validation": "Uma verificação independente em Python e SQLite confere cálculos do motor JavaScript. O conjunto final tem 60 perguntas. A trilha guiada acertou 56/60 no fluxo completo e errou uma recusa exigida.",
+        "learning": "Quando a classificação da intenção e a aritmética são avaliadas separadamente, é possível localizar a origem de uma resposta errada mesmo com o cálculo correto.",
+        "limitations": "O histórico sintético sustenta descrição e sensibilidade sob hipóteses. Causalidade, previsão, retorno de programas e decisões individuais ficam fora do escopo.",
+        "execution": ["Ollama opcional classifica a intenção no CLI local.", "O navegador aplica regras de roteamento e calcula os indicadores sobre agregados.", "Empresa e séries de indicadores fictícias.", "Agregados sintéticos distribuídos com a aplicação. As respostas numéricas são calculadas na consulta.", "Painel, filtros, copiloto e análise de sensibilidade no navegador.", "Servidor estático ou CLI. O modelo local é opcional."],
+        "alt": "Painel do Copilot com indicadores da empresa fictícia e comparações entre unidades"
+      },
+      "en": {
+        "category": "People Analytics",
+        "description": "Explore how turnover, absenteeism and workforce costs relate to productivity, growth and margin.",
+        "problem": "Leaders need to see where workforce indicators shifted, understand the segment and assess potential financial implications before deciding what to investigate.",
+        "approach": "I built a fictional company with reproducible business units, time periods and indicators. I defined allowed queries and exposed formulas, populations and filters.",
+        "solution": "An executive dashboard with unit and cohort comparisons, natural-language queries and a sensitivity analysis for exit costs.",
+        "validation": "An independent Python and SQLite reference checks the JavaScript engine. The final benchmark contains 60 questions. The guided path scored 56/60 overall and missed one required refusal.",
+        "learning": "Evaluating intent classification and arithmetic separately reveals why a response is wrong even when its calculation is correct.",
+        "limitations": "Synthetic history supports descriptive and sensitivity analysis under stated assumptions. Causality, forecasting, program returns and individual employment decisions are outside scope.",
+        "execution": ["Optional Ollama inference classifies intent in the local CLI.", "Browser rules route queries and calculate indicators over aggregates.", "Fictional company and indicator series.", "Synthetic aggregates ship with the app. Numerical answers are calculated per query.", "Dashboard, filters, copilot and sensitivity analysis run in the browser.", "Static server or CLI. The local model is optional."],
+        "alt": "Copilot dashboard showing fictional workforce indicators and unit comparisons"
+      }
+    },
+    {
+      "slug": "hr-onboarding-agent",
+      "name": "HR Onboarding Agent",
+      "status": "published",
+      "lastValidated": "2026-12-10",
+      "repository": "https://github.com/gsasr/hr-onboarding-agent",
+      "demo": "https://gsasr.github.io/hr-onboarding-agent/",
+      "evidence": {"report": "tests/web.test.cjs", "architecture": "docs/ARCHITECTURE.md", "desktop": "assets/screenshots/desktop-complete.jpg", "mobile": "assets/screenshots/mobile-complete.jpg", "video": "assets/demo-short.mp4"},
+      "skills": ["agents", "automation", "governance"],
+      "metrics": [
+        {"value": "3", "pt": "Cenários comparados ao contrato de referência", "en": "Scenarios checked against the reference contract", "kind": "deterministic"}
+      ],
+      "pt": {
+        "category": "Operações de RH",
+        "description": "Transforme informações de admissão em tarefas, prazos e decisões de aprovação com políticas rastreáveis.",
+        "problem": "Informações faltantes e políticas contraditórias podem deixar tarefas de onboarding sem responsável ou aprovação.",
+        "approach": "Modelei dependências, regras e critérios de bloqueio em cenários fictícios. Mantive a aprovação com a equipe responsável.",
+        "solution": "A demo monta um plano e permite examinar uma entrada completa, outra incompleta e um conflito de políticas.",
+        "validation": "Os testes comparam os três resultados do navegador ao contrato versionado e verificam regras, entradas inválidas e integridade das dependências.",
+        "learning": "Uma regra de bloqueio explícita torna visível o que a equipe precisa resolver antes de prosseguir.",
+        "limitations": "O fluxo usa políticas fictícias, requer aprovação humana e não se integra a sistemas de RH. O caminho CrewAI exige modelo configurado e pode gerar custos conforme o provedor.",
+        "execution": ["CrewAI é opcional na execução Python com modelo configurado separadamente.", "Regras JavaScript montam e validam o plano a cada execução pública.", "Entradas e políticas fictícias.", "O JSON pré-gerado serve de gabarito dos testes. A demo calcula a saída a cada execução.", "Três cenários no navegador, com exportação do resultado calculado.", "CLI Python determinístico e trilha CrewAI opcional."],
+        "alt": "Demonstração de onboarding com etapas de validação e um plano de tarefas"
+      },
+      "en": {
+        "category": "HR operations",
+        "description": "Turn new-hire inputs into tasks, deadlines and approval decisions backed by traceable policies.",
+        "problem": "Missing inputs and conflicting policies can leave onboarding tasks without ownership or approval.",
+        "approach": "I modeled dependencies, rules and blocking conditions with fictional scenarios. The responsible team retains approval.",
+        "solution": "The demo builds a plan and lets users inspect complete input, incomplete input and a policy conflict.",
+        "validation": "Tests compare all three browser outputs with the versioned contract and check rules, invalid inputs and dependency integrity.",
+        "learning": "An explicit blocking rule shows the team what it must resolve before proceeding.",
+        "limitations": "The workflow uses fictional policies, requires human approval and omits HR system integration. CrewAI requires a configured model and charges may apply depending on the provider.",
+        "execution": ["Optional CrewAI inference in Python requires a separately configured model.", "JavaScript rules build and validate the plan in each public run.", "Fictional inputs and policies.", "Pre-generated JSON is a test fixture. The demo calculates its own output on each run.", "Three browser scenarios with calculated output available to export.", "Deterministic Python CLI and optional CrewAI path."],
+        "alt": "Onboarding demo showing validation steps and a task plan"
+      }
+    },
+    {
+      "slug": "dio-lab-nora-nr1",
+      "name": "Nora — NR-1 Lab",
+      "status": "published",
+      "lastValidated": "2026-12-10",
+      "repository": "https://github.com/gsasr/dio-lab-nora-nr1",
+      "demo": "https://gsasr.github.io/dio-lab-nora-nr1/",
+      "evidence": {"report": "docs/06-avaliacao-fase-2.md", "architecture": "docs/01-documentacao-agente.md", "desktop": "assets/evidence/desktop-checklist.jpg", "mobile": "assets/evidence/mobile-checklist.jpg", "video": "assets/evidence/nora-demo.webm"},
+      "skills": ["retrieval", "generative", "governance"],
+      "metrics": [
+        {"value": "26/26", "pt": "Comportamentos esperados · suíte web", "en": "Expected outcomes · web suite", "kind": "deterministic"},
+        {"value": "20/20", "pt": "Recusas ou esclarecimentos esperados", "en": "Expected refusals or clarifications", "kind": "deterministic"},
+        {"value": "2/3", "pt": "Chamadas locais aprovadas pelo critério automático", "en": "Local model calls passing automated criteria", "kind": "inference"}
+      ],
+      "pt": {
+        "category": "Recuperação de conhecimento",
+        "description": "Investigue como um assistente pode apresentar fontes para perguntas sobre NR-1, pedir esclarecimento e se abster fora do escopo.",
+        "problem": "Uma resposta sobre uma norma pode parecer convincente mesmo com fonte desatualizada ou sem evidência suficiente.",
+        "approach": "Organizei fontes públicas, vigência e perguntas de teste. A demo recupera trechos por busca lexical e aplica regras para escolher respostas revisadas.",
+        "solution": "Um laboratório interativo mostra fontes, recorte e casos de recusa ou esclarecimento.",
+        "validation": "A suíte web independente verifica 26 perguntas. Na amostra exploratória local, duas chamadas passaram na régua automática, mas as duas respostas normativas estavam incompletas na revisão editorial.",
+        "learning": "Uma referência formalmente válida pode acompanhar uma resposta incompleta. Convém avaliar citação e completude como critérios distintos.",
+        "limitations": "O corpus e as respostas revisadas têm escopo delimitado. A inferência local obteve resultados exploratórios em três chamadas e a aplicação serve para estudo, sem substituir orientação profissional.",
+        "execution": ["O CLI Python tem trilha experimental com Ollama.", "Busca lexical, filtros de elegibilidade e regras de saída executam no navegador.", "Perguntas de teste e cenários ilustrativos. As referências normativas são fontes públicas.", "Respostas de referência revisadas e métricas salvas.", "Busca, referências, respostas selecionadas e recusas no navegador.", "CLI Python, com avaliação exploratória via Ollama."],
+        "alt": "Nora mostrando uma resposta de referência e as fontes associadas"
+      },
+      "en": {
+        "category": "Knowledge retrieval",
+        "description": "Explore how an assistant can show sources for NR-1 questions, ask for clarification and abstain outside its scope.",
+        "problem": "An answer about a regulation can sound convincing even with outdated sources or insufficient evidence.",
+        "approach": "I organized public sources, effective dates and test questions. The demo retrieves passages through lexical search and applies rules to select reviewed responses.",
+        "solution": "An interactive lab exposes sources, scope and cases that require refusal or clarification.",
+        "validation": "The independent web suite checks 26 questions. In the exploratory local sample, two calls passed the automated rubric, while editorial review found both regulatory answers incomplete.",
+        "learning": "A formally valid reference can accompany an incomplete answer. Citation and completeness deserve separate checks.",
+        "limitations": "The corpus and reviewed answers have limited coverage. The local inference results are exploratory across three calls. The lab is educational and professional guidance is required for decisions.",
+        "execution": ["The Python CLI includes an experimental Ollama path.", "Lexical search, evidence eligibility and response rules run in the browser.", "Test questions and illustrative scenarios. Regulatory references are public sources.", "Reviewed reference responses and saved metrics.", "Search, sources, selected responses and refusals run in the browser.", "Python CLI with exploratory Ollama evaluation."],
+        "alt": "Nora showing a reference answer and its associated sources"
+      }
+    },
+    {
+      "slug": "voice-intake-lab",
+      "name": "Voice Intake Lab",
+      "status": "published",
+      "lastValidated": "2026-12-10",
+      "repository": "https://github.com/gsasr/voice-intake-lab",
+      "demo": "https://gsasr.github.io/voice-intake-lab/",
+      "evidence": {"report": "docs/avaliacao.md", "architecture": "docs/arquitetura.md", "desktop": "demo/evidence/desktop-reuniao.jpg", "mobile": "demo/evidence/mobile-reuniao.jpg", "video": "demo/evidence/voice-intake-demo.webm"},
+      "skills": ["multimodal", "generative", "data", "automation", "governance"],
+      "metrics": [
+        {"value": "5/5", "pt": "Cenários exportados após revisão · teste web", "en": "Scenarios exported after review · web test", "kind": "deterministic"},
+        {"value": "20.6%", "pt": "Taxa de erro de palavras · Whisper base em 5 áudios sintéticos", "en": "Word error rate · Whisper base on 5 synthetic clips", "kind": "inference"},
+        {"value": "2/19", "pt": "Campos esperados com valor exato · extração local", "en": "Expected fields matched exactly · local extraction", "kind": "inference"}
+      ],
+      "pt": {
+        "category": "Multimodalidade",
+        "description": "Experimente um fluxo que transforma áudio em registros estruturados e exige revisão antes de exportar.",
+        "problem": "Informações importantes podem ficar perdidas em gravações, enquanto um rascunho automático pode omitir ou atribuir dados incorretamente.",
+        "approach": "Separei transcrição, extração de campos, validação de estrutura, confirmação humana e exportação.",
+        "solution": "A demo usa áudios fictícios e permite corrigir rascunhos. Um contrato de dados bloqueia a exportação até que os campos estejam válidos e o usuário confirme.",
+        "validation": "O teste no navegador verificou integralmente os cinco JSONs exportados após correção. No ensaio local, os cinco rascunhos passaram no contrato de extração e apenas dois dos 19 valores esperados coincidiram.",
+        "learning": "Validade estrutural e exatidão do conteúdo são medidas diferentes. A revisão humana precisa ver a transcrição e os campos incertos.",
+        "limitations": "A amostra local é pequena e sintética, sem base para extrapolar a voz humana, sotaques, ruído ou operação autônoma. A demo usa exemplos gravados e não solicita microfone.",
+        "execution": ["Whisper e Ollama executam inferência na trilha Python local.", "O navegador valida o esquema, controla confirmação e gera a exportação.", "Áudios sintéticos e situações fictícias.", "Áudios, transcrições de referência e rascunhos preparados.", "Reprodução, edição, validação e exportação no navegador.", "CLI com Whisper local e Ollama. Adaptadores remotos exigem seleção explícita."],
+        "alt": "Voice Intake Lab mostrando áudio de exemplo, transcrição e revisão do registro"
+      },
+      "en": {
+        "category": "Multimodal AI",
+        "description": "Try a workflow that turns audio into structured records and requires review before export.",
+        "problem": "Important details can get lost in recordings, and an automated draft can omit details or assign them incorrectly.",
+        "approach": "I separated transcription, field extraction, structural validation, human confirmation and export.",
+        "solution": "The demo lets users correct drafts based on fictional audio. A data contract blocks export until fields are valid and the user confirms.",
+        "validation": "The browser test checked all five exported JSON documents after correction. In the local experiment, all five drafts met the extraction schema and only two of the 19 expected values matched exactly.",
+        "learning": "Structural validity and content accuracy measure different things. Reviewers need to see the transcript and uncertain fields.",
+        "limitations": "The local sample is small and synthetic. It cannot establish performance for human speech, accents, noise or autonomous operation. The demo uses recorded examples without requesting a microphone.",
+        "execution": ["Whisper and Ollama run inference in the local Python path.", "The browser validates the schema, gates confirmation and generates exports.", "Synthetic audio and fictional scenarios.", "Prepared audio, reference transcripts and drafts.", "Playback, editing, validation and export run in the browser.", "CLI with local Whisper and Ollama. Remote adapters require explicit opt-in."],
+        "alt": "Voice Intake Lab showing sample audio, its transcript and record review"
+      }
+    }
+  ],
+  "planned": {
+    "name": "Workforce Planning & Forecasting Lab",
+    "status": "planned",
+    "pt": "Previsão de demanda, capacidade operacional e custos de pessoal com dados sintéticos e séries temporais. O plano inclui validação temporal, backtesting, comparação com modelos de referência, intervalos de previsão, explicabilidade e aplicação de estudos em Azure.",
+    "en": "Forecast workforce demand, operating capacity and labor costs using synthetic data and time series. The plan includes temporal validation, backtesting, model baselines, prediction intervals, explainability and applications of Azure coursework."
+  }
+}

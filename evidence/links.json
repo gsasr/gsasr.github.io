@@ -1,0 +1,157 @@
+[
+  {
+    "url": "https://github.com/gsasr",
+    "status": 206,
+    "resolved": "https://github.com/gsasr"
+  },
+  {
+    "url": "https://github.com/gsasr/dio-lab-nora-nr1",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/dio-lab-nora-nr1"
+  },
+  {
+    "url": "https://github.com/gsasr/dio-lab-nora-nr1/blob/main/assets/evidence/desktop-checklist.jpg",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/dio-lab-nora-nr1/blob/main/assets/evidence/desktop-checklist.jpg"
+  },
+  {
+    "url": "https://github.com/gsasr/dio-lab-nora-nr1/blob/main/assets/evidence/mobile-checklist.jpg",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/dio-lab-nora-nr1/blob/main/assets/evidence/mobile-checklist.jpg"
+  },
+  {
+    "url": "https://github.com/gsasr/dio-lab-nora-nr1/blob/main/docs/01-documentacao-agente.md",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/dio-lab-nora-nr1/blob/main/docs/01-documentacao-agente.md"
+  },
+  {
+    "url": "https://github.com/gsasr/dio-lab-nora-nr1/blob/main/docs/06-avaliacao-fase-2.md",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/dio-lab-nora-nr1/blob/main/docs/06-avaliacao-fase-2.md"
+  },
+  {
+    "url": "https://github.com/gsasr/dio-lab-nora-nr1/raw/main/assets/evidence/nora-demo.webm",
+    "status": 206,
+    "resolved": "https://raw.githubusercontent.com/gsasr/dio-lab-nora-nr1/main/assets/evidence/nora-demo.webm"
+  },
+  {
+    "url": "https://github.com/gsasr/hr-onboarding-agent",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/hr-onboarding-agent"
+  },
+  {
+    "url": "https://github.com/gsasr/hr-onboarding-agent/blob/main/assets/screenshots/desktop-complete.jpg",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/hr-onboarding-agent/blob/main/assets/screenshots/desktop-complete.jpg"
+  },
+  {
+    "url": "https://github.com/gsasr/hr-onboarding-agent/blob/main/assets/screenshots/mobile-complete.jpg",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/hr-onboarding-agent/blob/main/assets/screenshots/mobile-complete.jpg"
+  },
+  {
+    "url": "https://github.com/gsasr/hr-onboarding-agent/blob/main/docs/ARCHITECTURE.md",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/hr-onboarding-agent/blob/main/docs/ARCHITECTURE.md"
+  },
+  {
+    "url": "https://github.com/gsasr/hr-onboarding-agent/blob/main/tests/web.test.cjs",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/hr-onboarding-agent/blob/main/tests/web.test.cjs"
+  },
+  {
+    "url": "https://github.com/gsasr/hr-onboarding-agent/raw/main/assets/demo-short.mp4",
+    "status": 206,
+    "resolved": "https://raw.githubusercontent.com/gsasr/hr-onboarding-agent/main/assets/demo-short.mp4"
+  },
+  {
+    "url": "https://github.com/gsasr/people-analytics-ai-copilot",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/people-analytics-ai-copilot"
+  },
+  {
+    "url": "https://github.com/gsasr/people-analytics-ai-copilot/blob/main/docs/architecture.md",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/people-analytics-ai-copilot/blob/main/docs/architecture.md"
+  },
+  {
+    "url": "https://github.com/gsasr/people-analytics-ai-copilot/blob/main/docs/evaluation.md",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/people-analytics-ai-copilot/blob/main/docs/evaluation.md"
+  },
+  {
+    "url": "https://github.com/gsasr/people-analytics-ai-copilot/blob/main/docs/evidence/desktop.png",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/people-analytics-ai-copilot/blob/main/docs/evidence/desktop.png"
+  },
+  {
+    "url": "https://github.com/gsasr/people-analytics-ai-copilot/blob/main/docs/evidence/mobile.png",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/people-analytics-ai-copilot/blob/main/docs/evidence/mobile.png"
+  },
+  {
+    "url": "https://github.com/gsasr/people-analytics-ai-copilot/raw/main/docs/evidence/demonstracao.webm",
+    "status": 206,
+    "resolved": "https://raw.githubusercontent.com/gsasr/people-analytics-ai-copilot/main/docs/evidence/demonstracao.webm"
+  },
+  {
+    "url": "https://github.com/gsasr/voice-intake-lab",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/voice-intake-lab"
+  },
+  {
+    "url": "https://github.com/gsasr/voice-intake-lab/blob/main/demo/evidence/desktop-reuniao.jpg",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/voice-intake-lab/blob/main/demo/evidence/desktop-reuniao.jpg"
+  },
+  {
+    "url": "https://github.com/gsasr/voice-intake-lab/blob/main/demo/evidence/mobile-reuniao.jpg",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/voice-intake-lab/blob/main/demo/evidence/mobile-reuniao.jpg"
+  },
+  {
+    "url": "https://github.com/gsasr/voice-intake-lab/blob/main/docs/arquitetura.md",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/voice-intake-lab/blob/main/docs/arquitetura.md"
+  },
+  {
+    "url": "https://github.com/gsasr/voice-intake-lab/blob/main/docs/avaliacao.md",
+    "status": 206,
+    "resolved": "https://github.com/gsasr/voice-intake-lab/blob/main/docs/avaliacao.md"
+  },
+  {
+    "url": "https://github.com/gsasr/voice-intake-lab/raw/main/demo/evidence/voice-intake-demo.webm",
+    "status": 206,
+    "resolved": "https://raw.githubusercontent.com/gsasr/voice-intake-lab/main/demo/evidence/voice-intake-demo.webm"
+  },
+  {
+    "url": "https://gsasr.github.io/dio-lab-nora-nr1/",
+    "status": 206,
+    "resolved": "https://gsasr.github.io/dio-lab-nora-nr1/"
+  },
+  {
+    "url": "https://gsasr.github.io/hr-onboarding-agent/",
+    "status": 206,
+    "resolved": "https://gsasr.github.io/hr-onboarding-agent/"
+  },
+  {
+    "url": "https://gsasr.github.io/people-analytics-ai-copilot/",
+    "status": 206,
+    "resolved": "https://gsasr.github.io/people-analytics-ai-copilot/"
+  },
+  {
+    "url": "https://gsasr.github.io/voice-intake-lab/",
+    "status": 206,
+    "resolved": "https://gsasr.github.io/voice-intake-lab/"
+  },
+  {
+    "url": "https://valoralab.com.br/",
+    "status": 206,
+    "resolved": "https://valoralab.com.br/"
+  },
+  {
+    "url": "https://www.linkedin.com/in/gabrielsantarosa/",
+    "status": 200,
+    "resolved": "https://www.linkedin.com/in/gabrielsantarosa"
+  }
+]

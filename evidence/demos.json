@@ -1,0 +1,70 @@
+{
+  "browser": "158.0.8127.37",
+  "relayed": true,
+  "summary": [
+    {
+      "key": "people-analytics-ai-copilot",
+      "format": "desktop",
+      "outcome": "Ranking de turnover voluntário por unidade",
+      "viewport": 1440,
+      "contentWidth": 1440,
+      "failures": []
+    },
+    {
+      "key": "people-analytics-ai-copilot",
+      "format": "mobile",
+      "outcome": "Ranking de turnover voluntário por unidade",
+      "viewport": 390,
+      "contentWidth": 390,
+      "failures": []
+    },
+    {
+      "key": "hr-onboarding-agent",
+      "format": "desktop",
+      "outcome": "Checklist preparado",
+      "viewport": 1440,
+      "contentWidth": 1440,
+      "failures": []
+    },
+    {
+      "key": "hr-onboarding-agent",
+      "format": "mobile",
+      "outcome": "Checklist preparado",
+      "viewport": 390,
+      "contentWidth": 390,
+      "failures": []
+    },
+    {
+      "key": "dio-lab-nora-nr1",
+      "format": "desktop",
+      "outcome": "Resposta de referência52.2 ms no navegadorQuando entrou em vigor a nova redação do capítulo 1.5",
+      "viewport": 1440,
+      "contentWidth": 1440,
+      "failures": []
+    },
+    {
+      "key": "dio-lab-nora-nr1",
+      "format": "mobile",
+      "outcome": "Resposta de referência57.2 ms no navegadorQuando entrou em vigor a nova redação do capítulo 1.5",
+      "viewport": 390,
+      "contentWidth": 390,
+      "failures": []
+    },
+    {
+      "key": "voice-intake-lab",
+      "format": "desktop",
+      "outcome": "Registro confirmado",
+      "viewport": 1440,
+      "contentWidth": 1440,
+      "failures": []
+    },
+    {
+      "key": "voice-intake-lab",
+      "format": "mobile",
+      "outcome": "Registro confirmado",
+      "viewport": 390,
+      "contentWidth": 390,
+      "failures": []
+    }
+  ]
+}
