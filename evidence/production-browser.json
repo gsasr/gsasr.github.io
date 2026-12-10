@@ -1,0 +1,398 @@
+{
+  "origin": "https://gsasr.github.io",
+  "chromium": "159.0.8154.6",
+  "isolatedLocalHttp": false,
+  "relayedPublicHttp": false,
+  "findings": [
+    {
+      "route": "/",
+      "format": "desktop",
+      "requests": 6,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 35,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/people-analytics-ai-copilot/",
+      "format": "desktop",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/hr-onboarding-agent/",
+      "format": "desktop",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/dio-lab-nora-nr1/",
+      "format": "desktop",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/voice-intake-lab/",
+      "format": "desktop",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/",
+      "format": "desktop",
+      "requests": 6,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 35,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/people-analytics-ai-copilot/",
+      "format": "desktop",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/hr-onboarding-agent/",
+      "format": "desktop",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/dio-lab-nora-nr1/",
+      "format": "desktop",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/voice-intake-lab/",
+      "format": "desktop",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/",
+      "format": "mobile",
+      "requests": 6,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 35,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/people-analytics-ai-copilot/",
+      "format": "mobile",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/hr-onboarding-agent/",
+      "format": "mobile",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/dio-lab-nora-nr1/",
+      "format": "mobile",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/voice-intake-lab/",
+      "format": "mobile",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/",
+      "format": "mobile",
+      "requests": 6,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 35,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/people-analytics-ai-copilot/",
+      "format": "mobile",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/hr-onboarding-agent/",
+      "format": "mobile",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/dio-lab-nora-nr1/",
+      "format": "mobile",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/voice-intake-lab/",
+      "format": "mobile",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/",
+      "format": "narrow",
+      "requests": 6,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 35,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/people-analytics-ai-copilot/",
+      "format": "narrow",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/hr-onboarding-agent/",
+      "format": "narrow",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/dio-lab-nora-nr1/",
+      "format": "narrow",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/projetos/voice-intake-lab/",
+      "format": "narrow",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/",
+      "format": "narrow",
+      "requests": 6,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 35,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/people-analytics-ai-copilot/",
+      "format": "narrow",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/hr-onboarding-agent/",
+      "format": "narrow",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/dio-lab-nora-nr1/",
+      "format": "narrow",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    },
+    {
+      "route": "/en/projects/voice-intake-lab/",
+      "format": "narrow",
+      "requests": 3,
+      "consoleErrorsOrWarnings": 0,
+      "thirdPartyRequests": 0,
+      "axeViolations": 0,
+      "axeIncomplete": [
+        "color-contrast"
+      ],
+      "axePassed": 37,
+      "keyboardSkipLink": true
+    }
+  ]
+}

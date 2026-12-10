@@ -1,6 +1,6 @@
 # Gabriel Santa Rosa · Vitrine Central
 
-Portfólio pessoal bilíngue de liderança de RH, People Analytics, automação e IA aplicada. A publicação foi projetada para a [raiz do GitHub Pages](https://gsasr.github.io/) e para a [versão em inglês](https://gsasr.github.io/en/).
+Portfólio pessoal bilíngue de liderança de RH, People Analytics, automação e IA aplicada. [Vitrine em português](https://gsasr.github.io/) · [Portfolio in English](https://gsasr.github.io/en/)
 
 ## Compilar e conferir
 
@@ -25,6 +25,8 @@ npm run verify:lighthouse
 ```
 
 Defina `CHROME_PATH` para usar uma instalação local de Chrome. O vídeo do Playwright usa seu executável FFmpeg, incluído pela instalação do Chromium. Use `SKIP_VIDEO=1` para executar apenas a validação e as capturas. A variável `PORTFOLIO_ORIGIN=https://gsasr.github.io` direciona os testes e o Lighthouse para o site publicado. Os relatórios e capturas ficam em `evidence/`.
+
+Após o deploy, `python tools/check-production.py` compara os arquivos publicados com o build local e verifica a página 404. Em ambientes onde o Chromium não consegue alcançar o Pages diretamente, `RELAY_PUBLIC_HTTP=1` faz o teste de navegador buscar os arquivos de produção via Node.
 
 ## Incluir um projeto
 

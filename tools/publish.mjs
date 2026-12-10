@@ -48,7 +48,12 @@ async function publish() {
   const refs = run('git', ['ls-remote', '--heads', repoUrl]).stdout.trim();
   const publishedMain = refs.split('\n').find((line) => line.trim().endsWith('\trefs/heads/main'))?.trim().split('\t')[0];
   if (publishedMain !== commit) {
-    if (refs || root.status !== 404) throw new Error('The remote already contains work. Review its history before publishing.');
+    const fromOurHistory = publishedMain && run('git', [
+      ...gitArgs, 'merge-base', '--is-ancestor', publishedMain, commit,
+    ], { required: false }).status === 0;
+    if (!fromOurHistory && (refs || root.status !== 404)) {
+      throw new Error('The remote already contains work. Review its history before publishing.');
+    }
     run('git', [
       ...gitArgs, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential',
       'push', repoUrl, 'refs/heads/main:refs/heads/main',
@@ -57,9 +62,17 @@ async function publish() {
   }
 
   const pages = `repos/${repository}/pages`;
-  const config = run('gh', ['api', pages, '--jq', '.build_type'], { required: false });
+  const config = run('gh', ['api', pages], { required: false });
   if (config.status === 0) {
-    if (config.stdout.trim() !== 'workflow') throw new Error('The repository already has a different Pages source.');
+    const current = JSON.parse(config.stdout);
+    const defaultLegacy = current.build_type === 'legacy' && !current.cname
+      && current.source?.branch === 'main' && current.source?.path === '/';
+    if (defaultLegacy) {
+      run('gh', ['api', '--method', 'PUT', pages, '-f', 'build_type=workflow']);
+      console.log('Switched the default branch-based Pages source to GitHub Actions.');
+    } else if (current.build_type !== 'workflow') {
+      throw new Error('The repository already has a different Pages source.');
+    }
   } else {
     if (!config.stderr.includes('HTTP 404')) throw new Error(config.stderr.trim());
     run('gh', ['api', '--method', 'POST', pages, '-f', 'build_type=workflow', '--jq', '.html_url']);
