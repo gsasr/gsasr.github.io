@@ -111,7 +111,7 @@ try {
       await page.locator('.featured h3 a').click();
       assert.equal(new URL(page.url()).pathname, routes[1]);
       await page.locator('a.language').click();
-      assert.match(new URL(page.url()).pathname, /people-analytics-ai-copilot\/$/);
+      assert.equal(new URL(page.url()).pathname.split('/').at(-2), routes[1].split('/').at(-2));
       await page.locator('a.back').click();
       assert.equal(new URL(page.url()).hash, '#projects');
       await noScript.close();

@@ -1,6 +1,85 @@
 {
   "projects": [
     {
+      "slug": "workforce-planning-forecasting-lab",
+      "name": "Workforce Planning & Forecasting Lab",
+      "status": "published",
+      "lastValidated": "2026-12-10",
+      "repository": "https://github.com/gsasr/workforce-planning-forecasting-lab",
+      "demo": "https://gsasr.github.io/workforce-planning-forecasting-lab/",
+      "evidence": {
+        "report": "docs/validacao.md",
+        "architecture": "docs/arquitetura.md",
+        "desktop": "evidence/desktop.png",
+        "mobile": "evidence/mobile.png",
+        "video": "evidence/demonstracao.webm"
+      },
+      "skills": [
+        "ml",
+        "analytics",
+        "data",
+        "automation"
+      ],
+      "metrics": [
+        {
+          "value": "13.23%",
+          "pt": "WAPE do naive sazonal no teste final",
+          "en": "Seasonal naive WAPE on the final holdout",
+          "kind": "predictive"
+        },
+        {
+          "value": "63%",
+          "pt": "Cobertura do intervalo nominal de 80% no total das unidades",
+          "en": "Empirical coverage of the 80% band across combined units",
+          "kind": "predictive"
+        },
+        {
+          "value": "288",
+          "pt": "Previsões verificadas entre Python e navegador por configuração",
+          "en": "Python/browser forecasts checked per configuration",
+          "kind": "inference"
+        }
+      ],
+      "pt": {
+        "category": "Estratégia de força de trabalho",
+        "description": "Investigue demanda futura, necessidade de capacidade e custo de pessoal sob premissas explícitas.",
+        "problem": "Como dimensionar capacidade e orçamento para atender à demanda mensal quando o volume futuro é incerto?",
+        "approach": "Gerei 84 meses sintéticos de quatro operações brasileiras. Comparei quatro baselines e dois modelos supervisionados por backtesting cronológico, com teste final preservado.",
+        "solution": "O painel estima pedidos, converte volumes em horas e FTE e calcula custos em oito casos executivos interativos.",
+        "validation": "O naive sazonal venceu na validação com 12,17% de WAPE médio e obteve 13,23% no teste final. O boosting teve WAPE ligeiramente menor no teste, e a escolha da validação foi preservada.",
+        "learning": "As faixas tiveram cobertura menor sob choque. A perda de produtividade deteriorou o dimensionamento em horas sem mudar a previsão de demanda.",
+        "limitations": "A base é sintética, o teste final cobre um ano e só uma origem chega a 12 meses. A faixa propaga incerteza da demanda sob premissas fixas e tem cobertura limitada em choques.",
+        "execution": [
+          "Seis modelos executam em JavaScript com os parâmetros exportados do Python.",
+          "Fórmulas de produtividade, disponibilidade e custo transformam os pedidos previstos.",
+          "84 meses sintéticos de quatro unidades.",
+          "Histórico, parâmetros e resíduos de calibração versionados.",
+          "Filtros, comparação e cenários no navegador.",
+          "O treinamento pode ser reproduzido localmente em Python."
+        ],
+        "alt": "Visão executiva do laboratório com demanda, FTE, capacidade e custo em quatro unidades"
+      },
+      "en": {
+        "category": "Strategic workforce planning",
+        "description": "Explore future demand, capacity needs and workforce costs under explicit assumptions.",
+        "problem": "How should leaders plan capacity and payroll budgets when monthly demand is uncertain?",
+        "approach": "I generated 84 synthetic months for four Brazilian operations and compared four baselines and two supervised models using rolling backtests and a final holdout.",
+        "solution": "The dashboard forecasts orders, translates volumes into productive hours and FTEs, and calculates costs across eight interactive executive cases.",
+        "validation": "Seasonal naive won validation at 12.17% mean WAPE and scored 13.23% on the holdout. Boosting was slightly better on the holdout, and the validation-based choice was retained.",
+        "learning": "Coverage deteriorated during shocks. A drop in productivity widened the error in required hours while leaving order forecasts unchanged.",
+        "limitations": "The data are synthetic. The holdout spans one year and only one origin reaches 12 months. Bands propagate demand uncertainty conditional on fixed assumptions and underperform during shocks.",
+        "execution": [
+          "Six models run in JavaScript using parameters exported from Python.",
+          "Productivity, availability and cost formulas transform forecast order volumes.",
+          "84 synthetic months for four operating units.",
+          "Versioned history, model parameters and calibration residuals.",
+          "Filters, comparison and scenarios run in the browser.",
+          "Training can be reproduced locally in Python."
+        ],
+        "alt": "Executive view of the lab with demand, FTE, available capacity and costs across four units"
+      }
+    },
+    {
       "slug": "people-analytics-ai-copilot",
       "name": "People Analytics AI Copilot",
       "status": "published",
