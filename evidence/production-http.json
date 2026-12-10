@@ -1,0 +1,111 @@
+[
+  {
+    "route": "/404.html",
+    "status": 200,
+    "sha256": "d29020ffa0e7a6c56cde9a8e38e7dc7d74783aa3f0169427fdb24af876f44ce8"
+  },
+  {
+    "route": "/assets/dio-lab-nora-nr1.webp",
+    "status": 200,
+    "sha256": "ac760339bec45daf56daf38a9a17d3d5a245daaa0de9f2287b015a251992e380"
+  },
+  {
+    "route": "/assets/hr-onboarding-agent.webp",
+    "status": 200,
+    "sha256": "9f9c0d43ca97908b0bd671edefd781659e2260d748d8df5fab714bfc637ff165"
+  },
+  {
+    "route": "/assets/icon.png",
+    "status": 200,
+    "sha256": "74287819f576ef9aef85c43145b467ff91e57cf103a2ddde8b06daf8eb9dab23"
+  },
+  {
+    "route": "/assets/people-analytics-ai-copilot.webp",
+    "status": 200,
+    "sha256": "6d8707d5f67ee0c1cc3a9a1211eab86cc0242698e83862e1d43ee4b8c8136000"
+  },
+  {
+    "route": "/assets/social.jpg",
+    "status": 200,
+    "sha256": "f0ad413d59be5561e45110bac5777c2f2664a8f40203b9026612c3f6d4ee3a3f"
+  },
+  {
+    "route": "/assets/voice-intake-lab.webp",
+    "status": 200,
+    "sha256": "009e8f5bcd5b2536646514937e9d317ade45dbf9ed452d0dc26d4ec1822a11fd"
+  },
+  {
+    "route": "/en/",
+    "status": 200,
+    "sha256": "9ca5d596781c5ff5fd151d70b21fdb7a8d5a82e7617bdd400a36c1fb59c96fa7"
+  },
+  {
+    "route": "/en/projects/dio-lab-nora-nr1/",
+    "status": 200,
+    "sha256": "e97d46161ed90c059cf7a06f4facdf5b21cf40647bd3b6adc60c5455fa56e9e5"
+  },
+  {
+    "route": "/en/projects/hr-onboarding-agent/",
+    "status": 200,
+    "sha256": "e7f21eb75d020b75645e3e7c40d703c612d17ce4bbcb1bbb1c46e9105ef28d7c"
+  },
+  {
+    "route": "/en/projects/people-analytics-ai-copilot/",
+    "status": 200,
+    "sha256": "f7604bfabd7ffa5c2b47bdd08ea1e32ac3fdb1ef47d8d975bed3c8ce81ff0416"
+  },
+  {
+    "route": "/en/projects/voice-intake-lab/",
+    "status": 200,
+    "sha256": "e9cd8b6ed6f1bd782f453a6b5848db8f17144a2481133c7ed894109fff82577c"
+  },
+  {
+    "route": "/",
+    "status": 200,
+    "sha256": "3c52a199c06a91f42907337bd29775825426d871e9277f0cee348a7db686f877"
+  },
+  {
+    "route": "/llms.txt",
+    "status": 200,
+    "sha256": "0934693c15fe9483d708317a81914d3795c33cf7189fd03e56c49746ec1450c5"
+  },
+  {
+    "route": "/projetos/dio-lab-nora-nr1/",
+    "status": 200,
+    "sha256": "f07613555d878107b760d334bb5ce8550e55f02d7c41f52e8f994a937d7735cf"
+  },
+  {
+    "route": "/projetos/hr-onboarding-agent/",
+    "status": 200,
+    "sha256": "d153cef88328979fb189e7f5520162ed4adbf503b0305d6562ca02f44d465d92"
+  },
+  {
+    "route": "/projetos/people-analytics-ai-copilot/",
+    "status": 200,
+    "sha256": "477257efb3022ac2c919065bd8214e6e5d538e2156086b5efb97aab7a6dd51eb"
+  },
+  {
+    "route": "/projetos/voice-intake-lab/",
+    "status": 200,
+    "sha256": "b095aeb0f86f025ee5548ce5c4d56d9e65a4865c00d86975d99732e1bc8f92de"
+  },
+  {
+    "route": "/robots.txt",
+    "status": 200,
+    "sha256": "14a9387f5000ba29f3c30989c6f8a442483ae2fed1c2477af3553118411ff17a"
+  },
+  {
+    "route": "/sitemap.xml",
+    "status": 200,
+    "sha256": "04c171b3fa07d85d9bc01152dd321161ed0adeafad4e5c957f30d941b370de68"
+  },
+  {
+    "route": "/style.css",
+    "status": 200,
+    "sha256": "56c4c45b5a38442be25a768c012d71de15660a69c048f2e033015653a5377af1"
+  },
+  {
+    "route": "/vitrine-validation-missing-…/",
+    "status": 404
+  }
+]

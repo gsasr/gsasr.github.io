@@ -7,6 +7,7 @@ import { readRoute, serve } from './serve.mjs';
 
 const live = process.env.PORTFOLIO_ORIGIN;
 const isolate = !live && process.env.ISOLATE_LOCAL_HTTP === '1';
+const relay = Boolean(live && process.env.RELAY_PUBLIC_HTTP === '1');
 const server = live || isolate ? null : await serve();
 const origin = live || server?.origin || 'http://portfolio.test';
 const folder = process.env.EVIDENCE_DIR || (live ? 'evidence/public' : 'evidence/browser');
@@ -23,6 +24,19 @@ async function newContext(options) {
   if (isolate) {
     await context.route(origin + '/**', async (route) => {
       await route.fulfill(await readRoute(route.request().url()));
+    });
+  } else if (relay) {
+    await context.route(origin + '/**', async (route) => {
+      try {
+        const response = await fetch(route.request().url(), { signal: AbortSignal.timeout(20000), redirect: 'manual' });
+        const headers = {};
+        for (const key of ['content-type', 'content-security-policy', 'location', 'referrer-policy', 'set-cookie']) {
+          if (response.headers.has(key)) headers[key] = response.headers.get(key);
+        }
+        await route.fulfill({ status: response.status, headers, body: Buffer.from(await response.arrayBuffer()) });
+      } catch {
+        await route.abort('failed');
+      }
     });
   }
   return context;
@@ -129,7 +143,7 @@ try {
     const { unlink } = await import('node:fs/promises');
     await unlink(temporaryVideo);
   }
-  await writeFile(resolve(folder, 'browser.json'), JSON.stringify({ origin, chromium: browser.version(), isolatedLocalHttp: isolate, findings }, null, 2));
+  await writeFile(resolve(folder, 'browser.json'), JSON.stringify({ origin, chromium: browser.version(), isolatedLocalHttp: isolate, relayedPublicHttp: relay, findings }, null, 2));
   console.log(`${findings.length} page/viewport checks passed in Chromium ${browser.version()}. Evidence in ${folder}.`);
 } finally {
   await browser.close();

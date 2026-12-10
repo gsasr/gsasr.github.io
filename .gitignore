@@ -7,7 +7,7 @@
 /evidence/sources/
 /evidence/browser/
 /evidence/lighthouse*/
-/evidence/public/
+/evidence/public*/
 /evidence/*.bundle
 **/__pycache__/
 /.env*

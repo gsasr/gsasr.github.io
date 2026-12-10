@@ -13,7 +13,7 @@
 
 ## Evidências da vitrine
 
-As capturas desktop e mobile e o vídeo WebM de 15,4 s foram produzidos em Chromium. O vídeo percorre a entrada em português, o caso do Copilot, o bloco de validação, a troca para inglês e os caminhos de contato.
+As capturas desktop e mobile foram produzidas em Chromium. O vídeo WebM da versão pública tem 16,2 s e percorre a entrada em português, o caso do Copilot, o bloco de validação, a troca para inglês e os caminhos de contato.
 
 Os resultados de links ficam em [links.json](../evidence/links.json) e os testes das quatro aplicações em [demos.json](../evidence/demos.json).
 
@@ -27,10 +27,28 @@ Rodada final local em Lighthouse 13.8.0, com os perfis desktop e mobile simulado
 | Início EN | 100 | 77 | 0,44 s / 0,76 s | 0 ms / 1.111 ms |
 | Caso do Copilot PT | 95 | 78 | 0,39 s / 1,32 s | 172 ms / 1.029 ms |
 
-As páginas iniciais transferiram cerca de 103 kB cada e o caso do Copilot cerca de 47 kB no servidor de teste. O TBT foi o fator principal na perda de pontuação mobile. Os valores representam a execução de laboratório, com medição de produção pendente. [Dados da rodada](../evidence/performance.json)
+As páginas iniciais transferiram cerca de 103 kB cada e o caso do Copilot cerca de 47 kB no servidor de teste. O TBT foi o fator principal na perda de pontuação mobile. Os valores são da execução de laboratório. [Dados da rodada](../evidence/performance.json)
+
+### Medição em produção
+
+Lighthouse 13.8.0 acessou o GitHub Pages diretamente, com seis medições em desktop e mobile simulado. Acessibilidade, SEO e boas práticas pontuaram 100 em todas. O CLS foi zero nas seis medições.
+
+| Página | Performance desktop | Performance mobile | LCP desktop / mobile | TBT desktop / mobile |
+| --- | ---: | ---: | ---: | ---: |
+| Início PT | 100 | 96 | 0,30 s / 0,98 s | 0 ms / 234 ms |
+| Início EN | 100 | 100 | 0,28 s / 0,91 s | 0 ms / 9 ms |
+| Caso do Copilot PT | 100 | 99 | 0,30 s / 1,06 s | 0 ms / 116 ms |
+
+As páginas iniciais transferiram aproximadamente 87 kB e o caso do Copilot 33 kB. A série é um ensaio de laboratório sobre a URL pública e não inclui dados de usuários em campo. [Dados da rodada pública](../evidence/production-performance.json)
 
 ## Publicação
 
-O deploy foi preparado para GitHub Pages com validação em GitHub Actions e publicação a partir de `main`. O destino de produção é `https://gsasr.github.io/`. O GitHub CLI retornou HTTP 401, o navegador conectado ficou indisponível e o conector GitHub não expôs a criação de repositório nem a configuração de Pages. A validação pública da vitrine depende da autenticação para essas duas operações. A atualização bilíngue do perfil está no [PR 6](https://github.com/gsasr/gsasr/pull/6), em rascunho até a confirmação das URLs de produção.
+O GitHub Pages publicou a revisão `6298c45dfac6bb8f16fa1514cf488950ccbb5261` em [português](https://gsasr.github.io/) e [inglês](https://gsasr.github.io/en/). O repositório público usa GitHub Actions com publicação a partir de `main`. O terminal autenticado de Gabriel criou o repositório, enviou o commit e mudou a fonte inicial de Pages por branch para GitHub Actions. [Repositório](https://github.com/gsasr/gsasr.github.io) · [Execução de deploy](https://github.com/gsasr/gsasr.github.io/actions/runs/48626928566)
+
+O teste HTTPS comparou o conteúdo de 21 arquivos do Pages com o build local e verificou a resposta 404 personalizada. O Playwright passou nas 30 combinações de rota e viewport com acesso direto à URL pública. O vídeo foi gravado em outra rodada, com os arquivos do Pages obtidos por requisições Node. [HTTP e hashes](../evidence/production-http.json) · [Testes de navegador](../evidence/production-browser.json)
+
+O [PR 6 do perfil](https://github.com/gsasr/gsasr/pull/6) foi integrado no commit `9083dc41fa93fbe0a6c9a671bc748f1006607d3d`. A leitura do README público em `main` confirmou as URLs PT e EN e a primeira posição do Copilot nas duas tabelas.
+
+O histórico local inclui o relatório de produção, as rotinas para repetir a validação e o tratamento da configuração inicial de Pages por branch no comando de publicação. A integração GitHub respondeu HTTP 403 ao criar uma branch no repositório recém-publicado. A aplicação pública corresponde à revisão de deploy indicada acima.
 
 O custo incremental da execução e do build foi R$ 0,00. O GitHub Pages escolhido suporta o repositório público no plano gratuito.
