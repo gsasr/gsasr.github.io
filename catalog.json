@@ -80,6 +80,83 @@
       }
     },
     {
+      "slug": "hr-workflow-automation-lab",
+      "name": "HR Workflow Automation Lab",
+      "status": "published",
+      "lastValidated": "2026-12-10",
+      "repository": "https://github.com/gsasr/hr-workflow-automation-lab",
+      "demo": "https://gsasr.github.io/hr-workflow-automation-lab/",
+      "evidence": {
+        "report": "docs/evaluation.md",
+        "architecture": "docs/architecture.md",
+        "desktop": "evidence/desktop.png",
+        "mobile": "evidence/mobile.png",
+        "video": "evidence/demonstracao.webm"
+      },
+      "skills": [
+        "automation",
+        "data"
+      ],
+      "metrics": [
+        {
+          "value": "36",
+          "pt": "Execuções técnicas registradas no n8n",
+          "en": "Recorded n8n workflow executions",
+          "kind": "deterministic"
+        },
+        {
+          "value": "6/7",
+          "pt": "Solicitações sintéticas concluídas",
+          "en": "Synthetic requests completed",
+          "kind": "deterministic"
+        },
+        {
+          "value": "3",
+          "pt": "Retentativas agendadas",
+          "en": "Scheduled retries",
+          "kind": "deterministic"
+        }
+      ],
+      "pt": {
+        "category": "Operações de RH",
+        "description": "Acompanhe admissões, movimentações e serviços de RH entre sistemas com controle de falhas e revisão humana.",
+        "problem": "Como coordenar rotinas de RH entre equipes, saber o que foi confirmado e retomar uma execução após falha parcial?",
+        "approach": "Modelei três processos sintéticos com estados, dependências, aprovações, retentativas e uma fila persistida em SQLite.",
+        "solution": "Três workflows n8n coordenam duas APIs REST locais. Uma página estática oferece simulação interativa e abre os resultados de teste.",
+        "validation": "Oito cenários automatizados registraram 36 execuções n8n. Uma falha depois da gravação foi recuperada pelo mesmo identificador.",
+        "learning": "Separar tentativa, recibo e conclusão permite identificar o que realmente precisa de intervenção.",
+        "limitations": "Os prazos e dados são sintéticos. As confirmações são representadas por papéis de teste. A página pública executa uma simulação JavaScript.",
+        "execution": [
+          "Sem inferência de modelo.",
+          "Regras explícitas em Python e simulação em JavaScript.",
+          "Solicitações, equipes e políticas fictícias.",
+          "Relatório sanitizado com execuções, eventos e recibos.",
+          "Oito cenários interativos no navegador.",
+          "Orquestração local em n8n Community 2.50.9."
+        ],
+        "alt": "Mesa de operações do laboratório mostrando estado e histórico de uma solicitação de RH"
+      },
+      "en": {
+        "category": "HR operations",
+        "description": "Follow admission readiness, internal moves and HR services across systems with failure recovery and human oversight.",
+        "problem": "How can HR coordinate work across teams, know which effects were confirmed and recover from partial failure?",
+        "approach": "I modeled three synthetic processes with state transitions, dependencies, approvals, retries and a SQLite-backed queue.",
+        "solution": "Three n8n workflows coordinate two local REST APIs. A static site provides an interactive simulation and displays the test record.",
+        "validation": "Eight automated scenarios recorded 36 n8n executions. A response lost after commit was recovered using the same job identifier.",
+        "learning": "Separating attempts, receipts and business closure shows where intervention is needed.",
+        "limitations": "Deadlines and data are synthetic. Test roles represent approvers. The public page runs a JavaScript simulation.",
+        "execution": [
+          "No model inference.",
+          "Explicit rules in Python and a JavaScript simulation.",
+          "Fictional requests, teams and policies.",
+          "Sanitized executions, events and destination receipts.",
+          "Eight interactive browser scenarios.",
+          "Local orchestration in n8n Community 2.50.9."
+        ],
+        "alt": "Lab landing page introducing the three HR processes"
+      }
+    },
+    {
       "slug": "people-analytics-ai-copilot",
       "name": "People Analytics AI Copilot",
       "status": "published",
