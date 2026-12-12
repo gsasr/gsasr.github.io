@@ -36,7 +36,7 @@ Após o deploy, `python tools/check-production.py` compara os arquivos publicado
 4. Para um caso preditivo futuro, inclua métricas do tipo `predictive`, e use o objeto opcional `model` para ligar um gráfico local à tabela acessível, método e documentação. Cada idioma tem título, alternativa textual, colunas, linhas, método e rótulo do link. O campo `documentation` recebe a URL da ficha de modelo e `chart` aponta para `/assets/`. A função `figure` renderiza essa estrutura na Validação.
 5. Rode o build, os testes de links e o teste em navegador. O workflow de Pages valida a revisão da `main` antes de publicar.
 
-A pesquisa de partida, o benchmark e a escolha tecnológica estão no [diagnóstico](docs/audit.md). O catálogo também alimenta sitemap, dados estruturados e llms.txt. O índice suplementar descreve as páginas disponíveis.
+O catálogo também alimenta sitemap, dados estruturados e llms.txt. O índice suplementar descreve as páginas disponíveis.
 
 ## Publicar pela conta proprietária
 
