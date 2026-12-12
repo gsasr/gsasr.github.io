@@ -34,7 +34,7 @@ TEXT = {
         "heading": "Estratégia de pessoas.\nIA aplicada a negócios.",
         "intro": "Conecto decisões de capital humano à eficiência, ao crescimento e à margem. Construo e avalio aplicações de IA para problemas reais, com evidência e responsabilidade humana.",
         "business": "Conheça a ValoraLab", "browse": "Explore os projetos", "portfolio": "Portfólio autoral",
-        "work": "Cinco problemas, cinco aplicações", "case": "Ler estudo de caso", "demo": "Abrir demonstração",
+        "work": "Projetos de RH e IA aplicada", "case": "Ler estudo de caso", "demo": "Abrir demonstração",
         "code": "Código público", "report": "Relatório e testes", "architecture": "Arquitetura",
         "desktop": "Captura desktop", "mobile": "Captura mobile", "video": "Vídeo da aplicação",
         "back": "Todos os projetos", "execution": "Como a aplicação executa", "evidence": "Evidências",
@@ -49,7 +49,7 @@ TEXT = {
         "executionLabels": ("Inferência real", "Processamento determinístico", "Dados e fontes", "Material pré-processado", "Execução pública", "Execução local opcional"),
         "metricKinds": {"deterministic": "Teste determinístico", "inference": "Experimento com modelo", "predictive": "Validação preditiva"},
         "title": "Gabriel Santa Rosa | Liderança de RH e IA aplicada",
-        "description": "Portfólio bilíngue de Gabriel Santa Rosa, executivo de RH e fundador da ValoraLab. Demonstrações, código e avaliações de cinco aplicações autorais de IA e People Analytics.",
+        "description": "Portfólio bilíngue de Gabriel Santa Rosa, executivo de RH e fundador da ValoraLab. Demonstrações, código e avaliações de aplicações autorais de IA e People Analytics.",
     },
     "en": {
         "skip": "Skip to content", "projects": "Projects", "skills": "Capabilities",
@@ -57,7 +57,7 @@ TEXT = {
         "heading": "People strategy.\nAI applied to business.",
         "intro": "I connect human capital decisions to efficiency, growth and margin. I build and evaluate AI applications for real problems, with evidence and human accountability.",
         "business": "Explore ValoraLab", "browse": "Explore projects", "portfolio": "Independent portfolio",
-        "work": "Five problems, five applications", "case": "Read case study", "demo": "Launch demo",
+        "work": "HR and applied AI projects", "case": "Read case study", "demo": "Launch demo",
         "code": "Public code", "report": "Evaluation and tests", "architecture": "Architecture",
         "desktop": "Desktop screenshot", "mobile": "Mobile screenshot", "video": "Application video",
         "back": "All projects", "execution": "How it runs", "evidence": "Evidence",
@@ -72,7 +72,7 @@ TEXT = {
         "executionLabels": ("Live inference", "Deterministic processing", "Data and sources", "Pre-processed material", "Public execution", "Optional local execution"),
         "metricKinds": {"deterministic": "Deterministic test", "inference": "Model experiment", "predictive": "Predictive validation"},
         "title": "Gabriel Santa Rosa | HR Leadership and Applied AI",
-        "description": "Explore Gabriel Santa Rosa’s bilingual portfolio. Five independent AI and People Analytics applications with demos, public code and evaluation evidence.",
+        "description": "Explore Gabriel Santa Rosa’s bilingual portfolio. Independent AI and People Analytics applications with demos, public code and evaluation evidence.",
     },
 }
 CASE_FIELDS = ("problem", "approach", "solution", "validation", "learning", "limitations")
@@ -245,6 +245,12 @@ def home(catalog, lang):
     heading = "<br>".join(map(escape, t["heading"].splitlines()))
     cards = card(projects[0], lang, featured=True) + '<div class="project-grid">' + "".join(
         card(project, lang) for project in projects[1:]) + "</div>"
+    planned_card = ""
+    if not any(project["name"] == planned["name"] for project in projects):
+        planned_card = (
+            f'<aside class="planned"><p class="eyebrow">{t["planned"]}</p>'
+            f'<h3>{escape(planned["name"])}</h3><p>{escape(planned[lang])}</p></aside>'
+        )
     contacts = "".join(
         f'<article><h3>{t[key + "Label"]}</h3><p>{t[key + "Desc"]}</p>{link(url, label, external=True, cls="text-link")}</article>'
         for key, label, url in (("business", "ValoraLab", VALORA), ("exec", "LinkedIn", LINKEDIN), ("tech", "GitHub", GITHUB))
@@ -266,7 +272,7 @@ def home(catalog, lang):
 <section class="band" id="skills"><div class="wrap section">
   <div class="section-title"><h2>{t["skillsTitle"]}</h2><p>{t["skillsDescription"]}</p></div>
   <dl class="skill-map">{skill_map(projects, lang)}</dl>
-  <aside class="planned"><p class="eyebrow">{t["planned"]}</p><h3>{escape(planned["name"])}</h3><p>{escape(planned[lang])}</p></aside>
+  {planned_card}
 </div></section>
 <section class="wrap section about" id="about">
   <div><p class="eyebrow">{t["about"]}</p><h2>{t["aboutTitle"]}</h2></div>

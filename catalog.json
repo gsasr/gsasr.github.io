@@ -157,6 +157,84 @@
       }
     },
     {
+      "slug": "structured-interview-intelligence-lab",
+      "name": "Structured Interview Intelligence Lab",
+      "status": "published",
+      "lastValidated": "2026-12-11",
+      "repository": "https://github.com/gsasr/structured-interview-intelligence-lab",
+      "demo": "https://gsasr.github.io/structured-interview-intelligence-lab/",
+      "evidence": {
+        "report": "docs/evaluation.md",
+        "architecture": "docs/architecture.md",
+        "desktop": "evidence/desktop.png",
+        "mobile": "evidence/mobile.png",
+        "video": "evidence/demonstracao.webm"
+      },
+      "skills": [
+        "generative",
+        "governance",
+        "data"
+      ],
+      "metrics": [
+        {
+          "value": "8",
+          "pt": "Cenários interativos sintéticos",
+          "en": "Interactive synthetic scenarios",
+          "kind": "deterministic"
+        },
+        {
+          "value": "76.92% / 83.33%",
+          "pt": "Precisão e recall das regras na extração de evidências",
+          "en": "Rule-based evidence extraction precision and recall",
+          "kind": "deterministic"
+        },
+        {
+          "value": "6/14",
+          "pt": "Citações literais válidas no teste final do Qwen",
+          "en": "Valid verbatim citations in Qwen's final test",
+          "kind": "inference"
+        }
+      ],
+      "pt": {
+        "category": "Governança de entrevistas",
+        "description": "Estruture entrevistas fictícias e acompanhe evidências, lacunas e alertas de qualidade do processo.",
+        "problem": "Como produzir registros consistentes e auditáveis durante entrevistas profissionais?",
+        "approach": "Comparei regras e Qwen local em oito casos sobre cinco famílias profissionais, com referências anotadas antes da avaliação.",
+        "solution": "A demonstração organiza roteiro, revisão, evidências rastreáveis e exportação de uma auditoria da entrevista.",
+        "validation": "As regras obtiveram 76,92% de precisão e 83,33% de recall em evidências. Qwen obteve 50% e 25%, respectivamente.",
+        "learning": "A validação sintática não garantiu referências corretas. Mantive as regras na demonstração por seu desempenho neste teste.",
+        "limitations": "A amostra é sintética e pequena. As regras de texto exigem revisão humana. O laboratório não foi validado para decisões reais de emprego.",
+        "execution": [
+          "Qwen2.5 1.5B executa em Ollama local pela CLI.",
+          "Regras em JavaScript localizam trechos e sinalizam lacunas.",
+          "Doze entrevistas fictícias, com oito casos no teste final.",
+          "Resultados registrados e referências anotadas versionadas.",
+          "Simulação responsiva em quatro etapas e exportação JSON.",
+          "Inferência e avaliação reproduzíveis com instalação local do modelo."
+        ],
+        "alt": "Laboratório de entrevistas exibindo os critérios de preparação e o seletor de cenário"
+      },
+      "en": {
+        "category": "Interview governance",
+        "description": "Structure fictional interviews and trace evidence, documentation gaps, and process quality flags.",
+        "problem": "How can interviewers produce consistent records that others can audit?",
+        "approach": "I compared deterministic rules with a local Qwen model on eight cases across five job families, using references annotated before evaluation.",
+        "solution": "The browser demo provides planning, interviewer review, traceable evidence, and a downloadable process audit.",
+        "validation": "The rules reached 76.92% precision and 83.33% recall for evidence extraction. Qwen reached 50% and 25%, respectively.",
+        "learning": "Syntactic validation did not guarantee correct citations. The browser demo uses the rules based on their performance in this test.",
+        "limitations": "The corpus is small and synthetic. Text rules need human review. The lab has not been validated for real employment decisions.",
+        "execution": [
+          "Qwen2.5 1.5B runs in local Ollama via the command line.",
+          "JavaScript rules locate excerpts and flag documentation gaps.",
+          "Twelve fictional interviews, with eight in the final test.",
+          "Recorded benchmark results and versioned reference annotations.",
+          "Four-stage responsive browser simulation with JSON export.",
+          "Reproducible inference and evaluation with a locally installed model."
+        ],
+        "alt": "Interview lab showing preparation criteria and the scenario selector"
+      }
+    },
+    {
       "slug": "people-analytics-ai-copilot",
       "name": "People Analytics AI Copilot",
       "status": "published",
