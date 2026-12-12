@@ -387,6 +387,144 @@
         "execution": ["Whisper and Ollama run inference in the local Python path.", "The browser validates the schema, gates confirmation and generates exports.", "Synthetic audio and fictional scenarios.", "Prepared audio, reference transcripts and drafts.", "Playback, editing, validation and export run in the browser.", "CLI with local Whisper and Ollama. Remote adapters require explicit opt-in."],
         "alt": "Voice Intake Lab showing sample audio, its transcript and record review"
       }
+    },
+    {
+      "slug": "human-capital-business-simulator",
+      "name": "Human Capital Business Simulator",
+      "status": "published",
+      "lastValidated": "2026-12-12",
+      "repository": "https://github.com/gsasr/human-capital-business-simulator",
+      "demo": "https://gsasr.github.io/human-capital-business-simulator/",
+      "cover_label": "WORKFORCE · SCENARIO PLANNING",
+      "evidence": {
+        "report": "README.md"
+      },
+      "skills": [
+        "analytics",
+        "data"
+      ],
+      "metrics": [
+        {
+          "value": "12",
+          "pt": "Meses por cenário",
+          "en": "Months per scenario",
+          "kind": "deterministic"
+        },
+        {
+          "value": "10/10",
+          "pt": "Testes locais do modelo",
+          "en": "Local model tests",
+          "kind": "deterministic"
+        }
+      ],
+      "pt": {
+        "category": "Planejamento de força de trabalho",
+        "description": "Compare como contratação, retenção e produtividade afetam capacidade, atendimento e margem.",
+        "problem": "Como comparar decisões de pessoas sem confundir aumento de capacidade com melhora de margem?",
+        "approach": "Modelei uma operação fictícia com demanda, ramp-up, folha e custos de transição.",
+        "solution": "A demo recalcula 12 meses, compara três condições de mercado e exporta as premissas em CSV.",
+        "validation": "Os 10 testes locais passaram; a demo pública serve o HTML validado.",
+        "learning": "Melhorar atendimento e melhorar margem podem ser objetivos em tensão.",
+        "limitations": "Premissas didáticas, sem projeção de mercado, EBITDA observado ou inferência causal.",
+        "execution": [
+          "Sem modelo generativo.",
+          "Motor determinístico JavaScript.",
+          "Empresa e custos fictícios.",
+          "Premissas explícitas da Aurora Serviços.",
+          "Simulação executada no navegador.",
+          "Build e testes via Node."
+        ],
+        "alt": "Capa tipográfica do simulador de cenários de capital humano"
+      },
+      "en": {
+        "category": "Workforce planning",
+        "description": "Compare how hiring, retention and productivity affect capacity, demand served and margin.",
+        "problem": "How can executives compare workforce decisions without equating higher capacity with higher margins?",
+        "approach": "I modeled a fictional operation with demand, ramp-up, payroll and transition costs.",
+        "solution": "The demo recalculates 12 months and compares three market conditions. Its CSV exposes the assumptions.",
+        "validation": "Ten local tests passed; the public demo serves the verified HTML.",
+        "learning": "Better service and higher margins need not move together.",
+        "limitations": "Illustrative assumptions, not a market forecast, observed EBITDA or causal evidence.",
+        "execution": [
+          "No generative model.",
+          "Deterministic JavaScript engine.",
+          "Fictional business and costs.",
+          "Explicit Aurora Services assumptions.",
+          "Simulation runs in the browser.",
+          "Build and tests run in Node."
+        ],
+        "alt": "Type-led cover for the human capital scenario simulator"
+      }
+    },
+    {
+      "slug": "digital-presence-audit-agent",
+      "name": "Digital Presence Audit Agent",
+      "status": "published",
+      "lastValidated": "2026-12-12",
+      "repository": "https://github.com/gsasr/digital-presence-audit-agent",
+      "demo": "https://gsasr.github.io/digital-presence-audit-agent/",
+      "cover_label": "EVIDENCE · DIGITAL DISCOVERY",
+      "evidence": {
+        "report": "README.md",
+        "architecture": "audit.py"
+      },
+      "skills": [
+        "governance",
+        "data",
+        "ml"
+      ],
+      "metrics": [
+        {
+          "value": "5",
+          "pt": "Cenários sintéticos reproduzíveis",
+          "en": "Reproducible synthetic scenarios",
+          "kind": "deterministic"
+        },
+        {
+          "value": "17/18",
+          "pt": "Rótulos de CTA corretos pelo modelo local no teste sintético",
+          "en": "CTA labels correct in the synthetic local model test",
+          "kind": "inference"
+        }
+      ],
+      "pt": {
+        "category": "Diagnóstico de presença digital",
+        "description": "Inspecione evidências de página e compare até três casos fictícios sem confundir sinais técnicos com ranking.",
+        "problem": "Como transformar sinais de presença digital em ações que um responsável consegue verificar?",
+        "approach": "Separei observações, proxies, inferências e itens não verificados. Comparei um classificador local de CTA com regras.",
+        "solution": "A demo compara cinco casos e exporta evidências, recomendações e protocolo. A coleta é uma CLI local distinta.",
+        "validation": "Foram 17 testes locais aprovados; no teste sintético de CTA, o modelo acertou 17/18 e as regras, 12/18.",
+        "learning": "Sem consulta real, indexação, ranking, citação e recomendação permanecem não verificados.",
+        "limitations": "A comparação é didática e nenhuma plataforma de busca ou IA foi consultada. Captura ao vivo depende do acesso público.",
+        "execution": [
+          "Classificador local de CTA; demo sem inferência ao vivo.",
+          "Extração e achados técnicos por regras.",
+          "Cinco fontes HTML sintéticas rastreáveis.",
+          "Relatórios versionados com data de referência.",
+          "Comparação e JSON no navegador.",
+          "CLI usa Python sem serviços pagos."
+        ],
+        "alt": "Capa tipográfica do laboratório de auditoria de presença digital"
+      },
+      "en": {
+        "category": "Digital presence diagnostics",
+        "description": "Inspect page evidence and compare up to three fictional cases without confusing technical signals with rankings.",
+        "problem": "How can digital presence signals become actions an owner can verify?",
+        "approach": "I separated observations, proxies, inferences and unverified items, then compared a local CTA classifier with rules.",
+        "solution": "The demo includes five cases, evidence and a manual protocol. A separate CLI handles local collection.",
+        "validation": "Seventeen local tests passed; in synthetic CTA labeling the classifier scored 17/18 and rules 12/18.",
+        "learning": "Without real queries, indexing, ranking, citation and recommendation stay unverified.",
+        "limitations": "The comparison is educational; no search or AI platform was queried. Public access is required for live collection.",
+        "execution": [
+          "Local CTA classifier; no live inference in the demo.",
+          "Rules-based extraction and technical findings.",
+          "Five traceable synthetic HTML sources.",
+          "Versioned reports with a fixture date.",
+          "Browser comparison and JSON export.",
+          "Python CLI without paid services."
+        ],
+        "alt": "Type-led cover for the Digital Presence Audit Agent"
+      }
     }
   ],
   "planned": {

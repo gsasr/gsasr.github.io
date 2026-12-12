@@ -92,7 +92,9 @@ def load_catalog():
         assert all(urlsplit(project[key]).scheme == "https" and urlsplit(project[key]).hostname
                    for key in ("repository", "demo")), slug
         for key in EVIDENCE_FIELDS:
-            value = project["evidence"][key]
+            value = project["evidence"].get(key)
+            if key != "report" and not value and project.get("cover_label"):
+                continue
             assert value and not value.startswith("/") and ".." not in value.split("/"), (slug, key)
         assert project["skills"] and set(project["skills"]) <= SKILLS.keys(), slug
         for lang in LANG:
@@ -101,7 +103,7 @@ def load_catalog():
             assert len(translated["execution"]) == 6 and all(translated["execution"]), slug
             for metric in project["metrics"]:
                 assert metric["value"] and metric[lang] and metric["kind"] in TEXT[lang]["metricKinds"], slug
-        assert project["metrics"] and (ROOT / "assets" / image_name(project)).is_file(), slug
+        assert project["metrics"] and (project.get("cover_label") or (ROOT / "assets" / image_name(project)).is_file()), slug
     assert catalog["planned"]["status"] == "planned" and all(catalog["planned"][key] for key in ("name", *LANG))
     return catalog
 
@@ -116,7 +118,7 @@ def case_url(project, lang):
 
 
 def image_name(project):
-    return f"{project['slug']}.webp"
+    return f"{project['slug']}.svg" if project.get("cover_label") else f"{project['slug']}.webp"
 
 
 def evidence_url(project, key):
@@ -322,7 +324,7 @@ def case(project, following, lang):
     modes = "".join(f'<div><dt>{label}</dt><dd>{escape(detail)}</dd></div>'
                     for label, detail in zip(t["executionLabels"], content["execution"]))
     reference = "".join(f'<li>{link(evidence_url(project, key), t[key], external=True)}</li>'
-                        for key in ("architecture", "desktop", "mobile", "video"))
+                        for key in ("architecture", "desktop", "mobile", "video") if project["evidence"].get(key))
     skills = " · ".join(SKILLS[key][list(LANG).index(lang)] for key in project["skills"])
     date = project["lastValidated"]
     shown = "/".join(reversed(date.split("-"))) if lang == "pt" else date
@@ -340,7 +342,7 @@ def case(project, following, lang):
     <aside class="case-aside">
       <h2>{t["execution"]}</h2><dl class="execution">{modes}</dl>
       <h2>{t["skills"]}</h2><p>{escape(skills)}</p>
-      <h2>{t["evidence"]}</h2><ul>{reference}</ul>
+      {f'<h2>{t["evidence"]}</h2><ul>{reference}</ul>' if reference else ""}
       <p class="checked">{t["checked"]} <time datetime="{date}">{shown}</time>.</p>
     </aside>
   </div>
@@ -354,6 +356,15 @@ def build(output):
     shutil.copytree(ROOT / "assets", output / "assets", dirs_exist_ok=True)
     shutil.copyfile(ROOT / "style.css", output / "style.css")
     projects = catalog["projects"]
+    for project in projects:
+        if project.get("cover_label"):
+            cover = ('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">'
+                     '<rect width="1200" height="675" fill="#142c38"/><rect x="72" y="83" width="1056" height="510" rx="32" fill="#1d4050" stroke="#acd4d4"/>'
+                     '<path d="M120 420H1080M120 470H870M120 520H950" stroke="#80aabd" stroke-width="4" opacity=".35"/>'
+                     f'<text x="120" y="230" fill="#d4f3bc" font-family="sans-serif" font-size="29">{escape(project["cover_label"])}</text>'
+                     f'<text x="120" y="327" fill="#fff" font-family="sans-serif" font-size="49" font-weight="700">{escape(project["name"])}</text>'
+                     '<text x="120" y="392" fill="#d7e6ea" font-family="sans-serif" font-size="25">Gabriel Santa Rosa · Applied AI Portfolio</text></svg>')
+            (output / "assets" / image_name(project)).write_text(cover, encoding="utf-8")
     pages = {}
     for lang in LANG:
         pages[home_url(lang)] = home(catalog, lang)
