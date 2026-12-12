@@ -525,6 +525,76 @@
         ],
         "alt": "Type-led cover for the Digital Presence Audit Agent"
       }
+    },
+    {
+      "slug": "continuous-quality-pipeline",
+      "name": "Continuous Quality Pipeline",
+      "status": "published",
+      "lastValidated": "2026-12-12",
+      "repository": "https://github.com/gsasr/continuous-quality-pipeline",
+      "demo": "https://gsasr.github.io/continuous-quality-pipeline/",
+      "cover_label": "RELIABILITY · QUALITY SIGNALS",
+      "evidence": {
+        "report": "README.md",
+        "architecture": "PROTOCOL.md"
+      },
+      "skills": [
+        "governance",
+        "automation",
+        "data"
+      ],
+      "metrics": [
+        {
+          "value": "10",
+          "pt": "Projetos públicos no catálogo",
+          "en": "Public projects in the inventory",
+          "kind": "deterministic"
+        },
+        {
+          "value": "22",
+          "pt": "Testes locais do pipeline e do painel",
+          "en": "Local pipeline and dashboard tests",
+          "kind": "deterministic"
+        }
+      ],
+      "pt": {
+        "category": "Qualidade e confiabilidade",
+        "description": "Acompanhe verificações, regressões e evidência dos dez projetos públicos.",
+        "problem": "Como saber o que continua funcionando sem confundir falta de dados com aprovação?",
+        "approach": "Separei HTTP, verificações de navegador, comparações entre execuções e avaliações históricas dos modelos.",
+        "solution": "GitHub Actions publica observações reais e o painel preserva o histórico com links para evidência.",
+        "validation": "Os 22 testes locais cobrem falhas, evidência ausente, histórico e comportamento do painel.",
+        "learning": "Uma execução com sucesso não significa que todas as aplicações passaram.",
+        "limitations": "A cobertura é por verificação. O painel não retreina modelos, nem é certificação de acessibilidade ou SLA.",
+        "execution": [
+          "Sem inferência de modelo.",
+          "Verificações determinísticas e comparação por ID.",
+          "Somente demos e repositórios públicos.",
+          "Métricas históricas identificadas e datadas.",
+          "Painel somente leitura no GitHub Pages.",
+          "Monitor Python e Chromium em Actions."
+        ],
+        "alt": "Capa tipográfica do painel de qualidade e confiabilidade do portfólio"
+      },
+      "en": {
+        "category": "Quality and reliability",
+        "description": "Review checks, regressions and evidence across ten public portfolio projects.",
+        "problem": "How do we know what still works without mistaking missing data for success?",
+        "approach": "I separated HTTP, browser checks, run comparisons and historical model evaluations.",
+        "solution": "GitHub Actions publishes real observations; the dashboard preserves history and supporting links.",
+        "validation": "Twenty-two local tests cover failures, missing evidence, history and dashboard behavior.",
+        "learning": "A successful workflow does not mean that every application passed.",
+        "limitations": "Coverage is check-specific. The dashboard does not retrain models or certify accessibility or uptime.",
+        "execution": [
+          "No live model inference.",
+          "Deterministic checks and comparisons by ID.",
+          "Public demos and repositories only.",
+          "Dated, labeled historical evaluations.",
+          "Read-only dashboard on GitHub Pages.",
+          "Python monitoring and Chromium in Actions."
+        ],
+        "alt": "Type-led cover for the portfolio quality and reliability dashboard"
+      }
     }
   ],
   "planned": {
