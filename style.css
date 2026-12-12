@@ -177,3 +177,27 @@ p { max-width: 70ch; }
   .hero, .case-hero, .contact { background: white; color: black; }
   .identity, .lead, .case-hero .eyebrow, .contact p, .contact a { color: black; }
 }
+
+/* Executive journeys and evidence summaries. */
+.journey-list { display: grid; gap: 1rem; }
+.journey-list .project { overflow: visible; }
+.journey-list .project-copy { min-width: 0; }
+.journey-list .project h3 a { text-decoration: underline; }
+.journey-list .project-image { min-width: 0; }
+.journey-summary { display: grid; gap: .8rem; width: 100%; margin-block: 1rem; }
+.journey-summary dt, .journey-labs dt { font-weight: 700; }
+.journey-summary dd, .quality-panel p { color: var(--muted); }
+.journey-labs { display: grid; gap: .55rem; width: 100%; }
+.journey-labs > div { border-top: 1px solid var(--line); padding-top: .5rem; }
+.journey-labs dd, .quality-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; }
+.journey-labs a, .quality-links a, .all-projects a { display: inline-flex; align-items: center; min-height: 44px; }
+.quality-panel { border: 1px solid var(--line); border-left: 4px solid var(--blue); padding: clamp(1rem, 3vw, 1.8rem); background: white; }
+.quality-panel p + p { margin-top: .75rem; }
+.quality-tally { display: flex; flex-wrap: wrap; gap: .65rem 1.65rem; margin-block: 1rem; }
+.quality-tally > div { display: flex; align-items: baseline; gap: .45rem; }
+.quality-tally dd { font-size: 1.3rem; font-weight: 750; }
+.all-projects { list-style: disc; columns: 2; column-gap: 2rem; padding-left: 1.4rem; margin: 0; }
+.all-projects li { break-inside: avoid; }
+.service-note { background: var(--paper); border: 1px solid var(--line); padding: 1.15rem; margin-block: .85rem; }
+.service-note p + p { margin-top: .75rem; }
+@media (max-width: 640px) { .all-projects { columns: 1; } }

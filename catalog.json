@@ -1,6 +1,45 @@
 {
   "projects": [
     {
+      "slug": "people-analytics-ai-copilot",
+      "name": "People Analytics AI Copilot",
+      "status": "published",
+      "lastValidated": "2026-12-10",
+      "repository": "https://github.com/gsasr/people-analytics-ai-copilot",
+      "demo": "https://gsasr.github.io/people-analytics-ai-copilot/",
+      "evidence": {"report": "docs/evaluation.md", "architecture": "docs/architecture.md", "desktop": "docs/evidence/desktop.png", "mobile": "docs/evidence/mobile.png", "video": "docs/evidence/demonstracao.webm"},
+      "skills": ["analytics", "data", "automation", "governance", "generative"],
+      "metrics": [
+        {"value": "58/60", "pt": "Intenções corretas · motor público", "en": "Correct intents · public engine", "kind": "deterministic"},
+        {"value": "24/24", "pt": "Solicitações recusadas quando exigido", "en": "Requests refused when required", "kind": "deterministic"},
+        {"value": "33/37", "pt": "Rótulos corretos · chamadas ao modelo local guiado", "en": "Correct labels · guided local model calls", "kind": "inference"}
+      ],
+      "pt": {
+        "category": "People Analytics",
+        "description": "Explore como rotatividade, absenteísmo e custo de pessoal se relacionam com produtividade, crescimento e margem.",
+        "problem": "Uma liderança precisa identificar onde os indicadores de pessoas mudaram, entender o recorte e avaliar o possível impacto econômico antes de decidir onde investigar.",
+        "approach": "Construí uma empresa fictícia com unidades, períodos e indicadores reproduzíveis. Modelei consultas permitidas e explicitei fórmulas, população e recortes.",
+        "solution": "Um painel executivo com comparação de unidades e coortes, consultas em linguagem natural e uma análise de sensibilidade para custo de saídas.",
+        "validation": "Uma verificação independente em Python e SQLite confere cálculos do motor JavaScript. O conjunto final tem 60 perguntas. A trilha guiada acertou 56/60 no fluxo completo e errou uma recusa exigida.",
+        "learning": "Quando a classificação da intenção e a aritmética são avaliadas separadamente, é possível localizar a origem de uma resposta errada mesmo com o cálculo correto.",
+        "limitations": "O histórico sintético sustenta descrição e sensibilidade sob hipóteses. Causalidade, previsão, retorno de programas e decisões individuais ficam fora do escopo.",
+        "execution": ["Ollama opcional classifica a intenção no CLI local.", "O navegador aplica regras de roteamento e calcula os indicadores sobre agregados.", "Empresa e séries de indicadores fictícias.", "Agregados sintéticos distribuídos com a aplicação. As respostas numéricas são calculadas na consulta.", "Painel, filtros, copiloto e análise de sensibilidade no navegador.", "Servidor estático ou CLI. O modelo local é opcional."],
+        "alt": "Painel do Copilot com indicadores da empresa fictícia e comparações entre unidades"
+      },
+      "en": {
+        "category": "People Analytics",
+        "description": "Explore how turnover, absenteeism and workforce costs relate to productivity, growth and margin.",
+        "problem": "Leaders need to see where workforce indicators shifted, understand the segment and assess potential financial implications before deciding what to investigate.",
+        "approach": "I built a fictional company with reproducible business units, time periods and indicators. I defined allowed queries and exposed formulas, populations and filters.",
+        "solution": "An executive dashboard with unit and cohort comparisons, natural-language queries and a sensitivity analysis for exit costs.",
+        "validation": "An independent Python and SQLite reference checks the JavaScript engine. The final benchmark contains 60 questions. The guided path scored 56/60 overall and missed one required refusal.",
+        "learning": "Evaluating intent classification and arithmetic separately reveals why a response is wrong even when its calculation is correct.",
+        "limitations": "Synthetic history supports descriptive and sensitivity analysis under stated assumptions. Causality, forecasting, program returns and individual employment decisions are outside scope.",
+        "execution": ["Optional Ollama inference classifies intent in the local CLI.", "Browser rules route queries and calculate indicators over aggregates.", "Fictional company and indicator series.", "Synthetic aggregates ship with the app. Numerical answers are calculated per query.", "Dashboard, filters, copilot and sensitivity analysis run in the browser.", "Static server or CLI. The local model is optional."],
+        "alt": "Copilot dashboard showing fictional workforce indicators and unit comparisons"
+      }
+    },
+    {
       "slug": "workforce-planning-forecasting-lab",
       "name": "Workforce Planning & Forecasting Lab",
       "status": "published",
@@ -80,80 +119,71 @@
       }
     },
     {
-      "slug": "hr-workflow-automation-lab",
-      "name": "HR Workflow Automation Lab",
+      "slug": "human-capital-business-simulator",
+      "name": "Human Capital Business Simulator",
       "status": "published",
-      "lastValidated": "2026-12-10",
-      "repository": "https://github.com/gsasr/hr-workflow-automation-lab",
-      "demo": "https://gsasr.github.io/hr-workflow-automation-lab/",
+      "lastValidated": "2026-12-12",
+      "repository": "https://github.com/gsasr/human-capital-business-simulator",
+      "demo": "https://gsasr.github.io/human-capital-business-simulator/",
+      "cover_label": "WORKFORCE · SCENARIO PLANNING",
       "evidence": {
-        "report": "docs/evaluation.md",
-        "architecture": "docs/architecture.md",
-        "desktop": "evidence/desktop.png",
-        "mobile": "evidence/mobile.png",
-        "video": "evidence/demonstracao.webm"
+        "report": "README.md"
       },
       "skills": [
-        "automation",
+        "analytics",
         "data"
       ],
       "metrics": [
         {
-          "value": "36",
-          "pt": "Execuções técnicas registradas no n8n",
-          "en": "Recorded n8n workflow executions",
+          "value": "12",
+          "pt": "Meses por cenário",
+          "en": "Months per scenario",
           "kind": "deterministic"
         },
         {
-          "value": "6/7",
-          "pt": "Solicitações sintéticas concluídas",
-          "en": "Synthetic requests completed",
-          "kind": "deterministic"
-        },
-        {
-          "value": "3",
-          "pt": "Retentativas agendadas",
-          "en": "Scheduled retries",
+          "value": "10/10",
+          "pt": "Testes locais do modelo",
+          "en": "Local model tests",
           "kind": "deterministic"
         }
       ],
       "pt": {
-        "category": "Operações de RH",
-        "description": "Acompanhe admissões, movimentações e serviços de RH entre sistemas com controle de falhas e revisão humana.",
-        "problem": "Como coordenar rotinas de RH entre equipes, saber o que foi confirmado e retomar uma execução após falha parcial?",
-        "approach": "Modelei três processos sintéticos com estados, dependências, aprovações, retentativas e uma fila persistida em SQLite.",
-        "solution": "Três workflows n8n coordenam duas APIs REST locais. Uma página estática oferece simulação interativa e abre os resultados de teste.",
-        "validation": "Oito cenários automatizados registraram 36 execuções n8n. Uma falha depois da gravação foi recuperada pelo mesmo identificador.",
-        "learning": "Separar tentativa, recibo e conclusão permite identificar o que realmente precisa de intervenção.",
-        "limitations": "Os prazos e dados são sintéticos. As confirmações são representadas por papéis de teste. A página pública executa uma simulação JavaScript.",
+        "category": "Planejamento de força de trabalho",
+        "description": "Compare como contratação, retenção e produtividade afetam capacidade, atendimento e margem.",
+        "problem": "Como comparar decisões de pessoas sem confundir aumento de capacidade com melhora de margem?",
+        "approach": "Modelei uma operação fictícia com demanda, ramp-up, folha e custos de transição.",
+        "solution": "A demo recalcula 12 meses, compara três condições de mercado e exporta as premissas em CSV.",
+        "validation": "Os 10 testes locais passaram; a demo pública serve o HTML validado.",
+        "learning": "Melhorar atendimento e melhorar margem podem ser objetivos em tensão.",
+        "limitations": "Premissas didáticas, sem projeção de mercado, EBITDA observado ou inferência causal.",
         "execution": [
-          "Sem inferência de modelo.",
-          "Regras explícitas em Python e simulação em JavaScript.",
-          "Solicitações, equipes e políticas fictícias.",
-          "Relatório sanitizado com execuções, eventos e recibos.",
-          "Oito cenários interativos no navegador.",
-          "Orquestração local em n8n Community 2.50.9."
+          "Sem modelo generativo.",
+          "Motor determinístico JavaScript.",
+          "Empresa e custos fictícios.",
+          "Premissas explícitas da Aurora Serviços.",
+          "Simulação executada no navegador.",
+          "Build e testes via Node."
         ],
-        "alt": "Mesa de operações do laboratório mostrando estado e histórico de uma solicitação de RH"
+        "alt": "Capa tipográfica do simulador de cenários de capital humano"
       },
       "en": {
-        "category": "HR operations",
-        "description": "Follow admission readiness, internal moves and HR services across systems with failure recovery and human oversight.",
-        "problem": "How can HR coordinate work across teams, know which effects were confirmed and recover from partial failure?",
-        "approach": "I modeled three synthetic processes with state transitions, dependencies, approvals, retries and a SQLite-backed queue.",
-        "solution": "Three n8n workflows coordinate two local REST APIs. A static site provides an interactive simulation and displays the test record.",
-        "validation": "Eight automated scenarios recorded 36 n8n executions. A response lost after commit was recovered using the same job identifier.",
-        "learning": "Separating attempts, receipts and business closure shows where intervention is needed.",
-        "limitations": "Deadlines and data are synthetic. Test roles represent approvers. The public page runs a JavaScript simulation.",
+        "category": "Workforce planning",
+        "description": "Compare how hiring, retention and productivity affect capacity, demand served and margin.",
+        "problem": "How can executives compare workforce decisions without equating higher capacity with higher margins?",
+        "approach": "I modeled a fictional operation with demand, ramp-up, payroll and transition costs.",
+        "solution": "The demo recalculates 12 months and compares three market conditions. Its CSV exposes the assumptions.",
+        "validation": "Ten local tests passed; the public demo serves the verified HTML.",
+        "learning": "Better service and higher margins need not move together.",
+        "limitations": "Illustrative assumptions, not a market forecast, observed EBITDA or causal evidence.",
         "execution": [
-          "No model inference.",
-          "Explicit rules in Python and a JavaScript simulation.",
-          "Fictional requests, teams and policies.",
-          "Sanitized executions, events and destination receipts.",
-          "Eight interactive browser scenarios.",
-          "Local orchestration in n8n Community 2.50.9."
+          "No generative model.",
+          "Deterministic JavaScript engine.",
+          "Fictional business and costs.",
+          "Explicit Aurora Services assumptions.",
+          "Simulation runs in the browser.",
+          "Build and tests run in Node."
         ],
-        "alt": "Lab landing page introducing the three HR processes"
+        "alt": "Type-led cover for the human capital scenario simulator"
       }
     },
     {
@@ -235,42 +265,80 @@
       }
     },
     {
-      "slug": "people-analytics-ai-copilot",
-      "name": "People Analytics AI Copilot",
+      "slug": "hr-workflow-automation-lab",
+      "name": "HR Workflow Automation Lab",
       "status": "published",
       "lastValidated": "2026-12-10",
-      "repository": "https://github.com/gsasr/people-analytics-ai-copilot",
-      "demo": "https://gsasr.github.io/people-analytics-ai-copilot/",
-      "evidence": {"report": "docs/evaluation.md", "architecture": "docs/architecture.md", "desktop": "docs/evidence/desktop.png", "mobile": "docs/evidence/mobile.png", "video": "docs/evidence/demonstracao.webm"},
-      "skills": ["analytics", "data", "automation", "governance", "generative"],
+      "repository": "https://github.com/gsasr/hr-workflow-automation-lab",
+      "demo": "https://gsasr.github.io/hr-workflow-automation-lab/",
+      "evidence": {
+        "report": "docs/evaluation.md",
+        "architecture": "docs/architecture.md",
+        "desktop": "evidence/desktop.png",
+        "mobile": "evidence/mobile.png",
+        "video": "evidence/demonstracao.webm"
+      },
+      "skills": [
+        "automation",
+        "data"
+      ],
       "metrics": [
-        {"value": "58/60", "pt": "Intenções corretas · motor público", "en": "Correct intents · public engine", "kind": "deterministic"},
-        {"value": "24/24", "pt": "Solicitações recusadas quando exigido", "en": "Requests refused when required", "kind": "deterministic"},
-        {"value": "33/37", "pt": "Rótulos corretos · chamadas ao modelo local guiado", "en": "Correct labels · guided local model calls", "kind": "inference"}
+        {
+          "value": "36",
+          "pt": "Execuções técnicas registradas no n8n",
+          "en": "Recorded n8n workflow executions",
+          "kind": "deterministic"
+        },
+        {
+          "value": "6/7",
+          "pt": "Solicitações sintéticas concluídas",
+          "en": "Synthetic requests completed",
+          "kind": "deterministic"
+        },
+        {
+          "value": "3",
+          "pt": "Retentativas agendadas",
+          "en": "Scheduled retries",
+          "kind": "deterministic"
+        }
       ],
       "pt": {
-        "category": "People Analytics",
-        "description": "Explore como rotatividade, absenteísmo e custo de pessoal se relacionam com produtividade, crescimento e margem.",
-        "problem": "Uma liderança precisa identificar onde os indicadores de pessoas mudaram, entender o recorte e avaliar o possível impacto econômico antes de decidir onde investigar.",
-        "approach": "Construí uma empresa fictícia com unidades, períodos e indicadores reproduzíveis. Modelei consultas permitidas e explicitei fórmulas, população e recortes.",
-        "solution": "Um painel executivo com comparação de unidades e coortes, consultas em linguagem natural e uma análise de sensibilidade para custo de saídas.",
-        "validation": "Uma verificação independente em Python e SQLite confere cálculos do motor JavaScript. O conjunto final tem 60 perguntas. A trilha guiada acertou 56/60 no fluxo completo e errou uma recusa exigida.",
-        "learning": "Quando a classificação da intenção e a aritmética são avaliadas separadamente, é possível localizar a origem de uma resposta errada mesmo com o cálculo correto.",
-        "limitations": "O histórico sintético sustenta descrição e sensibilidade sob hipóteses. Causalidade, previsão, retorno de programas e decisões individuais ficam fora do escopo.",
-        "execution": ["Ollama opcional classifica a intenção no CLI local.", "O navegador aplica regras de roteamento e calcula os indicadores sobre agregados.", "Empresa e séries de indicadores fictícias.", "Agregados sintéticos distribuídos com a aplicação. As respostas numéricas são calculadas na consulta.", "Painel, filtros, copiloto e análise de sensibilidade no navegador.", "Servidor estático ou CLI. O modelo local é opcional."],
-        "alt": "Painel do Copilot com indicadores da empresa fictícia e comparações entre unidades"
+        "category": "Operações de RH",
+        "description": "Acompanhe admissões, movimentações e serviços de RH entre sistemas com controle de falhas e revisão humana.",
+        "problem": "Como coordenar rotinas de RH entre equipes, saber o que foi confirmado e retomar uma execução após falha parcial?",
+        "approach": "Modelei três processos sintéticos com estados, dependências, aprovações, retentativas e uma fila persistida em SQLite.",
+        "solution": "Três workflows n8n coordenam duas APIs REST locais. Uma página estática oferece simulação interativa e abre os resultados de teste.",
+        "validation": "Oito cenários automatizados registraram 36 execuções n8n. Uma falha depois da gravação foi recuperada pelo mesmo identificador.",
+        "learning": "Separar tentativa, recibo e conclusão permite identificar o que realmente precisa de intervenção.",
+        "limitations": "Os prazos e dados são sintéticos. As confirmações são representadas por papéis de teste. A página pública executa uma simulação JavaScript.",
+        "execution": [
+          "Sem inferência de modelo.",
+          "Regras explícitas em Python e simulação em JavaScript.",
+          "Solicitações, equipes e políticas fictícias.",
+          "Relatório sanitizado com execuções, eventos e recibos.",
+          "Oito cenários interativos no navegador.",
+          "Orquestração local em n8n Community 2.50.9."
+        ],
+        "alt": "Mesa de operações do laboratório mostrando estado e histórico de uma solicitação de RH"
       },
       "en": {
-        "category": "People Analytics",
-        "description": "Explore how turnover, absenteeism and workforce costs relate to productivity, growth and margin.",
-        "problem": "Leaders need to see where workforce indicators shifted, understand the segment and assess potential financial implications before deciding what to investigate.",
-        "approach": "I built a fictional company with reproducible business units, time periods and indicators. I defined allowed queries and exposed formulas, populations and filters.",
-        "solution": "An executive dashboard with unit and cohort comparisons, natural-language queries and a sensitivity analysis for exit costs.",
-        "validation": "An independent Python and SQLite reference checks the JavaScript engine. The final benchmark contains 60 questions. The guided path scored 56/60 overall and missed one required refusal.",
-        "learning": "Evaluating intent classification and arithmetic separately reveals why a response is wrong even when its calculation is correct.",
-        "limitations": "Synthetic history supports descriptive and sensitivity analysis under stated assumptions. Causality, forecasting, program returns and individual employment decisions are outside scope.",
-        "execution": ["Optional Ollama inference classifies intent in the local CLI.", "Browser rules route queries and calculate indicators over aggregates.", "Fictional company and indicator series.", "Synthetic aggregates ship with the app. Numerical answers are calculated per query.", "Dashboard, filters, copilot and sensitivity analysis run in the browser.", "Static server or CLI. The local model is optional."],
-        "alt": "Copilot dashboard showing fictional workforce indicators and unit comparisons"
+        "category": "HR operations",
+        "description": "Follow admission readiness, internal moves and HR services across systems with failure recovery and human oversight.",
+        "problem": "How can HR coordinate work across teams, know which effects were confirmed and recover from partial failure?",
+        "approach": "I modeled three synthetic processes with state transitions, dependencies, approvals, retries and a SQLite-backed queue.",
+        "solution": "Three n8n workflows coordinate two local REST APIs. A static site provides an interactive simulation and displays the test record.",
+        "validation": "Eight automated scenarios recorded 36 n8n executions. A response lost after commit was recovered using the same job identifier.",
+        "learning": "Separating attempts, receipts and business closure shows where intervention is needed.",
+        "limitations": "Deadlines and data are synthetic. Test roles represent approvers. The public page runs a JavaScript simulation.",
+        "execution": [
+          "No model inference.",
+          "Explicit rules in Python and a JavaScript simulation.",
+          "Fictional requests, teams and policies.",
+          "Sanitized executions, events and destination receipts.",
+          "Eight interactive browser scenarios.",
+          "Local orchestration in n8n Community 2.50.9."
+        ],
+        "alt": "Lab landing page introducing the three HR processes"
       }
     },
     {
@@ -312,7 +380,7 @@
     },
     {
       "slug": "dio-lab-nora-nr1",
-      "name": "Nora — NR-1 Lab",
+      "name": "Nora — NR-1",
       "status": "published",
       "lastValidated": "2026-12-10",
       "repository": "https://github.com/gsasr/dio-lab-nora-nr1",
@@ -386,74 +454,6 @@
         "limitations": "The local sample is small and synthetic. It cannot establish performance for human speech, accents, noise or autonomous operation. The demo uses recorded examples without requesting a microphone.",
         "execution": ["Whisper and Ollama run inference in the local Python path.", "The browser validates the schema, gates confirmation and generates exports.", "Synthetic audio and fictional scenarios.", "Prepared audio, reference transcripts and drafts.", "Playback, editing, validation and export run in the browser.", "CLI with local Whisper and Ollama. Remote adapters require explicit opt-in."],
         "alt": "Voice Intake Lab showing sample audio, its transcript and record review"
-      }
-    },
-    {
-      "slug": "human-capital-business-simulator",
-      "name": "Human Capital Business Simulator",
-      "status": "published",
-      "lastValidated": "2026-12-12",
-      "repository": "https://github.com/gsasr/human-capital-business-simulator",
-      "demo": "https://gsasr.github.io/human-capital-business-simulator/",
-      "cover_label": "WORKFORCE · SCENARIO PLANNING",
-      "evidence": {
-        "report": "README.md"
-      },
-      "skills": [
-        "analytics",
-        "data"
-      ],
-      "metrics": [
-        {
-          "value": "12",
-          "pt": "Meses por cenário",
-          "en": "Months per scenario",
-          "kind": "deterministic"
-        },
-        {
-          "value": "10/10",
-          "pt": "Testes locais do modelo",
-          "en": "Local model tests",
-          "kind": "deterministic"
-        }
-      ],
-      "pt": {
-        "category": "Planejamento de força de trabalho",
-        "description": "Compare como contratação, retenção e produtividade afetam capacidade, atendimento e margem.",
-        "problem": "Como comparar decisões de pessoas sem confundir aumento de capacidade com melhora de margem?",
-        "approach": "Modelei uma operação fictícia com demanda, ramp-up, folha e custos de transição.",
-        "solution": "A demo recalcula 12 meses, compara três condições de mercado e exporta as premissas em CSV.",
-        "validation": "Os 10 testes locais passaram; a demo pública serve o HTML validado.",
-        "learning": "Melhorar atendimento e melhorar margem podem ser objetivos em tensão.",
-        "limitations": "Premissas didáticas, sem projeção de mercado, EBITDA observado ou inferência causal.",
-        "execution": [
-          "Sem modelo generativo.",
-          "Motor determinístico JavaScript.",
-          "Empresa e custos fictícios.",
-          "Premissas explícitas da Aurora Serviços.",
-          "Simulação executada no navegador.",
-          "Build e testes via Node."
-        ],
-        "alt": "Capa tipográfica do simulador de cenários de capital humano"
-      },
-      "en": {
-        "category": "Workforce planning",
-        "description": "Compare how hiring, retention and productivity affect capacity, demand served and margin.",
-        "problem": "How can executives compare workforce decisions without equating higher capacity with higher margins?",
-        "approach": "I modeled a fictional operation with demand, ramp-up, payroll and transition costs.",
-        "solution": "The demo recalculates 12 months and compares three market conditions. Its CSV exposes the assumptions.",
-        "validation": "Ten local tests passed; the public demo serves the verified HTML.",
-        "learning": "Better service and higher margins need not move together.",
-        "limitations": "Illustrative assumptions, not a market forecast, observed EBITDA or causal evidence.",
-        "execution": [
-          "No generative model.",
-          "Deterministic JavaScript engine.",
-          "Fictional business and costs.",
-          "Explicit Aurora Services assumptions.",
-          "Simulation runs in the browser.",
-          "Build and tests run in Node."
-        ],
-        "alt": "Type-led cover for the human capital scenario simulator"
       }
     },
     {
@@ -602,5 +602,151 @@
     "status": "planned",
     "pt": "Previsão de demanda, capacidade operacional e custos de pessoal com dados sintéticos e séries temporais. O plano inclui validação temporal, backtesting, comparação com modelos de referência, intervalos de previsão, explicabilidade e aplicação de estudos em Azure.",
     "en": "Forecast workforce demand, operating capacity and labor costs using synthetic data and time series. The plan includes temporal validation, backtesting, model baselines, prediction intervals, explainability and applications of Azure coursework."
+  },
+  "journeys": [
+    {
+      "projects": [
+        "people-analytics-ai-copilot"
+      ],
+      "pt": {
+        "title": "People Analytics AI Copilot",
+        "problem": "Como interpretar indicadores de pessoas, produtividade, custos e margem sem confundir correlação com causa?",
+        "value": "Compare recortes e confira os denominadores antes de levar uma conclusão à diretoria.",
+        "limit": "A demo usa dados fictícios e regras. A avaliação local não valida inferência para decisões reais."
+      },
+      "en": {
+        "title": "People Analytics AI Copilot",
+        "problem": "How can executives interpret workforce, productivity, cost and margin indicators without mistaking correlation for causation?",
+        "value": "Compare slices and check denominators before presenting a conclusion to the executive team.",
+        "limit": "The demo uses fictional data and rules. Its local evaluation does not validate inference for real decisions."
+      }
+    },
+    {
+      "projects": [
+        "workforce-planning-forecasting-lab",
+        "human-capital-business-simulator"
+      ],
+      "pt": {
+        "title": "Workforce Planning + Human Capital Business Simulator",
+        "problem": "Como dimensionar capacidade para a demanda futura e comparar o efeito financeiro das alternativas?",
+        "value": "Passe da previsão de demanda e da necessidade de pessoal ao efeito de contratar, reter ou ganhar produtividade sobre atendimento e margem.",
+        "limit": "Os dois modelos usam cenários sintéticos e permanecem independentes. Os resultados não são previsões para uma empresa real."
+      },
+      "en": {
+        "title": "Workforce Planning + Human Capital Business Simulator",
+        "problem": "How should leaders staff for future demand and compare the financial effects of their options?",
+        "value": "Move from demand and staffing requirements to how hiring, retention or productivity changes affect service and margin.",
+        "limit": "The two models use synthetic scenarios and remain independent. Their outputs are not forecasts for an actual company."
+      }
+    },
+    {
+      "projects": [
+        "structured-interview-intelligence-lab"
+      ],
+      "pt": {
+        "title": "Structured Interview Intelligence Lab",
+        "problem": "Como verificar a qualidade da evidência de uma entrevista sem pontuar candidatos nem mudar critérios?",
+        "value": "Revise lacunas e contradições, volte ao trecho original e exporte a trilha para revisão humana.",
+        "limit": "Os exemplos são fictícios; a demo usa regras. O experimento com modelo é separado e não autoriza decisões de seleção."
+      },
+      "en": {
+        "title": "Structured Interview Intelligence Lab",
+        "problem": "How can interviewers verify evidence quality without scoring applicants or changing criteria?",
+        "value": "Review gaps and contradictions, open the original excerpt and export a record for human review.",
+        "limit": "Examples are fictional; the demo uses rules. The separate model experiment does not validate hiring decisions."
+      }
+    },
+    {
+      "projects": [
+        "hr-workflow-automation-lab",
+        "hr-onboarding-agent"
+      ],
+      "pt": {
+        "title": "HR Workflow Automation + HR Onboarding Agent",
+        "problem": "Como automatizar rotinas de RH sem perder aprovações, responsáveis e rastreabilidade?",
+        "value": "Do fluxo de solicitação ao plano de admissão, veja como regras tratam pendências, conflitos e falhas.",
+        "limit": "As demos operam com entradas fictícias e não escrevem em sistemas de RH. Os repositórios e as execuções são independentes."
+      },
+      "en": {
+        "title": "HR Workflow Automation + HR Onboarding Agent",
+        "problem": "How can HR automate operations without losing approvals, ownership or traceability?",
+        "value": "From a service request to an onboarding plan, see how rules handle missing information, conflicts and failures.",
+        "limit": "The demos use fictional inputs and do not write to HR systems. Both repositories and runtimes remain independent."
+      }
+    },
+    {
+      "projects": [
+        "dio-lab-nora-nr1"
+      ],
+      "pt": {
+        "title": "Nora — NR-1",
+        "problem": "Como orientar uma primeira consulta sobre riscos psicossociais sem extrapolar o que dizem as fontes públicas?",
+        "value": "Examine fontes, trechos e situações que exigem recusa ou esclarecimento.",
+        "limit": "Escopo educacional e corpus delimitado. Não diagnostica riscos, atesta conformidade nem substitui análise profissional."
+      },
+      "en": {
+        "title": "Nora — NR-1",
+        "problem": "How can HR start a psychosocial-risk inquiry without going beyond what public sources support?",
+        "value": "Inspect the sources, excerpts and cases that call for refusal or clarification.",
+        "limit": "Educational scope and a bounded corpus. It does not diagnose risks, certify compliance or replace professional assessment."
+      }
+    }
+  ],
+  "services": {
+    "people-analytics-ai-copilot": {
+      "url": "https://valoralab.com.br/projetos#matriz",
+      "pt": [
+        "Estratégia de pessoas e indicadores de negócio",
+        "Conheça o serviço de Dashboard Executivo de Pessoas da ValoraLab"
+      ],
+      "en": [
+        "People strategy and business metrics",
+        "Explore ValoraLab’s executive people dashboard service"
+      ]
+    },
+    "workforce-planning-forecasting-lab": {
+      "url": "https://valoralab.com.br/chro-amplificado",
+      "pt": [
+        "Planejamento de capacidade e decisões de força de trabalho",
+        "Conheça o CHRO Amplificado da ValoraLab"
+      ],
+      "en": [
+        "Capacity planning and workforce decisions",
+        "Explore ValoraLab’s CHRO Amplificado service"
+      ]
+    },
+    "human-capital-business-simulator": {
+      "url": "https://valoralab.com.br/chro-amplificado",
+      "pt": [
+        "Decisões de pessoas, execução e impacto econômico",
+        "Conheça o CHRO Amplificado da ValoraLab"
+      ],
+      "en": [
+        "Workforce decisions, execution and financial impact",
+        "Explore ValoraLab’s CHRO Amplificado service"
+      ]
+    },
+    "dio-lab-nora-nr1": {
+      "url": "https://valoralab.com.br/projetos#matriz",
+      "pt": [
+        "Gestão de riscos psicossociais no trabalho",
+        "Conheça a oferta de adequação à NR-1 da ValoraLab"
+      ],
+      "en": [
+        "Managing psychosocial risks at work",
+        "Explore ValoraLab’s NR-1 compliance support service"
+      ]
+    }
+  },
+  "quality": {
+    "report": "https://gsasr.github.io/continuous-quality-pipeline/latest.json",
+    "ran_at": "2026-12-12T15:43:34+00:00",
+    "run_url": "https://github.com/gsasr/continuous-quality-pipeline/actions/runs/48992930140",
+    "counts": {
+      "pass": 142,
+      "fail": 2,
+      "unavailable": 0,
+      "not_run": 0
+    }
   }
 }

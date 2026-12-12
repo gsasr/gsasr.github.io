@@ -2,7 +2,7 @@
 import argparse
 import json
 import shutil
-from datetime import date
+from datetime import date, datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -37,14 +37,14 @@ TEXT = {
         "work": "Projetos de RH e IA aplicada", "case": "Ler estudo de caso", "demo": "Abrir demonstração",
         "code": "Código público", "report": "Relatório e testes", "architecture": "Arquitetura",
         "desktop": "Captura desktop", "mobile": "Captura mobile", "video": "Vídeo da aplicação",
-        "back": "Todos os projetos", "execution": "Como a aplicação executa", "evidence": "Evidências",
+        "back": "Voltar às jornadas", "execution": "Como a aplicação executa", "evidence": "Evidências",
         "metrics": "Resultados de testes internos", "checked": "Links e documentação conferidos em",
         "next": "Próximo estudo de caso", "demonstrated": "Demonstrado", "planned": "Planejado",
         "skillsTitle": "Mapa de competências", "skillsDescription": "Cada competência leva aos projetos em que foi aplicada.",
         "aboutTitle": "Gabriel Santa Rosa", "aboutDescription": "Sou executivo de RH e fundador da ValoraLab. Minha atuação conecta estratégia de pessoas, liderança e execução empresarial. No meu portfólio autoral, investigo como projetar, testar e governar aplicações de IA, com critérios de avaliação e decisões sob responsabilidade humana.",
         "contactTitle": "Vamos conversar", "businessLabel": "Soluções empresariais", "execLabel": "Oportunidades executivas", "techLabel": "Colaboração técnica",
         "businessDesc": "Estratégia de pessoas e execução para empresas.", "execDesc": "Liderança de RH, posições de CHRO e Direção de RH.", "techDesc": "Experimentos, código aberto e avaliação de IA aplicada.",
-        "footer": "Portfólio pessoal independente. Os laboratórios usam dados fictícios ou fontes públicas.",
+        "footer": "Portfólio pessoal independente. Os laboratórios usam dados fictícios ou fontes públicas e não são produtos nem metodologias proprietárias da ValoraLab.",
         "caseLabels": ("Problema", "Abordagem", "Solução", "Validação", "Aprendizados", "Limitações"),
         "executionLabels": ("Inferência real", "Processamento determinístico", "Dados e fontes", "Material pré-processado", "Execução pública", "Execução local opcional"),
         "metricKinds": {"deterministic": "Teste determinístico", "inference": "Experimento com modelo", "predictive": "Validação preditiva"},
@@ -60,14 +60,14 @@ TEXT = {
         "work": "HR and applied AI projects", "case": "Read case study", "demo": "Launch demo",
         "code": "Public code", "report": "Evaluation and tests", "architecture": "Architecture",
         "desktop": "Desktop screenshot", "mobile": "Mobile screenshot", "video": "Application video",
-        "back": "All projects", "execution": "How it runs", "evidence": "Evidence",
+        "back": "Back to journeys", "execution": "How it runs", "evidence": "Evidence",
         "metrics": "Internal test results", "checked": "Links and documentation checked on",
         "next": "Next case study", "demonstrated": "Demonstrated", "planned": "Planned",
         "skillsTitle": "Capability map", "skillsDescription": "See where each capability has been applied.",
         "aboutTitle": "Gabriel Santa Rosa", "aboutDescription": "I am an HR executive and the founder of ValoraLab. My work connects people strategy, leadership and business execution. In my independent portfolio, I explore how to design, test and govern AI applications with explicit evaluation criteria and human decision ownership.",
         "contactTitle": "Let’s talk", "businessLabel": "Business solutions", "execLabel": "Executive opportunities", "techLabel": "Technical collaboration",
         "businessDesc": "People strategy and execution for businesses.", "execDesc": "HR leadership, CHRO and HR Director opportunities.", "techDesc": "Experiments, open code and applied AI evaluation.",
-        "footer": "Independent personal portfolio. Labs use fictional data or public sources.",
+        "footer": "Independent personal portfolio. These labs use fictional data or public sources and are not ValoraLab products or proprietary methods.",
         "caseLabels": ("Problem", "Approach", "Solution", "Validation", "Lessons", "Limitations"),
         "executionLabels": ("Live inference", "Deterministic processing", "Data and sources", "Pre-processed material", "Public execution", "Optional local execution"),
         "metricKinds": {"deterministic": "Deterministic test", "inference": "Model experiment", "predictive": "Predictive validation"},
@@ -105,6 +105,23 @@ def load_catalog():
                 assert metric["value"] and metric[lang] and metric["kind"] in TEXT[lang]["metricKinds"], slug
         assert project["metrics"] and (project.get("cover_label") or (ROOT / "assets" / image_name(project)).is_file()), slug
     assert catalog["planned"]["status"] == "planned" and all(catalog["planned"][key] for key in ("name", *LANG))
+    journeys = catalog["journeys"]
+    assert len(journeys) == 5 and [len(item["projects"]) for item in journeys] == [1, 2, 1, 2, 1]
+    members = [slug for item in journeys for slug in item["projects"]]
+    assert len(set(members)) == len(members)
+    assert members == [project["slug"] for project in catalog["projects"][:len(members)]]
+    for item in journeys:
+        assert all(item[lang][field].strip() for lang in LANG for field in ("title", "problem", "value", "limit"))
+    for slug, service in catalog["services"].items():
+        url = urlsplit(service["url"])
+        assert slug in members and url.scheme == "https" and url.hostname == "valoralab.com.br"
+        assert all(len(service[lang]) == 2 and all(service[lang]) for lang in LANG)
+    quality = catalog["quality"]
+    assert datetime.fromisoformat(quality["ran_at"]).tzinfo
+    assert set(quality["counts"]) == {"pass", "fail", "unavailable", "not_run"}
+    assert all(type(count) is int and count >= 0 for count in quality["counts"].values())
+    assert not quality["counts"]["not_run"]
+    assert quality["run_url"].startswith("https://github.com/gsasr/continuous-quality-pipeline/actions/runs/")
     return catalog
 
 
@@ -212,20 +229,71 @@ def layout(lang, body, project=None):
 """
 
 
-def card(project, lang, featured=False):
-    t, content = TEXT[lang], project[lang]
-    path = case_url(project, lang)
-    name = escape(project["name"])
+JOURNEY_TEXT = {
+    "pt": {
+        "heading": "Cinco jornadas executivas", "intro": "Cinco decisões de negócio, com aplicações que você pode testar e evidências que pode conferir.",
+        "flagship": "Projeto em destaque", "track": "Jornada executiva", "problem": "Problema empresarial", "value": "Valor demonstrado",
+        "limit": "Limites", "catalog": "Todos os projetos", "catalogIntro": "Catálogo técnico completo. Cada caso tem demonstração, código e evidências.",
+        "quality": "Qualidade e confiabilidade", "snapshot": "Última rodada completa verificada na publicação:",
+        "statuses": ("Aprovações", "Falhas", "Indisponíveis", "Não executados"),
+        "result": "Duas verificações mobile do Human Capital Business Simulator falharam em Chromium emulado a 390 × 844: largura de rolagem e sequência de interação. O acesso por HTTP passou.",
+        "qualityDetail": "O painel acompanha disponibilidade, aspectos técnicos e interações do navegador. A rodada é um registro datado, não uma garantia de qualidade ou disponibilidade.",
+        "dashboard": "Consultar painel e histórico", "run": "Ver execução e evidências", "latest": "Relatório mais recente (JSON)",
+        "institution": "Na ValoraLab", "serviceDisclaimer": "Link institucional. Este laboratório é pessoal e independente; não integra a oferta nem a metodologia da ValoraLab.",
+    },
+    "en": {
+        "heading": "Five executive journeys", "intro": "Five business decisions, with applications you can try and evidence you can inspect.",
+        "flagship": "Featured project", "track": "Executive journey", "problem": "Business problem", "value": "Value demonstrated",
+        "limit": "Limits", "catalog": "All projects", "catalogIntro": "The complete technical catalog. Each case links to a demo, public code and evidence.",
+        "quality": "Quality and reliability", "snapshot": "Latest complete run verified at publication:",
+        "statuses": ("Passed", "Failed", "Unavailable", "Not run"),
+        "result": "Two Human Capital Business Simulator mobile checks failed in emulated Chromium at 390 × 844: scroll width and the interaction sequence. HTTP access passed.",
+        "qualityDetail": "The dashboard tracks availability, technical checks and browser interactions. This dated run does not guarantee quality or availability.",
+        "dashboard": "Open dashboard and history", "run": "View run and evidence", "latest": "Latest report (JSON)",
+        "institution": "At ValoraLab", "serviceDisclaimer": "Institutional link. This personal, independent lab is not part of ValoraLab’s services or methods.",
+    },
+}
+
+
+def journey_card(journey, projects, lang, featured=False):
+    t, jt = TEXT[lang], JOURNEY_TEXT[lang]
+    copy = journey[lang]
+    members = [projects[key] for key in journey["projects"]]
+    first = members[0]
+    title = link(case_url(first, lang), copy["title"]) if featured else escape(copy["title"])
+    metrics = "".join(f'<div><dt>{jt[key]}</dt><dd>{escape(copy[key])}</dd></div>' for key in ("problem", "value", "limit"))
+    links = "".join(
+        f'<div><dt>{escape(project["name"])}</dt><dd>'
+        f'{link(case_url(project, lang), t["case"], cls="text-link")} '
+        f'{link(project["demo"], t["demo"], external=True)} '
+        f'{link(evidence_url(project, "report"), t["report"], external=True)}</dd></div>'
+        for project in members)
+    visual = f'<div class="project-image">{image(first, lang, eager=True)}</div>' if featured else ""
     css = "project featured" if featured else "project"
-    return f"""<article class="{css}">
-  <div class="project-image">{image(project, lang, eager=featured)}</div>
-  <div class="project-copy">
-    <p class="eyebrow">{escape(content["category"])}</p>
-    <h3>{link(path, project["name"])}</h3>
-    <p>{escape(content["description"])}</p>
-    <div class="inline-links">{link(path, t["case"], cls="text-link")} {link(project["demo"], t["demo"], external=True)}</div>
+    return f"""<article class="{css}" data-journey="{escape(first['slug'])}">
+  {visual}<div class="project-copy">
+    <p class="eyebrow">{jt["flagship" if featured else "track"]}</p><h3>{title}</h3>
+    <dl class="journey-summary">{metrics}</dl><dl class="journey-labs">{links}</dl>
   </div>
 </article>"""
+
+
+def quality_section(quality, project, lang):
+    t = JOURNEY_TEXT[lang]
+    stamp = datetime.fromisoformat(quality["ran_at"])
+    shown = stamp.strftime("%d/%m/%Y, %H:%M UTC" if lang == "pt" else "%Y-%m-%d, %H:%M UTC")
+    tally = "".join(f'<div><dt>{label}</dt><dd>{quality["counts"][key]}</dd></div>' for key, label in
+                    zip(("pass", "fail", "unavailable", "not_run"), t["statuses"]))
+    return f"""<section class="band" id="quality"><div class="wrap section">
+  <div class="section-title"><p class="eyebrow">{escape(project["name"])}</p><h2>{t["quality"]}</h2></div>
+  <div class="quality-panel">
+    <p>{t["snapshot"]} <time datetime="{escape(quality["ran_at"])}">{shown}</time>.</p>
+    <dl class="quality-tally">{tally}</dl>
+    <p>{t["result"]}</p><p>{t["qualityDetail"]}</p>
+    <p class="quality-links">{link(project["demo"], t["dashboard"], external=True)}
+      {link(quality["run_url"], t["run"], external=True)} {link(quality["report"], t["latest"], external=True)}</p>
+  </div>
+</div></section>"""
 
 
 def skill_map(projects, lang):
@@ -243,16 +311,12 @@ def skill_map(projects, lang):
 def home(catalog, lang):
     t = TEXT[lang]
     projects = catalog["projects"]
-    planned = catalog["planned"]
+    jt = JOURNEY_TEXT[lang]
+    lookup = {project["slug"]: project for project in projects}
     heading = "<br>".join(map(escape, t["heading"].splitlines()))
-    cards = card(projects[0], lang, featured=True) + '<div class="project-grid">' + "".join(
-        card(project, lang) for project in projects[1:]) + "</div>"
-    planned_card = ""
-    if not any(project["name"] == planned["name"] for project in projects):
-        planned_card = (
-            f'<aside class="planned"><p class="eyebrow">{t["planned"]}</p>'
-            f'<h3>{escape(planned["name"])}</h3><p>{escape(planned[lang])}</p></aside>'
-        )
+    cards = "".join(journey_card(item, lookup, lang, featured=index == 0)
+                    for index, item in enumerate(catalog["journeys"]))
+    all_projects = "".join(f'<li>{link(case_url(project, lang), project["name"])}</li>' for project in projects)
     contacts = "".join(
         f'<article><h3>{t[key + "Label"]}</h3><p>{t[key + "Desc"]}</p>{link(url, label, external=True, cls="text-link")}</article>'
         for key, label, url in (("business", "ValoraLab", VALORA), ("exec", "LinkedIn", LINKEDIN), ("tech", "GitHub", GITHUB))
@@ -268,13 +332,17 @@ def home(catalog, lang):
   </div>
 </section>
 <section class="wrap section" id="projects">
-  <div class="section-title"><p class="eyebrow">{t["portfolio"]}</p><h2>{t["work"]}</h2></div>
-  {cards}
+  <div class="section-title"><p class="eyebrow">{t["portfolio"]}</p><h2>{jt["heading"]}</h2><p>{jt["intro"]}</p></div>
+  <div class="journey-list">{cards}</div>
 </section>
+<section class="wrap section" id="all-projects">
+  <div class="section-title"><h2>{jt["catalog"]}</h2><p>{jt["catalogIntro"]}</p></div>
+  <ul class="all-projects">{all_projects}</ul>
+</section>
+{quality_section(catalog["quality"], lookup["continuous-quality-pipeline"], lang)}
 <section class="band" id="skills"><div class="wrap section">
   <div class="section-title"><h2>{t["skillsTitle"]}</h2><p>{t["skillsDescription"]}</p></div>
   <dl class="skill-map">{skill_map(projects, lang)}</dl>
-  {planned_card}
 </div></section>
 <section class="wrap section about" id="about">
   <div><p class="eyebrow">{t["about"]}</p><h2>{t["aboutTitle"]}</h2></div>
@@ -309,7 +377,7 @@ def figure(lang, model):
             f'<p>{escape(caption["method"])}</p>{link(model["documentation"], caption["documentation"], external=True)}</figure>')
 
 
-def case(project, following, lang):
+def case(project, following, lang, service=None):
     t, content = TEXT[lang], project[lang]
     fields = []
     for key, label in zip(CASE_FIELDS, t["caseLabels"]):
@@ -321,6 +389,14 @@ def case(project, following, lang):
                 validation += figure(lang, project["model"])
         fields.append(f'<section id="{key}" class="case-section"><h2>{label}</h2>'
                       f'<p>{escape(content[key])}</p>{validation}</section>')
+    service_note = ""
+    if service:
+        jt = JOURNEY_TEXT[lang]
+        heading, label = service[lang]
+        service_note = (f'<aside class="case-section service-note" aria-labelledby="institutional-service">'
+                        f'<h2 id="institutional-service">{jt["institution"]}</h2>'
+                        f'<p>{escape(heading)}. {link(service["url"], label, external=True, cls="text-link")}</p>'
+                        f'<p>{jt["serviceDisclaimer"]}</p></aside>')
     modes = "".join(f'<div><dt>{label}</dt><dd>{escape(detail)}</dd></div>'
                     for label, detail in zip(t["executionLabels"], content["execution"]))
     reference = "".join(f'<li>{link(evidence_url(project, key), t[key], external=True)}</li>'
@@ -338,7 +414,7 @@ def case(project, following, lang):
 </div></div>
 <div class="wrap case-content">
   <figure class="case-image">{image(project, lang, eager=True)}<figcaption>{escape(content["alt"])}</figcaption></figure>
-  <div class="case-grid"><div>{"".join(fields)}</div>
+  <div class="case-grid"><div>{"".join(fields)}{service_note}</div>
     <aside class="case-aside">
       <h2>{t["execution"]}</h2><dl class="execution">{modes}</dl>
       <h2>{t["skills"]}</h2><p>{escape(skills)}</p>
@@ -369,7 +445,7 @@ def build(output):
     for lang in LANG:
         pages[home_url(lang)] = home(catalog, lang)
         for index, project in enumerate(projects):
-            pages[case_url(project, lang)] = case(project, projects[(index + 1) % len(projects)], lang)
+            pages[case_url(project, lang)] = case(project, projects[(index + 1) % len(projects)], lang, catalog["services"].get(project["slug"]))
     for route, html in pages.items():
         directory = output / route.strip("/")
         directory.mkdir(parents=True, exist_ok=True)
