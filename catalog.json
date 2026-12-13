@@ -740,13 +740,17 @@
   },
   "quality": {
     "report": "https://gsasr.github.io/continuous-quality-pipeline/latest.json",
-    "ran_at": "2026-12-12T15:43:34+00:00",
-    "run_url": "https://github.com/gsasr/continuous-quality-pipeline/actions/runs/48992930140",
+    "ran_at": "2026-12-13T16:22:40+00:00",
+    "run_url": "https://github.com/gsasr/continuous-quality-pipeline/actions/runs/49133511620",
     "counts": {
-      "pass": 142,
-      "fail": 2,
+      "pass": 144,
+      "fail": 0,
       "unavailable": 0,
       "not_run": 0
+    },
+    "notes": {
+      "pt": "Após a correção do Human Capital Business Simulator, o ensaio em 390 × 844 confirmou largura de rolagem de 390 px, recálculo dos indicadores e exportação do CSV com a base e o plano.",
+      "en": "After the Human Capital Business Simulator fix, the 390 × 844 test confirmed a 390 px scroll width, recalculated indicators and a CSV containing both the baseline and the plan."
     }
   }
 }
