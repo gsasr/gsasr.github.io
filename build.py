@@ -121,6 +121,9 @@ def load_catalog():
     assert set(quality["counts"]) == {"pass", "fail", "unavailable", "not_run"}
     assert all(type(count) is int and count >= 0 for count in quality["counts"].values())
     assert not quality["counts"]["not_run"]
+    if "notes" in quality:
+        assert set(quality["notes"]) == set(LANG)
+        assert all(isinstance(note, str) and note.strip() for note in quality["notes"].values())
     assert quality["run_url"].startswith("https://github.com/gsasr/continuous-quality-pipeline/actions/runs/")
     return catalog
 
@@ -289,7 +292,7 @@ def quality_section(quality, project, lang):
   <div class="quality-panel">
     <p>{t["snapshot"]} <time datetime="{escape(quality["ran_at"])}">{shown}</time>.</p>
     <dl class="quality-tally">{tally}</dl>
-    <p>{t["result"]}</p><p>{t["qualityDetail"]}</p>
+    <p>{escape(quality.get("notes", {}).get(lang, t["result"]))}</p><p>{t["qualityDetail"]}</p>
     <p class="quality-links">{link(project["demo"], t["dashboard"], external=True)}
       {link(quality["run_url"], t["run"], external=True)} {link(quality["report"], t["latest"], external=True)}</p>
   </div>
