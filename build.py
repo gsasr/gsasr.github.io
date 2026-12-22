@@ -41,10 +41,10 @@ TEXT = {
         "metrics": "Resultados de testes internos", "checked": "Links e documentação conferidos em",
         "next": "Próximo estudo de caso", "demonstrated": "Demonstrado", "planned": "Planejado",
         "skillsTitle": "Mapa de competências", "skillsDescription": "Cada competência leva aos projetos em que foi aplicada.",
-        "aboutTitle": "Gabriel Santa Rosa", "aboutDescription": "Sou executivo de RH e fundador da ValoraLab. Minha atuação conecta estratégia de pessoas, liderança e execução empresarial. No meu portfólio autoral, investigo como projetar, testar e governar aplicações de IA, com critérios de avaliação e decisões sob responsabilidade humana.",
+        "aboutTitle": "Gabriel Santa Rosa", "aboutDescription": "Meu trabalho em RH conecta liderança, planejamento da força de trabalho e desempenho organizacional. Neste portfólio, construo modelos e aplicações para testar escolhas de gestão. Documento as premissas, os erros encontrados e os motivos para avançar ou interromper um experimento.",
         "contactTitle": "Vamos conversar", "businessLabel": "Soluções empresariais", "execLabel": "Oportunidades executivas", "techLabel": "Colaboração técnica",
         "businessDesc": "Estratégia de pessoas e execução para empresas.", "execDesc": "Liderança de RH, posições de CHRO e Direção de RH.", "techDesc": "Experimentos, código aberto e avaliação de IA aplicada.",
-        "footer": "Portfólio pessoal independente. Os laboratórios usam dados fictícios ou fontes públicas e não são produtos nem metodologias proprietárias da ValoraLab.",
+        "footer": "Portfólio pessoal de Gabriel Santa Rosa. Os laboratórios são independentes da ValoraLab e usam dados fictícios ou fontes públicas.",
         "caseLabels": ("Problema", "Abordagem", "Solução", "Validação", "Aprendizados", "Limitações"),
         "executionLabels": ("Inferência real", "Processamento determinístico", "Dados e fontes", "Material pré-processado", "Execução pública", "Execução local opcional"),
         "metricKinds": {"deterministic": "Teste determinístico", "inference": "Experimento com modelo", "predictive": "Validação preditiva"},
@@ -64,10 +64,10 @@ TEXT = {
         "metrics": "Internal test results", "checked": "Links and documentation checked on",
         "next": "Next case study", "demonstrated": "Demonstrated", "planned": "Planned",
         "skillsTitle": "Capability map", "skillsDescription": "See where each capability has been applied.",
-        "aboutTitle": "Gabriel Santa Rosa", "aboutDescription": "I am an HR executive and the founder of ValoraLab. My work connects people strategy, leadership and business execution. In my independent portfolio, I explore how to design, test and govern AI applications with explicit evaluation criteria and human decision ownership.",
+        "aboutTitle": "Gabriel Santa Rosa", "aboutDescription": "My HR work connects leadership, workforce planning and organizational performance. In this portfolio, I build models and applications to test management decisions. I document assumptions, errors and the reasons to proceed or stop.",
         "contactTitle": "Let’s talk", "businessLabel": "Business solutions", "execLabel": "Executive opportunities", "techLabel": "Technical collaboration",
         "businessDesc": "People strategy and execution for businesses.", "execDesc": "HR leadership, CHRO and HR Director opportunities.", "techDesc": "Experiments, open code and applied AI evaluation.",
-        "footer": "Independent personal portfolio. These labs use fictional data or public sources and are not ValoraLab products or proprietary methods.",
+        "footer": "Gabriel Santa Rosa’s personal portfolio. These labs are independent of ValoraLab and use synthetic data or public sources.",
         "caseLabels": ("Problem", "Approach", "Solution", "Validation", "Lessons", "Limitations"),
         "executionLabels": ("Live inference", "Deterministic processing", "Data and sources", "Pre-processed material", "Public execution", "Optional local execution"),
         "metricKinds": {"deterministic": "Deterministic test", "inference": "Model experiment", "predictive": "Predictive validation"},
@@ -234,21 +234,21 @@ def layout(lang, body, project=None):
 
 JOURNEY_TEXT = {
     "pt": {
-        "heading": "Cinco jornadas executivas", "intro": "Cinco decisões de negócio, com aplicações que você pode testar e evidências que pode conferir.",
-        "flagship": "Projeto em destaque", "track": "Jornada executiva", "problem": "Problema empresarial", "value": "Valor demonstrado",
+        "heading": "Cinco questões para a direção de RH", "intro": "Do diagnóstico à execução, cada estudo mostra o problema, o que foi testado e os limites do resultado.",
+        "flagship": "Projeto em destaque", "track": "Jornada executiva", "problem": "Problema empresarial", "value": "Como avaliar",
         "limit": "Limites", "catalog": "Todos os projetos", "catalogIntro": "Catálogo técnico completo. Cada caso tem demonstração, código e evidências.",
-        "quality": "Qualidade e confiabilidade", "snapshot": "Última rodada completa verificada na publicação:",
+        "quality": "Qualidade e confiabilidade", "snapshot": "Verificação registrada em",
         "statuses": ("Aprovações", "Falhas", "Indisponíveis", "Não executados"),
         "result": "Duas verificações mobile do Human Capital Business Simulator falharam em Chromium emulado a 390 × 844: largura de rolagem e sequência de interação. O acesso por HTTP passou.",
         "qualityDetail": "O painel acompanha disponibilidade, aspectos técnicos e interações do navegador. A rodada é um registro datado, não uma garantia de qualidade ou disponibilidade.",
         "dashboard": "Consultar painel e histórico", "run": "Ver execução e evidências", "latest": "Relatório mais recente (JSON)",
-        "institution": "Na ValoraLab", "serviceDisclaimer": "Link institucional. Este laboratório é pessoal e independente; não integra a oferta nem a metodologia da ValoraLab.",
+        "institution": "Na ValoraLab", "serviceDisclaimer": "Link institucional. Este laboratório pessoal é independente da atuação da ValoraLab.",
     },
     "en": {
-        "heading": "Five executive journeys", "intro": "Five business decisions, with applications you can try and evidence you can inspect.",
-        "flagship": "Featured project", "track": "Executive journey", "problem": "Business problem", "value": "Value demonstrated",
+        "heading": "Five questions for HR leadership", "intro": "Each study explains the problem, what I tested and where the findings apply.",
+        "flagship": "Featured project", "track": "Executive journey", "problem": "Business problem", "value": "What to examine",
         "limit": "Limits", "catalog": "All projects", "catalogIntro": "The complete technical catalog. Each case links to a demo, public code and evidence.",
-        "quality": "Quality and reliability", "snapshot": "Latest complete run verified at publication:",
+        "quality": "Quality and reliability", "snapshot": "Recorded quality check on",
         "statuses": ("Passed", "Failed", "Unavailable", "Not run"),
         "result": "Two Human Capital Business Simulator mobile checks failed in emulated Chromium at 390 × 844: scroll width and the interaction sequence. HTTP access passed.",
         "qualityDetail": "The dashboard tracks availability, technical checks and browser interactions. This dated run does not guarantee quality or availability.",
@@ -311,31 +311,119 @@ def skill_map(projects, lang):
     return "".join(rows)
 
 
+NEWSLETTER = "https://www.linkedin.com/newsletters/rh-de-valor-7311145806034604033"
+LAB = SITE + "/hr-workflow-automation-lab/"
+EXEC = {
+    "pt": {
+        "role": "Executivo de RH · Fundador da ValoraLab",
+        "heading": "Estratégia de pessoas.\nDecisões de negócio.",
+        "intro": "Como dimensionar equipes sem comprometer a margem? Quando a IA pode apoiar uma decisão de RH? Construo simulações e testo essas escolhas com dados fictícios.",
+        "example": "Aurora · empresa fictícia",
+        "gap": "R$ 483.760",
+        "unit": "de diferença no resultado em 12 meses",
+        "question": "Dois planos atendem 98,2% dos pedidos. O que muda entre investir em retenção e aumentar a produtividade?",
+        "run": "Comparar os planos",
+        "browse": "Ver decisões de RH",
+        "talk": "Conversar no LinkedIn",
+        "selected": "Três decisões de liderança",
+        "note": "Experimentos autorais com dados sintéticos. Os números descrevem os testes do laboratório.",
+        "cases": [
+            ("Planejamento", "Quando ampliar a equipe?", "Compare a demanda prevista com a capacidade disponível. Teste o custo de contratar cedo demais ou de esperar até a fila crescer.", "Examinar a previsão", SITE + "/workforce-planning-forecasting-lab/"),
+            ("People Analytics", "O indicador sustenta a conclusão?", "Em 60 perguntas de teste, o motor público identificou 58 intenções. Confira a base de cálculo e os limites antes de levar o resultado à diretoria.", "Investigar os indicadores", SITE + "/people-analytics-ai-copilot/"),
+            ("Governança de IA", "Quem pode autorizar uma mudança?", "Mantive a IA fora da execução. Em 4 de 64 pares, mudar um marcador fictício alterou a triagem. Explore os controles e a revisão humana.", "Explorar a arquitetura", LAB + "architecture.html"),
+        ],
+        "catalog": "Ver os dez projetos",
+        "writing": "RH de Valor",
+        "column": "Na minha newsletter, escrevo sobre liderança, desenho organizacional e as escolhas que aproximam a gestão de pessoas dos resultados do negócio.",
+        "subscribe": "Ler RH de Valor no LinkedIn",
+        "labTitle": "Da automação à decisão de manter a IA em teste",
+        "labBody": "Separei a autoridade para executar tarefas da avaliação dos agentes. Em 84 pedidos sintéticos, a V3 corrigiu uma decisão da V1 e introduziu quatro erros. Bloqueei a mudança e testei a reversão com uma cópia isolada da referência.",
+        "links": ["Arquitetura", "Agentes", "Governança", "Desempenho", "Versões e reversão", "Equidade e contestação"],
+    },
+    "en": {
+        "role": "HR executive · Founder of ValoraLab",
+        "heading": "People strategy.\nBusiness decisions.",
+        "intro": "How do we plan staffing without compromising margins? When can AI support an HR decision? I build simulations to test these choices using synthetic data.",
+        "example": "Aurora · fictional company",
+        "gap": "R$483,760",
+        "unit": "difference in operating profit over 12 months",
+        "question": "Two plans fill 98.2% of orders. What changes when you invest in retention or improve productivity?",
+        "run": "Compare plans · select EN",
+        "browse": "Explore HR decisions",
+        "talk": "Connect on LinkedIn",
+        "selected": "Three decisions for HR leaders",
+        "note": "These independent experiments use synthetic data. Figures reflect lab results.",
+        "cases": [
+            ("Workforce planning", "When should we expand the team?", "Compare demand forecasts with available capacity. Explore the cost of hiring too early or waiting for a backlog to build.", "Explore the forecast", SITE + "/workforce-planning-forecasting-lab/"),
+            ("People analytics", "Does the metric support the conclusion?", "The public engine identified the intent behind 58 of 60 test questions. Check the denominator and limitations before presenting to the board.", "Examine the metrics", SITE + "/people-analytics-ai-copilot/"),
+            ("AI governance", "Who can authorize a change?", "I kept AI out of the execution path. Changing a fictional attribute altered routing in 4 of 64 pairs. Explore the controls and human review process.", "Explore the architecture · PT", LAB + "architecture.html"),
+        ],
+        "catalog": "Browse all ten projects",
+        "writing": "RH de Valor",
+        "column": "In my Portuguese newsletter, I write about leadership, organizational design and how decisions about people affect business outcomes.",
+        "subscribe": "Read RH de Valor on LinkedIn · PT",
+        "labTitle": "Why I kept AI in the lab",
+        "labBody": "I separated the authority to execute tasks from the evaluation of agents. Across 84 synthetic requests, V3 fixed one V1 error and introduced four new ones. I blocked the release and tested rollback on an isolated copy of the baseline. The demos below are in Portuguese.",
+        "links": ["Architecture", "Agents", "Governance", "Performance", "Versions and rollback", "Fairness and appeals"],
+    },
+}
+
+
+def executive_intro(lang):
+    copy = EXEC[lang]
+    heading = "<br>".join(map(escape, copy["heading"].splitlines()))
+    tiles = "".join(
+        f'<article><p class="eyebrow">0{i} / {escape(area)}</p><h3>{escape(title)}</h3>'
+        f'<p>{escape(body)}</p>{link(url, label, cls="text-link", external=True)}</article>'
+        for i, (area, title, body, label, url) in enumerate(copy["cases"], 1))
+    return f"""
+<section class="hero">
+ <div class="wrap hero-inner executive">
+  <div><p class="identity">{copy['role']}</p><h1>{heading}</h1>
+   <p class="lead">{copy['intro']}</p>
+   <div class="actions">{link('#decisions', copy['browse'], cls='button primary')}
+   {link(LINKEDIN, copy['talk'], cls='hero-link', external=True)}</div>
+  </div>
+  <aside class="aurora">
+   <p class="eyebrow">{copy['example']}</p>
+   <strong>{copy['gap']}</strong><p>{copy['unit']}</p>
+   <p>{copy['question']}</p>
+   {link(SITE+'/human-capital-business-simulator/',copy['run'],cls='button secondary',external=True)}
+  </aside>
+ </div>
+</section>
+<section class="wrap section decisions" id="decisions">
+ <h2>{copy['selected']}</h2><p>{copy['note']}</p>
+ <div class="lead-cases">{tiles}</div>
+ <div class="inline-links">{link('#all-projects',copy['catalog'],cls='text-link')}
+ {link(NEWSLETTER,copy['subscribe'],cls='text-link',external=True)}</div>
+</section>"""
+
+
+def lab_section(lang):
+    copy = EXEC[lang]
+    pages = ("architecture", "agents", "governance", "monitor", "lifecycle", "responsible")
+    links = "".join(link(LAB + page + ".html", label, cls="text-link", external=True)
+                    for page, label in zip(pages, copy["links"], strict=True))
+    return f"""<section class="case-section"><h2>{copy['labTitle']}</h2>
+    <p>{copy['labBody']}</p><div class="inline-links">{links}</div></section>"""
+
+
 def home(catalog, lang):
     t = TEXT[lang]
     projects = catalog["projects"]
     jt = JOURNEY_TEXT[lang]
     lookup = {project["slug"]: project for project in projects}
-    heading = "<br>".join(map(escape, t["heading"].splitlines()))
+    copy = EXEC[lang]
     cards = "".join(journey_card(item, lookup, lang, featured=index == 0)
                     for index, item in enumerate(catalog["journeys"]))
     all_projects = "".join(f'<li>{link(case_url(project, lang), project["name"])}</li>' for project in projects)
     contacts = "".join(
         f'<article><h3>{t[key + "Label"]}</h3><p>{t[key + "Desc"]}</p>{link(url, label, external=True, cls="text-link")}</article>'
-        for key, label, url in (("business", "ValoraLab", VALORA), ("exec", "LinkedIn", LINKEDIN), ("tech", "GitHub", GITHUB))
+        for key, label, url in (("exec", "LinkedIn", LINKEDIN), ("business", "ValoraLab", VALORA), ("tech", "GitHub", GITHUB))
     )
     return layout(lang, f"""
-<section class="hero">
-  <div class="wrap hero-inner">
-    <p class="identity">{escape(ROLE)}</p>
-    <h1>{heading}</h1>
-    <p class="lead">{t["intro"]}</p>
-    <p class="identity" style="margin-top:1.5rem">{'Aurora fictícia · Dois planos atendem 98,2% dos pedidos. O que explica R$ 483.760 de diferença no resultado anual?' if lang == 'pt' else 'Fictional company · Two plans fill 98.2% of orders. What explains a R$483,760 gap in annual profit?'}</p>
-    <div class="actions">{link("https://gsasr.github.io/human-capital-business-simulator/", "Comparar os planos" if lang == "pt" else "Compare plans · select EN", cls="button primary", external=True)}
-    {link(VALORA, t["business"], cls="hero-link", external=True)}
-    {link("#projects", t["browse"], cls="button secondary")} {link(LINKEDIN, "LinkedIn", cls="hero-link", external=True)}</div>
-  </div>
-</section>
+{executive_intro(lang)}
 <section class="wrap section" id="projects">
   <div class="section-title"><p class="eyebrow">{t["portfolio"]}</p><h2>{jt["heading"]}</h2><p>{jt["intro"]}</p></div>
   <div class="journey-list">{cards}</div>
@@ -353,6 +441,9 @@ def home(catalog, lang):
   <div><p class="eyebrow">{t["about"]}</p><h2>{t["aboutTitle"]}</h2></div>
   <div><p>{t["aboutDescription"]}</p>{link(LINKEDIN, "LinkedIn", cls="text-link", external=True)}</div>
 </section>
+<section class="band"><div class="wrap section about">
+  <h2>{copy["writing"]}</h2><div><p>{copy["column"]}</p>{link(NEWSLETTER,copy["subscribe"],external=True,cls="text-link")}</div>
+</div></section>
 <section class="contact" id="contact"><div class="wrap section">
   <h2>{t["contactTitle"]}</h2><div class="contact-grid">{contacts}</div>
 </div></section>""")
@@ -419,7 +510,7 @@ def case(project, following, lang, service=None):
 </div></div>
 <div class="wrap case-content">
   <figure class="case-image">{image(project, lang, eager=True)}<figcaption>{escape(content["alt"])}</figcaption></figure>
-  <div class="case-grid"><div>{"".join(fields)}{service_note}</div>
+  <div class="case-grid"><div>{lab_section(lang) if project["slug"] == "hr-workflow-automation-lab" else ""}{"".join(fields)}{service_note}</div>
     <aside class="case-aside">
       <h2>{t["execution"]}</h2><dl class="execution">{modes}</dl>
       <h2>{t["skills"]}</h2><p>{escape(skills)}</p>
