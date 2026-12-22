@@ -141,7 +141,7 @@
           "kind": "deterministic"
         },
         {
-          "value": "10/10",
+          "value": "12/12",
           "pt": "Testes locais do modelo",
           "en": "Local model tests",
           "kind": "deterministic"
@@ -153,7 +153,7 @@
         "problem": "Como comparar decisões de pessoas sem confundir aumento de capacidade com melhora de margem?",
         "approach": "Modelei uma operação fictícia com demanda, ramp-up, folha e custos de transição.",
         "solution": "A demo recalcula 12 meses, compara três condições de mercado e exporta as premissas em CSV.",
-        "validation": "Os 10 testes locais passaram; a demo pública serve o HTML validado.",
+        "validation": "Os 12 testes locais passaram, incluindo a busca pelo menor ganho que cumpre a meta de atendimento e supera o resultado da base.",
         "learning": "Melhorar atendimento e melhorar margem podem ser objetivos em tensão.",
         "limitations": "Premissas didáticas, sem projeção de mercado, EBITDA observado ou inferência causal.",
         "execution": [
@@ -172,7 +172,7 @@
         "problem": "How can executives compare workforce decisions without equating higher capacity with higher margins?",
         "approach": "I modeled a fictional operation with demand, ramp-up, payroll and transition costs.",
         "solution": "The demo recalculates 12 months and compares three market conditions. Its CSV exposes the assumptions.",
-        "validation": "Ten local tests passed; the public demo serves the verified HTML.",
+        "validation": "Twelve local tests passed, including a search for the lowest tested productivity gain that meets the service target and beats baseline profit.",
         "learning": "Better service and higher margins need not move together.",
         "limitations": "Illustrative assumptions, not a market forecast, observed EBITDA or causal evidence.",
         "execution": [
