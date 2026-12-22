@@ -194,7 +194,7 @@ def layout(lang, body, project=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description)}">
-<meta name="theme-color" content="#101d31">
+<meta name="theme-color" content="#0c2038">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{escape(title)}</title>
 <link rel="canonical" href="{url}">
@@ -330,7 +330,9 @@ def home(catalog, lang):
     <p class="identity">{escape(ROLE)}</p>
     <h1>{heading}</h1>
     <p class="lead">{t["intro"]}</p>
-    <div class="actions">{link(VALORA, t["business"], cls="button primary", external=True)}
+    <p class="identity" style="margin-top:1.5rem">{'Aurora fictícia · Dois planos atendem 98,2% dos pedidos. O que explica R$ 483.760 de diferença no resultado anual?' if lang == 'pt' else 'Fictional company · Two plans fill 98.2% of orders. What explains a R$483,760 gap in annual profit?'}</p>
+    <div class="actions">{link("https://gsasr.github.io/human-capital-business-simulator/", "Comparar os planos" if lang == "pt" else "Compare plans · select EN", cls="button primary", external=True)}
+    {link(VALORA, t["business"], cls="hero-link", external=True)}
     {link("#projects", t["browse"], cls="button secondary")} {link(LINKEDIN, "LinkedIn", cls="hero-link", external=True)}</div>
   </div>
 </section>
@@ -440,7 +442,7 @@ def build(output):
             cover = ('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">'
                      '<rect width="1200" height="675" fill="#142c38"/><rect x="72" y="83" width="1056" height="510" rx="32" fill="#1d4050" stroke="#acd4d4"/>'
                      '<path d="M120 420H1080M120 470H870M120 520H950" stroke="#80aabd" stroke-width="4" opacity=".35"/>'
-                     f'<text x="120" y="230" fill="#d4f3bc" font-family="sans-serif" font-size="29">{escape(project["cover_label"])}</text>'
+                     f'<text x="120" y="230" fill="#a1ebdc" font-family="sans-serif" font-size="29">{escape(project["cover_label"])}</text>'
                      f'<text x="120" y="327" fill="#fff" font-family="sans-serif" font-size="49" font-weight="700">{escape(project["name"])}</text>'
                      '<text x="120" y="392" fill="#d7e6ea" font-family="sans-serif" font-size="25">Gabriel Santa Rosa · Applied AI Portfolio</text></svg>')
             (output / "assets" / image_name(project)).write_text(cover, encoding="utf-8")
