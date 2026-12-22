@@ -213,3 +213,33 @@ body > header .gs-home { display:inline-flex; align-items:center; gap:.7rem; tex
 body > header .monogram { display:inline-grid; place-items:center; flex:none; width:38px; height:38px; padding:0; background:#0c2038; color:#a1ebdc; border:1px solid #319187; border-radius:8px; font-size:14px; font-weight:750; letter-spacing:.03em; }
 h1,h2 { text-wrap:balance; }
 @media(max-width:480px){body > header .gs-home{font-size:.86rem;gap:.5rem}}
+
+/* Executive overview, localized and usable without scripts. */
+.executive { display:grid; grid-template-columns:1.52fr 1fr; align-items:center; gap:clamp(2rem,5vw,5rem); }
+.executive h1 { font-size:clamp(2.3rem,4.15vw,3.85rem); letter-spacing:-.055em; line-height:1.07; }
+.executive .lead { max-width:49ch; font-size:clamp(1rem,1.48vw,1.2rem); }
+.executive .identity { margin-bottom:1rem; }
+.aurora { padding:clamp(1.25rem,2.6vw,2.25rem); background:#0c2038db; border:1px solid #5a8998; border-top:4px solid var(--sky); border-radius:.75rem; }
+.aurora .eyebrow { color:var(--sky); }
+.aurora strong { display:block; font-size:clamp(2rem,3.6vw,3.4rem); letter-spacing:-.045em; line-height:1.15; margin-top:.9rem; font-variant-numeric:tabular-nums; }
+.aurora strong+p { color:#c9ddea; font-size:.95rem; }
+.aurora p+p { border-top:1px solid #507183; margin:1.2rem 0; padding-top:1.1rem; }
+.decisions { padding-bottom:1.35rem; }
+.decisions>p { color:var(--muted); margin-top:.6rem; }
+.lead-cases { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; margin:1.6rem 0 .6rem; }
+.lead-cases article { display:flex; flex-direction:column; align-items:flex-start; background:white; padding:1.45rem; border:1px solid var(--line); border-top:3px solid var(--blue); border-radius:.5rem; }
+.lead-cases h3 { font-size:clamp(1.35rem,1.85vw,1.65rem); }
+.lead-cases h3+p { margin:1rem 0; color:var(--muted); }
+.lead-cases a { margin-top:auto; }
+.journey-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.journey-list .featured { grid-column:1/-1; }
+.journey-list .project { border-radius:.5rem; }
+.journey-list .project-copy { padding:clamp(1.2rem,2.3vw,1.8rem); }
+.journey-summary { gap:.6rem; }
+@media(max-width:950px){
+ .executive,.lead-cases,.journey-list { grid-template-columns:minmax(0,1fr); }
+ .executive { gap:1.6rem; padding-block:2.3rem; }
+ .executive h1 { font-size:clamp(2rem,7.3vw,3.85rem); }
+ .lead-cases article { padding:1.2rem; }
+}
+@media print { .aurora,.aurora strong+p,.aurora .eyebrow { color:black; background:white; } }
