@@ -1,14 +1,14 @@
 :root {
   color-scheme: light;
-  --ink: #12223a;
-  --muted: #465970;
-  --navy: #101d31;
-  --navy-deep: #0b1527;
-  --blue: #1654aa;
-  --sky: #91caff;
-  --lime: #c4ec83;
-  --paper: #f7f8fa;
-  --line: #d5deea;
+  --ink: #10233d;
+  --muted: #475e70;
+  --navy: #0c2038;
+  --navy-deep: #0c2038;
+  --blue: #006961;
+  --sky: #a1ebdc;
+  --lime: #a1ebdc;
+  --paper: #f5f8fa;
+  --line: #d5e1e5;
   --wrap: 1180px;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   color: var(--ink);
@@ -40,14 +40,14 @@ p { max-width: 70ch; }
 .masthead a:hover { color: var(--sky); }
 .masthead .language { justify-self: end; color: var(--sky); letter-spacing: .02em; }
 .brand { display: inline-flex; align-items: center; gap: .75rem; justify-self: start; font-size: .97rem; font-weight: 650; white-space: nowrap; }
-.monogram { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid #668158; color: var(--lime); font-size: .8rem; letter-spacing: .045em; }
+.monogram { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid #319187; color: var(--lime); font-size: .8rem; letter-spacing: .045em; }
 .hero, .case-hero {
   color: #f4f7ff;
   background:
-    radial-gradient(ellipse at 81% 36%, #24486a 0, transparent 59%),
-    linear-gradient(120deg, var(--navy-deep), #172d48);
+    radial-gradient(ellipse at 81% 36%, #104657 0, transparent 59%),
+    linear-gradient(120deg, var(--navy-deep), #122e48);
 }
-.hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 3px solid #9fbf74; }
+.hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 3px solid #319187; }
 .hero::before {
   position: absolute;
   z-index: -1;
@@ -64,8 +64,8 @@ p { max-width: 70ch; }
 .lead { color: #dce8f6; font-size: clamp(1rem, 2vw, 1.22rem); margin-top: 1.45rem; max-width: 55ch; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin-top: 1.85rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: .55rem 1rem; border: 1px solid transparent; border-radius: 3px; text-decoration: none; font-weight: 675; }
-.primary { color: #12223a; background: var(--lime); }
-.primary:hover { background: #deffc0; }
+.primary { color: #10233d; background: var(--lime); }
+.primary:hover { background: #e1f7f2; }
 .secondary { color: #f3f7ff; border-color: #8ba8c5; background: #111f3470; }
 .secondary:hover { background: #294b6f; }
 .hero-link { color: #e8f3ff; padding: .65rem .25rem; }
@@ -79,7 +79,7 @@ p { max-width: 70ch; }
 .featured { display: grid; grid-template-columns: 1.21fr 1fr; }
 .project-image { display: grid; place-items: center; background: #dfe8f3; padding: clamp(.55rem, 1.8vw, 1.5rem); border-bottom: 1px solid var(--line); }
 .featured .project-image { border-bottom: 0; border-right: 1px solid var(--line); }
-.project-image img, .case-image img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #101d31; border-radius: 4px; box-shadow: 0 .3rem 1rem #1527402a; }
+.project-image img, .case-image img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0c2038; border-radius: 4px; box-shadow: 0 .3rem 1rem #1527402a; }
 .project-copy { padding: clamp(1.05rem, 2.8vw, 2.2rem); display: flex; flex-direction: column; align-items: flex-start; }
 .featured .project-copy { justify-content: center; }
 .featured h3 { font-size: clamp(1.8rem, 3.8vw, 3.1rem); }
@@ -201,3 +201,15 @@ p { max-width: 70ch; }
 .service-note { background: var(--paper); border: 1px solid var(--line); padding: 1.15rem; margin-block: .85rem; }
 .service-note p + p { margin-top: .75rem; }
 @media (max-width: 640px) { .all-projects { columns: 1; } }
+
+/* Gabriel Santa Rosa | Personal portfolio */
+body { font-family:"Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+button, input, select, textarea { font-family:inherit; }
+body > header { background:#0c2038; color:#f5f8fa; border-bottom:2px solid #319187; }
+body > header a:not(.button) { color:#f5f8fa; text-underline-offset:.2em; }
+body > header a:not(.button):hover { color:#a1ebdc; }
+body > header :focus-visible { outline:3px solid #a1ebdc; outline-offset:3px; }
+body > header .gs-home { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; font-size:.95rem; font-weight:650; letter-spacing:0; line-height:1.25; }
+body > header .monogram { display:inline-grid; place-items:center; flex:none; width:38px; height:38px; padding:0; background:#0c2038; color:#a1ebdc; border:1px solid #319187; border-radius:8px; font-size:14px; font-weight:750; letter-spacing:.03em; }
+h1,h2 { text-wrap:balance; }
+@media(max-width:480px){body > header .gs-home{font-size:.86rem;gap:.5rem}}
