@@ -743,17 +743,17 @@
   },
   "quality": {
     "report": "https://gsasr.github.io/continuous-quality-pipeline/latest.json",
-    "ran_at": "2026-12-13T16:22:40+00:00",
-    "run_url": "https://github.com/gsasr/continuous-quality-pipeline/actions/runs/49133511620",
+    "ran_at": "2026-12-22T21:48:00+00:00",
+    "run_url": "https://github.com/gsasr/continuous-quality-pipeline/actions/runs/51178291931",
     "counts": {
-      "pass": 144,
+      "pass": 153,
       "fail": 0,
       "unavailable": 0,
       "not_run": 0
     },
     "notes": {
-      "pt": "Após a correção do Human Capital Business Simulator, o ensaio em 390 × 844 confirmou largura de rolagem de 390 px, recálculo dos indicadores e exportação do CSV com a base e o plano.",
-      "en": "After the Human Capital Business Simulator fix, the 390 × 844 test confirmed a 390 px scroll width, recalculated indicators and a CSV containing both the baseline and the plan."
+      "pt": "Registro histórico da execução 51178291931 em dez entradas. Inclui verificações HTTP de sete páginas internas do laboratório de RH, do painel e do relatório disponível antes da publicação. Consulte o painel para a rodada mais recente.",
+      "en": "Historical snapshot of run 51178291931 across ten entries. Includes HTTP checks for seven HR lab pages, the dashboard and the report available before deployment. See the dashboard for the latest run."
     }
   }
 }
