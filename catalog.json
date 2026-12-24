@@ -24,7 +24,13 @@
         "learning": "Quando a classificação da intenção e a aritmética são avaliadas separadamente, é possível localizar a origem de uma resposta errada mesmo com o cálculo correto.",
         "limitations": "O histórico sintético sustenta descrição e sensibilidade sob hipóteses. Causalidade, previsão, retorno de programas e decisões individuais ficam fora do escopo.",
         "execution": ["Ollama opcional classifica a intenção no CLI local.", "O navegador aplica regras de roteamento e calcula os indicadores sobre agregados.", "Empresa e séries de indicadores fictícias.", "Agregados sintéticos distribuídos com a aplicação. As respostas numéricas são calculadas na consulta.", "Regras identificam perguntas previstas e calculam indicadores. Ollama é opcional na linha de comando.", "Servidor estático ou CLI. O modelo local é opcional."],
-        "alt": "Painel do Copilot com indicadores da empresa fictícia e comparações entre unidades"
+        "alt": "Painel do Copilot com indicadores da empresa fictícia e comparações entre unidades",
+        "executive": {
+          "decision": "Qual indicador merece uma investigação antes da reunião de diretoria?",
+          "test": "Compare duas unidades no mesmo período, observe a taxa de saídas e confira o denominador e o custo estimado antes de interpretar a diferença.",
+          "evidence": "As regras reconheceram 58 de 60 intenções e recusaram 24 de 24 solicitações que exigiam recusa no conjunto de teste. Isso não mede causalidade nem acerto integral.",
+          "gate": "Validar as perguntas inéditas e os cálculos com dados autorizados, inclusive critérios de recusa. Um indicador só deve orientar uma ação após validação do recorte e da hipótese."
+        }
       },
       "en": {
         "category": "People Analytics",
@@ -36,7 +42,13 @@
         "learning": "Evaluating intent classification and arithmetic separately reveals why a response is wrong even when its calculation is correct.",
         "limitations": "Synthetic history supports descriptive and sensitivity analysis under stated assumptions. Causality, forecasting, program returns and individual employment decisions are outside scope.",
         "execution": ["Optional Ollama inference classifies intent in the local CLI.", "Browser rules route queries and calculate indicators over aggregates.", "Fictional company and indicator series.", "Synthetic aggregates ship with the app. Numerical answers are calculated per query.", "Rules recognize supported queries and compute metrics. Ollama is optional in the command line.", "Static server or CLI. The local model is optional."],
-        "alt": "Copilot dashboard showing fictional workforce indicators and unit comparisons"
+        "alt": "Copilot dashboard showing fictional workforce indicators and unit comparisons",
+        "executive": {
+          "decision": "Which workforce indicator warrants investigation before the board meeting?",
+          "test": "Compare two units over the same period. Check the exit-rate denominator and estimated cost before interpreting the difference.",
+          "evidence": "Rules recognized 58 of 60 intents and refused 24 of 24 requests requiring refusal in the test set. Neither measure establishes causality or full-response accuracy.",
+          "gate": "Test unseen questions and calculations on authorized data, including refusal criteria. Validate the population and hypothesis before acting on a metric."
+        }
       }
     },
     {
@@ -76,7 +88,7 @@
           "value": "288",
           "pt": "Previsões verificadas entre Python e navegador por configuração",
           "en": "Python/browser forecasts checked per configuration",
-          "kind": "inference"
+          "kind": "deterministic"
         }
       ],
       "pt": {
@@ -96,7 +108,13 @@
           "O navegador calcula previsões com parâmetros exportados. A referência selecionada é a previsão sazonal simples.",
           "O treinamento pode ser reproduzido localmente em Python."
         ],
-        "alt": "Visão executiva do laboratório com demanda, FTE, capacidade e custo em quatro unidades"
+        "alt": "Visão executiva do laboratório com demanda, FTE, capacidade e custo em quatro unidades",
+        "executive": {
+          "decision": "Quando contratar, ajustar capacidade ou manter uma reserva?",
+          "test": "Selecione uma unidade e um horizonte, altere a produtividade e examine as horas e FTE necessários. Observe também a faixa de demanda, não só o valor central.",
+          "evidence": "O naive sazonal foi escolhido na validação; no teste final, WAPE de 13,23%. A faixa nominal de 80% cobriu 63% das observações agregadas. A precisão diminui sob choque.",
+          "gate": "Definir tolerância de erro e custo de serviço por unidade. Recalibrar as faixas com dados reais autorizados e testar choques antes de recomendar dimensionamento."
+        }
       },
       "en": {
         "category": "Strategic workforce planning",
@@ -115,7 +133,13 @@
           "The browser computes forecasts from exported parameters. The seasonal naïve method is the selected baseline.",
           "Training can be reproduced locally in Python."
         ],
-        "alt": "Executive view of the lab with demand, FTE, available capacity and costs across four units"
+        "alt": "Executive view of the lab with demand, FTE, available capacity and costs across four units",
+        "executive": {
+          "decision": "When should leaders hire, rebalance capacity or preserve a buffer?",
+          "test": "Choose a unit and horizon, change productivity, and examine required hours and FTE. Consider the demand interval, not just its midpoint.",
+          "evidence": "Seasonal naïve was selected during validation; final-test WAPE was 13.23%. The nominal 80% interval covered 63% of pooled observations. Performance worsens under shocks.",
+          "gate": "Agree on error tolerance and service cost by unit. Recalibrate intervals with authorized operational data and stress-test before recommending staffing."
+        }
       }
     },
     {
@@ -153,7 +177,7 @@
         "problem": "Como comparar decisões de pessoas sem confundir aumento de capacidade com melhora de margem?",
         "approach": "Modelei uma operação fictícia com demanda, ramp-up, folha e custos de transição.",
         "solution": "A demo recalcula 12 meses, compara três condições de mercado e exporta as premissas em CSV.",
-        "validation": "Os 12 testes locais passaram, incluindo a busca pelo menor ganho que cumpre a meta de atendimento e supera o resultado da base.",
+        "validation": "Os 12 testes locais passaram, incluindo a busca pelo menor ganho que cumpre a meta de atendimento e supera o resultado da base. No cenário de referência, retenção e produtividade geram resultados operacionais distintos, mesmo com atendimento arredondado igual. A diferença é uma saída do modelo, não um benefício realizado.",
         "learning": "Melhorar atendimento e melhorar margem podem ser objetivos em tensão.",
         "limitations": "Premissas didáticas, sem projeção de mercado, EBITDA observado ou inferência causal.",
         "execution": [
@@ -164,7 +188,13 @@
           "Simulação financeira por fórmulas com dados fictícios. Os ganhos são hipóteses editáveis.",
           "Build e testes via Node."
         ],
-        "alt": "Capa tipográfica do simulador de cenários de capital humano"
+        "alt": "Capa tipográfica do simulador de cenários de capital humano",
+        "executive": {
+          "decision": "Qual plano entrega atendimento sem destruir resultado operacional?",
+          "test": "Em Aurora, compare retenção e produtividade no mercado de referência. Altere o ganho esperado e teste a meta de atendimento sem arredondamento.",
+          "evidence": "Com premissas padrão, retenção gera R$ 1.489.808 e produtividade R$ 1.973.568 em 12 meses: diferença simulada de R$ 483.760. Ambos arredondam para 98,2% de atendimento, mas perdem quantidades diferentes de pedidos.",
+          "gate": "Validar custos de implementação, viabilidade do ganho, qualidade e risco de adoção com finanças e operações. Não tratar a diferença simulada como retorno realizado."
+        }
       },
       "en": {
         "category": "Workforce planning",
@@ -172,7 +202,7 @@
         "problem": "How can executives compare workforce decisions without equating higher capacity with higher margins?",
         "approach": "I modeled a fictional operation with demand, ramp-up, payroll and transition costs.",
         "solution": "The demo recalculates 12 months and compares three market conditions. Its CSV exposes the assumptions.",
-        "validation": "Twelve local tests passed, including a search for the lowest tested productivity gain that meets the service target and beats baseline profit.",
+        "validation": "Twelve local tests passed, including a search for the lowest tested productivity gain that meets the service target and beats baseline profit. In the reference scenario, retention and productivity yield different operating profits despite the same rounded service rate. The gap is a model output, not a realized benefit.",
         "learning": "Better service and higher margins need not move together.",
         "limitations": "Illustrative assumptions, not a market forecast, observed EBITDA or causal evidence.",
         "execution": [
@@ -183,7 +213,13 @@
           "A formula-based financial simulation with fictional data and adjustable assumptions.",
           "Build and tests run in Node."
         ],
-        "alt": "Type-led cover for the human capital scenario simulator"
+        "alt": "Type-led cover for the human capital scenario simulator",
+        "executive": {
+          "decision": "Which plan meets service needs without eroding operating profit?",
+          "test": "In Aurora, compare retention with productivity under the reference market. Change the expected gain and test the unrounded service target.",
+          "evidence": "Under default assumptions, retention yields BRL 1,489,808 and productivity BRL 1,973,568 over 12 months: a simulated BRL 483,760 gap. Both round to 98.2% service but leave different numbers of orders unfilled.",
+          "gate": "Validate implementation costs, achievable gains, service quality and adoption risk with finance and operations. The simulated gap is not realized return."
+        }
       }
     },
     {
@@ -242,7 +278,13 @@
           "Regras localizam evidências em entrevistas fictícias. A comparação com Qwen foi feita localmente.",
           "Inferência e avaliação reproduzíveis com instalação local do modelo."
         ],
-        "alt": "Laboratório de entrevistas exibindo os critérios de preparação e o seletor de cenário"
+        "alt": "Laboratório de entrevistas exibindo os critérios de preparação e o seletor de cenário",
+        "executive": {
+          "decision": "Que evidência ainda falta para uma entrevista ser defensável?",
+          "test": "Abra uma entrevista fictícia, localize o trecho de origem de uma evidência e identifique lacunas ou contradições. Revise o registro antes de exportar.",
+          "evidence": "No conjunto sintético, regras obtiveram 76,92% de precisão e 83,33% de recall na extração de evidências; Qwen teve 50% e 25%. O resultado justifica manter as regras neste laboratório.",
+          "gate": "Validar consistência entre revisores, representatividade e vínculos com critérios de trabalho. Usar apenas para apoiar registro e revisão; nenhuma decisão de seleção é automática."
+        }
       },
       "en": {
         "category": "Interview governance",
@@ -261,7 +303,13 @@
           "Rules identify evidence in fictional interviews. Qwen was evaluated separately on a local machine.",
           "Reproducible inference and evaluation with a locally installed model."
         ],
-        "alt": "Interview lab showing preparation criteria and the scenario selector"
+        "alt": "Interview lab showing preparation criteria and the scenario selector",
+        "executive": {
+          "decision": "What evidence is still missing for a defensible interview record?",
+          "test": "Open a fictional interview, trace a finding to its source excerpt and identify gaps or contradictions. Review the record before export.",
+          "evidence": "On the synthetic set, rules achieved 76.92% precision and 83.33% recall for evidence extraction; Qwen achieved 50% and 25%. That supports retaining rules in this lab.",
+          "gate": "Validate reviewer consistency, representativeness and job-related criteria. Use only for recordkeeping and review; never automate a selection decision."
+        }
       }
     },
     {
@@ -322,7 +370,13 @@
           "Simulação por regras e reprodução de testes. Os agentes e fluxos n8n foram avaliados em ambiente separado.",
           "Orquestração local em n8n Community 2.50.9."
         ],
-        "alt": "Mesa de operações do laboratório mostrando estado e histórico de uma solicitação de RH"
+        "alt": "Mesa de operações do laboratório mostrando estado e histórico de uma solicitação de RH",
+        "executive": {
+          "decision": "Que etapa automatizar primeiro, e quem pode liberar a execução?",
+          "test": "Simule uma solicitação, provoque uma falha e confira recibo, tentativa, recuperação e aprovação. Na trilha de agentes, examine uma decisão bloqueada.",
+          "evidence": "Oito testes integrados registraram 36 execuções n8n; 6 de 7 solicitações sintéticas concluíram. Na V1, 4 de 64 pares sintéticos mudaram de rota. A IA permanece fora da execução.",
+          "gate": "Exigir trilha auditável, responsáveis, reprocessamento idempotente e zero avanço indevido nos casos reservados. Revisar exceções e controles de acesso antes de qualquer piloto real."
+        }
       },
       "en": {
         "category": "HR operations",
@@ -341,7 +395,13 @@
           "Rule-based simulation and replay of recorded tests. Agents and n8n workflows were evaluated separately.",
           "Local orchestration in n8n Community 2.50.9."
         ],
-        "alt": "Lab landing page introducing the three HR processes"
+        "alt": "Lab landing page introducing the three HR processes",
+        "executive": {
+          "decision": "Which step should be automated first, and who can authorize execution?",
+          "test": "Simulate a request, trigger a failure, and inspect receipts, attempts, recovery and approval. In the agent evaluation, inspect a blocked decision.",
+          "evidence": "Eight integration tests recorded 36 n8n executions; 6 of 7 synthetic requests completed. In V1, routing changed in 4 of 64 synthetic pairs. AI remains outside execution.",
+          "gate": "Require an audit trail, owners, idempotent recovery and no improper advancement on held-out cases. Review exceptions and access controls before any operational pilot."
+        }
       }
     },
     {
@@ -366,7 +426,13 @@
         "learning": "Uma regra de bloqueio explícita torna visível o que a equipe precisa resolver antes de prosseguir.",
         "limitations": "O fluxo usa políticas fictícias, requer aprovação humana e não se integra a sistemas de RH. O caminho CrewAI exige modelo configurado e pode gerar custos conforme o provedor.",
         "execution": ["CrewAI é opcional na execução Python com modelo configurado separadamente.", "Regras JavaScript montam e validam o plano a cada execução pública.", "Entradas e políticas fictícias.", "O JSON pré-gerado serve de gabarito dos testes. A demo calcula a saída a cada execução.", "Regras em JavaScript montam o plano. CrewAI é opcional no Python e pode exigir um provedor pago.", "CLI Python determinístico e trilha CrewAI opcional."],
-        "alt": "Demonstração de onboarding com etapas de validação e um plano de tarefas"
+        "alt": "Demonstração de onboarding com etapas de validação e um plano de tarefas",
+        "executive": {
+          "decision": "O que impede o onboarding de começar sem lacunas ou conflitos?",
+          "test": "Execute o cenário completo e compare com dados ausentes ou regras conflitantes. Examine prazos, dependências e o bloqueio para revisão humana.",
+          "evidence": "Três cenários verificam o contrato de referência; o fluxo completo prepara tarefas, sem aprová-las. É uma execução de regras, não uma avaliação de eficácia de CrewAI.",
+          "gate": "Comparar omissões, prazos e esforço de revisão com um checklist simples e políticas aprovadas. Só integrar a sistemas de RH depois da validação de responsáveis e controles."
+        }
       },
       "en": {
         "category": "HR operations",
@@ -378,7 +444,13 @@
         "learning": "An explicit blocking rule shows the team what it must resolve before proceeding.",
         "limitations": "The workflow uses fictional policies, requires human approval and omits HR system integration. CrewAI requires a configured model and charges may apply depending on the provider.",
         "execution": ["Optional CrewAI inference in Python requires a separately configured model.", "JavaScript rules build and validate the plan in each public run.", "Fictional inputs and policies.", "Pre-generated JSON is a test fixture. The demo calculates its own output on each run.", "JavaScript rules build the plan. Optional CrewAI runs in Python and may require a paid provider.", "Deterministic Python CLI and optional CrewAI path."],
-        "alt": "Onboarding demo showing validation steps and a task plan"
+        "alt": "Onboarding demo showing validation steps and a task plan",
+        "executive": {
+          "decision": "What prevents onboarding from starting with gaps or conflicting rules?",
+          "test": "Run the complete scenario and compare it with missing data or conflicting rules. Inspect deadlines, dependencies and the mandatory human-review gate.",
+          "evidence": "Three scenarios check the reference contract; the complete workflow prepares tasks without approving them. This tests rules, not CrewAI effectiveness.",
+          "gate": "Compare omissions, deadlines and review effort with a simple checklist and approved policies. Connect HR systems only after owners and controls are validated."
+        }
       }
     },
     {
@@ -405,7 +477,13 @@
         "learning": "Uma referência formalmente válida pode acompanhar uma resposta incompleta. Convém avaliar citação e completude como critérios distintos.",
         "limitations": "O corpus e as respostas revisadas têm escopo delimitado. A inferência local obteve resultados exploratórios em três chamadas e a aplicação serve para estudo, sem substituir orientação profissional.",
         "execution": ["O CLI Python tem trilha experimental com Ollama.", "Busca lexical, filtros de elegibilidade e regras de saída executam no navegador.", "Perguntas de teste e cenários ilustrativos. As referências normativas são fontes públicas.", "Respostas de referência revisadas e métricas salvas.", "Busca lexical e respostas previamente redigidas, com fontes públicas. A geração com Ollama ocorre apenas no experimento local.", "CLI Python, com avaliação exploratória via Ollama."],
-        "alt": "Nora mostrando uma resposta de referência e as fontes associadas"
+        "alt": "Nora mostrando uma resposta de referência e as fontes associadas",
+        "executive": {
+          "decision": "Quando uma consulta sobre riscos deve ser encaminhada a um especialista?",
+          "test": "Explore uma pergunta coberta pelo corpus e uma que exige esclarecimento ou recusa. Confira o trecho de referência, a data e os limites.",
+          "evidence": "A suíte web verificou 26 de 26 comportamentos esperados. No ensaio local, 2 de 3 chamadas passaram na régua automática, mas as respostas normativas estavam incompletas na revisão editorial.",
+          "gate": "Submeter fontes e vigência à revisão especializada e medir completude em perguntas inéditas. Não usar a demo para diagnosticar riscos ou atestar conformidade."
+        }
       },
       "en": {
         "category": "Knowledge retrieval",
@@ -417,7 +495,13 @@
         "learning": "A formally valid reference can accompany an incomplete answer. Citation and completeness deserve separate checks.",
         "limitations": "The corpus and reviewed answers have limited coverage. The local inference results are exploratory across three calls. The lab is educational and professional guidance is required for decisions.",
         "execution": ["The Python CLI includes an experimental Ollama path.", "Lexical search, evidence eligibility and response rules run in the browser.", "Test questions and illustrative scenarios. Regulatory references are public sources.", "Reviewed reference responses and saved metrics.", "Lexical search and prewritten answers with public sources. Ollama generation is confined to a local experiment.", "Python CLI with exploratory Ollama evaluation."],
-        "alt": "Nora showing a reference answer and its associated sources"
+        "alt": "Nora showing a reference answer and its associated sources",
+        "executive": {
+          "decision": "When should a risk-related question be escalated to a specialist?",
+          "test": "Explore a question covered by the corpus and one requiring clarification or refusal. Check the reference excerpt, date and scope.",
+          "evidence": "The web suite verified 26 of 26 expected behaviors. In the local experiment, 2 of 3 calls passed the automated criterion, but the regulatory answers were incomplete on editorial review.",
+          "gate": "Have a specialist review sources and effective dates, and evaluate completeness on unseen questions. Do not use the demo to diagnose risks or certify compliance."
+        }
       }
     },
     {
@@ -444,7 +528,13 @@
         "learning": "Validade estrutural e exatidão do conteúdo são medidas diferentes. A revisão humana precisa ver a transcrição e os campos incertos.",
         "limitations": "A amostra local é pequena e sintética, sem base para extrapolar a voz humana, sotaques, ruído ou operação autônoma. A demo usa exemplos gravados e não solicita microfone.",
         "execution": ["Whisper e Ollama executam inferência na trilha Python local.", "O navegador valida o esquema, controla confirmação e gera a exportação.", "Áudios sintéticos e situações fictícias.", "Áudios, transcrições de referência e rascunhos preparados.", "Áudios e rascunhos preparados. O navegador verifica o formato do registro e exige revisão humana.", "CLI com Whisper local e Ollama. Adaptadores remotos exigem seleção explícita."],
-        "alt": "Voice Intake Lab mostrando áudio de exemplo, transcrição e revisão do registro"
+        "alt": "Voice Intake Lab mostrando áudio de exemplo, transcrição e revisão do registro",
+        "executive": {
+          "decision": "Quais informações precisam ser conferidas antes de transformar um relato em ação?",
+          "test": "Compare a transcrição de referência com o rascunho preparado. Corrija um campo e observe como a validação de formato e a confirmação humana condicionam a exportação.",
+          "evidence": "Os cinco rascunhos locais passaram no contrato; só 2 de 19 valores esperados coincidiram exatamente (10,5% de cobertura no ensaio sintético). Formato correto não comprova fato correto.",
+          "gate": "Medir precisão e omissões por campo com amostras autorizadas e revisão humana, protegendo os dados. Não liberar registros automáticos sem critérios de aceitação."
+        }
       },
       "en": {
         "category": "Multimodal AI",
@@ -456,7 +546,13 @@
         "learning": "Structural validity and content accuracy measure different things. Reviewers need to see the transcript and uncertain fields.",
         "limitations": "The local sample is small and synthetic. It cannot establish performance for human speech, accents, noise or autonomous operation. The demo uses recorded examples without requesting a microphone.",
         "execution": ["Whisper and Ollama run inference in the local Python path.", "The browser validates the schema, gates confirmation and generates exports.", "Synthetic audio and fictional scenarios.", "Prepared audio, reference transcripts and drafts.", "Prepared audio and drafts. The browser checks the record format and requires human review.", "CLI with local Whisper and Ollama. Remote adapters require explicit opt-in."],
-        "alt": "Voice Intake Lab showing sample audio, its transcript and record review"
+        "alt": "Voice Intake Lab showing sample audio, its transcript and record review",
+        "executive": {
+          "decision": "Which information must be checked before turning a spoken report into action?",
+          "test": "Compare the reference transcript with the prepared draft. Correct a field and observe how format validation and human confirmation govern export.",
+          "evidence": "All five local drafts met the schema; only 2 of 19 expected values matched exactly (10.5% coverage in the synthetic trial). Correct format does not establish factual accuracy.",
+          "gate": "Measure field-level accuracy and omissions on authorized samples with human review and data protection. Do not release automatic records without acceptance criteria."
+        }
       }
     },
     {
@@ -507,7 +603,13 @@
           "Comparação de relatórios fictícios já preparados. A coleta e o classificador são ferramentas locais separadas.",
           "CLI usa Python sem serviços pagos."
         ],
-        "alt": "Capa tipográfica do laboratório de auditoria de presença digital"
+        "alt": "Capa tipográfica do laboratório de auditoria de presença digital",
+        "executive": {
+          "decision": "Quais pontos da comunicação institucional merecem verificação antes de investir?",
+          "test": "Compare relatórios fictícios e separe achados observados, proxies e itens não verificados. Escolha uma recomendação que possa ser testada.",
+          "evidence": "O classificador acertou 17 de 18 rótulos de CTA no teste sintético, contra 12 de 18 pelas regras. Não mede alcance, reputação, ranking nem contratação.",
+          "gate": "Validar a coleta em páginas públicas e relacionar a hipótese a um indicador de comunicação ou marca empregadora. Aderência a RH é indireta, não um caso de resultado comercial."
+        }
       },
       "en": {
         "category": "Digital presence diagnostics",
@@ -526,7 +628,13 @@
           "Comparison of precomputed fictional reports. Collection and classification run separately on a local machine.",
           "Python CLI without paid services."
         ],
-        "alt": "Type-led cover for the Digital Presence Audit Agent"
+        "alt": "Type-led cover for the Digital Presence Audit Agent",
+        "executive": {
+          "decision": "Which institutional communication issues merit verification before investment?",
+          "test": "Compare fictional reports and separate observed findings, proxies and unverified items. Select a recommendation that could be tested.",
+          "evidence": "The classifier matched 17 of 18 CTA labels on the synthetic test, versus 12 of 18 for rules. This measures neither reach, reputation, ranking nor hiring.",
+          "gate": "Validate collection on public pages and connect the hypothesis to a communication or employer-brand metric. Its HR relevance is indirect, not a commercial outcome."
+        }
       }
     },
     {
@@ -577,7 +685,13 @@
           "Consulta a verificações publicadas. A disponibilidade de uma página não mede o acerto de um modelo.",
           "Monitor Python e Chromium em Actions."
         ],
-        "alt": "Capa tipográfica do painel de qualidade e confiabilidade do portfólio"
+        "alt": "Capa tipográfica do painel de qualidade e confiabilidade do portfólio",
+        "executive": {
+          "decision": "Que evidência é necessária para manter ou bloquear uma versão do portfólio?",
+          "test": "Abra o painel, identifique data, execução e cobertura. Diferencie falha, indisponibilidade e teste não executado antes de comparar rodadas.",
+          "evidence": "Os 22 testes locais cobrem falhas, evidência ausente e histórico. O painel registra verificações reais do pipeline, com escopo e data; não mede acurácia de modelos.",
+          "gate": "Definir checks obrigatórios por ativo, critérios de bloqueio e responsáveis por exceções. Conferir o relatório da rodada vigente, sem transformar uma aprovação histórica em SLA."
+        }
       },
       "en": {
         "category": "Quality and reliability",
@@ -596,7 +710,13 @@
           "Read-only access to published checks. Page availability does not measure model accuracy.",
           "Python monitoring and Chromium in Actions."
         ],
-        "alt": "Type-led cover for the portfolio quality and reliability dashboard"
+        "alt": "Type-led cover for the portfolio quality and reliability dashboard",
+        "executive": {
+          "decision": "What evidence is needed to keep or block a portfolio release?",
+          "test": "Open the dashboard and identify the timestamp, run and coverage. Distinguish failure, unavailability and not-run checks before comparing runs.",
+          "evidence": "Twenty-two local tests cover failures, missing evidence and history. The dashboard records real pipeline checks with scope and date; it does not measure model accuracy.",
+          "gate": "Define mandatory checks by asset, blocking criteria and exception owners. Inspect the current run report rather than treating a historical pass as an SLA."
+        }
       }
     }
   ],

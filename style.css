@@ -243,3 +243,13 @@ h1,h2 { text-wrap:balance; }
  .lead-cases article { padding:1.2rem; }
 }
 @media print { .aurora,.aurora strong+p,.aurora .eyebrow { color:black; background:white; } }
+
+/* Executive decision brief: practical action, bounded evidence, next gate. */
+.executive-brief { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: .5rem; padding: clamp(1.2rem, 3vw, 2.2rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.executive-brief h2 { font-size: clamp(1.55rem, 3vw, 2.55rem); line-height: 1.16; max-width: 33ch; margin-bottom: 1.3rem; text-wrap: pretty; }
+.executive-brief dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.8vw, 2rem); }
+.executive-brief dl > div { border-top: 1px solid var(--line); padding-top: .85rem; min-width: 0; }
+.executive-brief dt { font-weight: 720; color: var(--blue); margin-bottom: .4rem; }
+.executive-brief dd { color: var(--ink); font-size: .97rem; line-height: 1.6; }
+@media(max-width: 760px) { .executive-brief dl { grid-template-columns: minmax(0, 1fr); gap: .95rem; } }
+@media print { .executive-brief { break-inside: avoid; } }

@@ -76,6 +76,7 @@ TEXT = {
     },
 }
 CASE_FIELDS = ("problem", "approach", "solution", "validation", "learning", "limitations")
+EXECUTIVE_FIELDS = ("decision", "test", "evidence", "gate")
 EVIDENCE_FIELDS = ("report", "architecture", "desktop", "mobile", "video")
 
 
@@ -101,6 +102,8 @@ def load_catalog():
             translated = project[lang]
             assert all(translated[key].strip() for key in (*CASE_FIELDS, "category", "description", "alt")), slug
             assert len(translated["execution"]) == 6 and all(translated["execution"]), slug
+            brief = translated["executive"]
+            assert set(brief) == set(EXECUTIVE_FIELDS) and all(isinstance(brief[key], str) and brief[key].strip() for key in EXECUTIVE_FIELDS), (slug, lang)
             for metric in project["metrics"]:
                 assert metric["value"] and metric[lang] and metric["kind"] in TEXT[lang]["metricKinds"], slug
         assert project["metrics"] and (project.get("cover_label") or (ROOT / "assets" / image_name(project)).is_file()), slug
@@ -474,6 +477,20 @@ def figure(lang, model):
             f'<p>{escape(caption["method"])}</p>{link(model["documentation"], caption["documentation"], external=True)}</figure>')
 
 
+def executive_brief(content, lang):
+    """Lead with a management question and a bounded, actionable evidence summary."""
+    brief = content["executive"]
+    labels = {
+        "pt": ("Teste na demonstração", "Evidência disponível", "Antes de aplicar"),
+        "en": ("Try in the demo", "Available evidence", "Before applying"),
+    }[lang]
+    rows = "".join(f'<div><dt>{label}</dt><dd>{escape(brief[key])}</dd></div>'
+                   for key, label in zip(EXECUTIVE_FIELDS[1:], labels))
+    return (f'<section id="executive-decision" class="executive-brief" aria-labelledby="decision-heading">'
+            f'<h2 id="decision-heading">{escape(brief["decision"])}</h2>'
+            f'<dl>{rows}</dl></section>')
+
+
 def case(project, following, lang, service=None):
     t, content = TEXT[lang], project[lang]
     fields = []
@@ -511,6 +528,7 @@ def case(project, following, lang, service=None):
   {link(project["repository"], t["code"], cls="button secondary", external=True)}</div>
 </div></div>
 <div class="wrap case-content">
+  {executive_brief(content, lang)}
   <figure class="case-image">{image(project, lang, eager=True)}<figcaption>{escape(content["alt"])}</figcaption></figure>
   <div class="case-grid"><div>{lab_section(lang) if project["slug"] == "hr-workflow-automation-lab" else ""}{"".join(fields)}{service_note}</div>
     <aside class="case-aside">
