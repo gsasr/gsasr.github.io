@@ -308,10 +308,11 @@ def skill_map(projects, lang):
     rows = []
     for skill, labels in SKILLS.items():
         name = labels[list(LANG).index(lang)]
+        divider = '<span class="skill-divider"> · </span>'
         links = [link(case_url(project, lang), project["name"]) for project in projects if skill in project["skills"]]
         status = t["demonstrated"] if links else t["planned"]
         rows.append(f'<div><dt>{name}</dt><dd><span class="status">{status}</span>'
-                    f'<span class="skill-links">{" · ".join(links)}</span></dd></div>')
+                    f'<span class="skill-links">{divider.join(links)}</span></dd></div>')
     return "".join(rows)
 
 
