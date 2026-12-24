@@ -23,7 +23,7 @@
         "validation": "Uma verificação independente em Python e SQLite confere cálculos do motor JavaScript. O conjunto final tem 60 perguntas. A trilha guiada acertou 56/60 no fluxo completo e errou uma recusa exigida.",
         "learning": "Quando a classificação da intenção e a aritmética são avaliadas separadamente, é possível localizar a origem de uma resposta errada mesmo com o cálculo correto.",
         "limitations": "O histórico sintético sustenta descrição e sensibilidade sob hipóteses. Causalidade, previsão, retorno de programas e decisões individuais ficam fora do escopo.",
-        "execution": ["Ollama opcional classifica a intenção no CLI local.", "O navegador aplica regras de roteamento e calcula os indicadores sobre agregados.", "Empresa e séries de indicadores fictícias.", "Agregados sintéticos distribuídos com a aplicação. As respostas numéricas são calculadas na consulta.", "Painel, filtros, copiloto e análise de sensibilidade no navegador.", "Servidor estático ou CLI. O modelo local é opcional."],
+        "execution": ["Ollama opcional classifica a intenção no CLI local.", "O navegador aplica regras de roteamento e calcula os indicadores sobre agregados.", "Empresa e séries de indicadores fictícias.", "Agregados sintéticos distribuídos com a aplicação. As respostas numéricas são calculadas na consulta.", "Regras identificam perguntas previstas e calculam indicadores. Ollama é opcional na linha de comando.", "Servidor estático ou CLI. O modelo local é opcional."],
         "alt": "Painel do Copilot com indicadores da empresa fictícia e comparações entre unidades"
       },
       "en": {
@@ -35,7 +35,7 @@
         "validation": "An independent Python and SQLite reference checks the JavaScript engine. The final benchmark contains 60 questions. The guided path scored 56/60 overall and missed one required refusal.",
         "learning": "Evaluating intent classification and arithmetic separately reveals why a response is wrong even when its calculation is correct.",
         "limitations": "Synthetic history supports descriptive and sensitivity analysis under stated assumptions. Causality, forecasting, program returns and individual employment decisions are outside scope.",
-        "execution": ["Optional Ollama inference classifies intent in the local CLI.", "Browser rules route queries and calculate indicators over aggregates.", "Fictional company and indicator series.", "Synthetic aggregates ship with the app. Numerical answers are calculated per query.", "Dashboard, filters, copilot and sensitivity analysis run in the browser.", "Static server or CLI. The local model is optional."],
+        "execution": ["Optional Ollama inference classifies intent in the local CLI.", "Browser rules route queries and calculate indicators over aggregates.", "Fictional company and indicator series.", "Synthetic aggregates ship with the app. Numerical answers are calculated per query.", "Rules recognize supported queries and compute metrics. Ollama is optional in the command line.", "Static server or CLI. The local model is optional."],
         "alt": "Copilot dashboard showing fictional workforce indicators and unit comparisons"
       }
     },
@@ -93,7 +93,7 @@
           "Fórmulas de produtividade, disponibilidade e custo transformam os pedidos previstos.",
           "84 meses sintéticos de quatro unidades.",
           "Histórico, parâmetros e resíduos de calibração versionados.",
-          "Filtros, comparação e cenários no navegador.",
+          "O navegador calcula previsões com parâmetros exportados. A referência selecionada é a previsão sazonal simples.",
           "O treinamento pode ser reproduzido localmente em Python."
         ],
         "alt": "Visão executiva do laboratório com demanda, FTE, capacidade e custo em quatro unidades"
@@ -112,7 +112,7 @@
           "Productivity, availability and cost formulas transform forecast order volumes.",
           "84 synthetic months for four operating units.",
           "Versioned history, model parameters and calibration residuals.",
-          "Filters, comparison and scenarios run in the browser.",
+          "The browser computes forecasts from exported parameters. The seasonal naïve method is the selected baseline.",
           "Training can be reproduced locally in Python."
         ],
         "alt": "Executive view of the lab with demand, FTE, available capacity and costs across four units"
@@ -161,7 +161,7 @@
           "Motor determinístico JavaScript.",
           "Empresa e custos fictícios.",
           "Premissas explícitas da Aurora Serviços.",
-          "Simulação executada no navegador.",
+          "Simulação financeira por fórmulas com dados fictícios. Os ganhos são hipóteses editáveis.",
           "Build e testes via Node."
         ],
         "alt": "Capa tipográfica do simulador de cenários de capital humano"
@@ -180,7 +180,7 @@
           "Deterministic JavaScript engine.",
           "Fictional business and costs.",
           "Explicit Aurora Services assumptions.",
-          "Simulation runs in the browser.",
+          "A formula-based financial simulation with fictional data and adjustable assumptions.",
           "Build and tests run in Node."
         ],
         "alt": "Type-led cover for the human capital scenario simulator"
@@ -239,7 +239,7 @@
           "Regras em JavaScript localizam trechos e sinalizam lacunas.",
           "Doze entrevistas fictícias, com oito casos no teste final.",
           "Resultados registrados e referências anotadas versionadas.",
-          "Simulação responsiva em quatro etapas e exportação JSON.",
+          "Regras localizam evidências em entrevistas fictícias. A comparação com Qwen foi feita localmente.",
           "Inferência e avaliação reproduzíveis com instalação local do modelo."
         ],
         "alt": "Laboratório de entrevistas exibindo os critérios de preparação e o seletor de cenário"
@@ -258,7 +258,7 @@
           "JavaScript rules locate excerpts and flag documentation gaps.",
           "Twelve fictional interviews, with eight in the final test.",
           "Recorded benchmark results and versioned reference annotations.",
-          "Four-stage responsive browser simulation with JSON export.",
+          "Rules identify evidence in fictional interviews. Qwen was evaluated separately on a local machine.",
           "Reproducible inference and evaluation with a locally installed model."
         ],
         "alt": "Interview lab showing preparation criteria and the scenario selector"
@@ -319,7 +319,7 @@
           "Regras explícitas em Python e simulação em JavaScript.",
           "Solicitações, equipes e políticas fictícias.",
           "Relatório sanitizado com execuções, eventos e recibos.",
-          "Simulação operacional e reprodução de registros de avaliação.",
+          "Simulação por regras e reprodução de testes. Os agentes e fluxos n8n foram avaliados em ambiente separado.",
           "Orquestração local em n8n Community 2.50.9."
         ],
         "alt": "Mesa de operações do laboratório mostrando estado e histórico de uma solicitação de RH"
@@ -338,7 +338,7 @@
           "Explicit rules in Python and a JavaScript simulation.",
           "Fictional requests, teams and policies.",
           "Sanitized executions, events and destination receipts.",
-          "Operations simulation and recorded agent evaluations.",
+          "Rule-based simulation and replay of recorded tests. Agents and n8n workflows were evaluated separately.",
           "Local orchestration in n8n Community 2.50.9."
         ],
         "alt": "Lab landing page introducing the three HR processes"
@@ -365,7 +365,7 @@
         "validation": "Os testes comparam os três resultados do navegador ao contrato versionado e verificam regras, entradas inválidas e integridade das dependências.",
         "learning": "Uma regra de bloqueio explícita torna visível o que a equipe precisa resolver antes de prosseguir.",
         "limitations": "O fluxo usa políticas fictícias, requer aprovação humana e não se integra a sistemas de RH. O caminho CrewAI exige modelo configurado e pode gerar custos conforme o provedor.",
-        "execution": ["CrewAI é opcional na execução Python com modelo configurado separadamente.", "Regras JavaScript montam e validam o plano a cada execução pública.", "Entradas e políticas fictícias.", "O JSON pré-gerado serve de gabarito dos testes. A demo calcula a saída a cada execução.", "Três cenários no navegador, com exportação do resultado calculado.", "CLI Python determinístico e trilha CrewAI opcional."],
+        "execution": ["CrewAI é opcional na execução Python com modelo configurado separadamente.", "Regras JavaScript montam e validam o plano a cada execução pública.", "Entradas e políticas fictícias.", "O JSON pré-gerado serve de gabarito dos testes. A demo calcula a saída a cada execução.", "Regras em JavaScript montam o plano. CrewAI é opcional no Python e pode exigir um provedor pago.", "CLI Python determinístico e trilha CrewAI opcional."],
         "alt": "Demonstração de onboarding com etapas de validação e um plano de tarefas"
       },
       "en": {
@@ -377,7 +377,7 @@
         "validation": "Tests compare all three browser outputs with the versioned contract and check rules, invalid inputs and dependency integrity.",
         "learning": "An explicit blocking rule shows the team what it must resolve before proceeding.",
         "limitations": "The workflow uses fictional policies, requires human approval and omits HR system integration. CrewAI requires a configured model and charges may apply depending on the provider.",
-        "execution": ["Optional CrewAI inference in Python requires a separately configured model.", "JavaScript rules build and validate the plan in each public run.", "Fictional inputs and policies.", "Pre-generated JSON is a test fixture. The demo calculates its own output on each run.", "Three browser scenarios with calculated output available to export.", "Deterministic Python CLI and optional CrewAI path."],
+        "execution": ["Optional CrewAI inference in Python requires a separately configured model.", "JavaScript rules build and validate the plan in each public run.", "Fictional inputs and policies.", "Pre-generated JSON is a test fixture. The demo calculates its own output on each run.", "JavaScript rules build the plan. Optional CrewAI runs in Python and may require a paid provider.", "Deterministic Python CLI and optional CrewAI path."],
         "alt": "Onboarding demo showing validation steps and a task plan"
       }
     },
@@ -404,7 +404,7 @@
         "validation": "A suíte web independente verifica 26 perguntas. Na amostra exploratória local, duas chamadas passaram na régua automática, mas as duas respostas normativas estavam incompletas na revisão editorial.",
         "learning": "Uma referência formalmente válida pode acompanhar uma resposta incompleta. Convém avaliar citação e completude como critérios distintos.",
         "limitations": "O corpus e as respostas revisadas têm escopo delimitado. A inferência local obteve resultados exploratórios em três chamadas e a aplicação serve para estudo, sem substituir orientação profissional.",
-        "execution": ["O CLI Python tem trilha experimental com Ollama.", "Busca lexical, filtros de elegibilidade e regras de saída executam no navegador.", "Perguntas de teste e cenários ilustrativos. As referências normativas são fontes públicas.", "Respostas de referência revisadas e métricas salvas.", "Busca, referências, respostas selecionadas e recusas no navegador.", "CLI Python, com avaliação exploratória via Ollama."],
+        "execution": ["O CLI Python tem trilha experimental com Ollama.", "Busca lexical, filtros de elegibilidade e regras de saída executam no navegador.", "Perguntas de teste e cenários ilustrativos. As referências normativas são fontes públicas.", "Respostas de referência revisadas e métricas salvas.", "Busca lexical e respostas previamente redigidas, com fontes públicas. A geração com Ollama ocorre apenas no experimento local.", "CLI Python, com avaliação exploratória via Ollama."],
         "alt": "Nora mostrando uma resposta de referência e as fontes associadas"
       },
       "en": {
@@ -416,7 +416,7 @@
         "validation": "The independent web suite checks 26 questions. In the exploratory local sample, two calls passed the automated rubric, while editorial review found both regulatory answers incomplete.",
         "learning": "A formally valid reference can accompany an incomplete answer. Citation and completeness deserve separate checks.",
         "limitations": "The corpus and reviewed answers have limited coverage. The local inference results are exploratory across three calls. The lab is educational and professional guidance is required for decisions.",
-        "execution": ["The Python CLI includes an experimental Ollama path.", "Lexical search, evidence eligibility and response rules run in the browser.", "Test questions and illustrative scenarios. Regulatory references are public sources.", "Reviewed reference responses and saved metrics.", "Search, sources, selected responses and refusals run in the browser.", "Python CLI with exploratory Ollama evaluation."],
+        "execution": ["The Python CLI includes an experimental Ollama path.", "Lexical search, evidence eligibility and response rules run in the browser.", "Test questions and illustrative scenarios. Regulatory references are public sources.", "Reviewed reference responses and saved metrics.", "Lexical search and prewritten answers with public sources. Ollama generation is confined to a local experiment.", "Python CLI with exploratory Ollama evaluation."],
         "alt": "Nora showing a reference answer and its associated sources"
       }
     },
@@ -436,26 +436,26 @@
       ],
       "pt": {
         "category": "Multimodalidade",
-        "description": "Experimente um fluxo que transforma áudio em registros estruturados e exige revisão antes de exportar.",
+        "description": "Revise um rascunho ao ouvir um relato fictício. Compare o que foi dito com os campos do registro antes de exportar.",
         "problem": "Informações importantes podem ficar perdidas em gravações, enquanto um rascunho automático pode omitir ou atribuir dados incorretamente.",
         "approach": "Separei transcrição, extração de campos, validação de estrutura, confirmação humana e exportação.",
         "solution": "A demo usa áudios fictícios e permite corrigir rascunhos. Um contrato de dados bloqueia a exportação até que os campos estejam válidos e o usuário confirme.",
         "validation": "O teste no navegador verificou integralmente os cinco JSONs exportados após correção. No ensaio local, os cinco rascunhos passaram no contrato de extração e apenas dois dos 19 valores esperados coincidiram.",
         "learning": "Validade estrutural e exatidão do conteúdo são medidas diferentes. A revisão humana precisa ver a transcrição e os campos incertos.",
         "limitations": "A amostra local é pequena e sintética, sem base para extrapolar a voz humana, sotaques, ruído ou operação autônoma. A demo usa exemplos gravados e não solicita microfone.",
-        "execution": ["Whisper e Ollama executam inferência na trilha Python local.", "O navegador valida o esquema, controla confirmação e gera a exportação.", "Áudios sintéticos e situações fictícias.", "Áudios, transcrições de referência e rascunhos preparados.", "Reprodução, edição, validação e exportação no navegador.", "CLI com Whisper local e Ollama. Adaptadores remotos exigem seleção explícita."],
+        "execution": ["Whisper e Ollama executam inferência na trilha Python local.", "O navegador valida o esquema, controla confirmação e gera a exportação.", "Áudios sintéticos e situações fictícias.", "Áudios, transcrições de referência e rascunhos preparados.", "Áudios e rascunhos preparados. O navegador verifica o formato do registro e exige revisão humana.", "CLI com Whisper local e Ollama. Adaptadores remotos exigem seleção explícita."],
         "alt": "Voice Intake Lab mostrando áudio de exemplo, transcrição e revisão do registro"
       },
       "en": {
         "category": "Multimodal AI",
-        "description": "Try a workflow that turns audio into structured records and requires review before export.",
+        "description": "Listen to a fictional account and compare it with a prepared draft before confirming and exporting the record.",
         "problem": "Important details can get lost in recordings, and an automated draft can omit details or assign them incorrectly.",
         "approach": "I separated transcription, field extraction, structural validation, human confirmation and export.",
         "solution": "The demo lets users correct drafts based on fictional audio. A data contract blocks export until fields are valid and the user confirms.",
         "validation": "The browser test checked all five exported JSON documents after correction. In the local experiment, all five drafts met the extraction schema and only two of the 19 expected values matched exactly.",
         "learning": "Structural validity and content accuracy measure different things. Reviewers need to see the transcript and uncertain fields.",
         "limitations": "The local sample is small and synthetic. It cannot establish performance for human speech, accents, noise or autonomous operation. The demo uses recorded examples without requesting a microphone.",
-        "execution": ["Whisper and Ollama run inference in the local Python path.", "The browser validates the schema, gates confirmation and generates exports.", "Synthetic audio and fictional scenarios.", "Prepared audio, reference transcripts and drafts.", "Playback, editing, validation and export run in the browser.", "CLI with local Whisper and Ollama. Remote adapters require explicit opt-in."],
+        "execution": ["Whisper and Ollama run inference in the local Python path.", "The browser validates the schema, gates confirmation and generates exports.", "Synthetic audio and fictional scenarios.", "Prepared audio, reference transcripts and drafts.", "Prepared audio and drafts. The browser checks the record format and requires human review.", "CLI with local Whisper and Ollama. Remote adapters require explicit opt-in."],
         "alt": "Voice Intake Lab showing sample audio, its transcript and record review"
       }
     },
@@ -504,7 +504,7 @@
           "Extração e achados técnicos por regras.",
           "Cinco fontes HTML sintéticas rastreáveis.",
           "Relatórios versionados com data de referência.",
-          "Comparação e JSON no navegador.",
+          "Comparação de relatórios fictícios já preparados. A coleta e o classificador são ferramentas locais separadas.",
           "CLI usa Python sem serviços pagos."
         ],
         "alt": "Capa tipográfica do laboratório de auditoria de presença digital"
@@ -523,7 +523,7 @@
           "Rules-based extraction and technical findings.",
           "Five traceable synthetic HTML sources.",
           "Versioned reports with a fixture date.",
-          "Browser comparison and JSON export.",
+          "Comparison of precomputed fictional reports. Collection and classification run separately on a local machine.",
           "Python CLI without paid services."
         ],
         "alt": "Type-led cover for the Digital Presence Audit Agent"
@@ -574,7 +574,7 @@
           "Verificações determinísticas e comparação por ID.",
           "Somente demos e repositórios públicos.",
           "Métricas históricas identificadas e datadas.",
-          "Painel somente leitura no GitHub Pages.",
+          "Consulta a verificações publicadas. A disponibilidade de uma página não mede o acerto de um modelo.",
           "Monitor Python e Chromium em Actions."
         ],
         "alt": "Capa tipográfica do painel de qualidade e confiabilidade do portfólio"
@@ -593,19 +593,13 @@
           "Deterministic checks and comparisons by ID.",
           "Public demos and repositories only.",
           "Dated, labeled historical evaluations.",
-          "Read-only dashboard on GitHub Pages.",
+          "Read-only access to published checks. Page availability does not measure model accuracy.",
           "Python monitoring and Chromium in Actions."
         ],
         "alt": "Type-led cover for the portfolio quality and reliability dashboard"
       }
     }
   ],
-  "planned": {
-    "name": "Workforce Planning & Forecasting Lab",
-    "status": "planned",
-    "pt": "Previsão de demanda, capacidade operacional e custos de pessoal com dados sintéticos e séries temporais. O plano inclui validação temporal, backtesting, comparação com modelos de referência, intervalos de previsão, explicabilidade e aplicação de estudos em Azure.",
-    "en": "Forecast workforce demand, operating capacity and labor costs using synthetic data and time series. The plan includes temporal validation, backtesting, model baselines, prediction intervals, explainability and applications of Azure coursework."
-  },
   "journeys": [
     {
       "projects": [

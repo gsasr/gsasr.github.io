@@ -39,14 +39,14 @@ TEXT = {
         "desktop": "Captura desktop", "mobile": "Captura mobile", "video": "Vídeo da aplicação",
         "back": "Voltar às jornadas", "execution": "Como a aplicação executa", "evidence": "Evidências",
         "metrics": "Resultados de testes internos", "checked": "Links e documentação conferidos em",
-        "next": "Próximo estudo de caso", "demonstrated": "Demonstrado", "planned": "Planejado",
-        "skillsTitle": "Mapa de competências", "skillsDescription": "Cada competência leva aos projetos em que foi aplicada.",
+        "next": "Próximo estudo de caso", "demonstrated": "Documentado", "planned": "Planejado",
+        "skillsTitle": "Mapa de competências", "skillsDescription": "As competências abrangem as demonstrações e os testes locais. Cada estudo informa o que roda no navegador e o que exige execução separada.",
         "aboutTitle": "Gabriel Santa Rosa", "aboutDescription": "Meu trabalho em RH conecta liderança, planejamento da força de trabalho e desempenho organizacional. Neste portfólio, construo modelos e aplicações para testar escolhas de gestão. Documento as premissas, os erros encontrados e os motivos para avançar ou interromper um experimento.",
         "contactTitle": "Vamos conversar", "businessLabel": "Soluções empresariais", "execLabel": "Oportunidades executivas", "techLabel": "Colaboração técnica",
         "businessDesc": "Estratégia de pessoas e execução para empresas.", "execDesc": "Liderança de RH, posições de CHRO e Direção de RH.", "techDesc": "Experimentos, código aberto e avaliação de IA aplicada.",
         "footer": "Portfólio pessoal de Gabriel Santa Rosa. Os laboratórios são independentes da ValoraLab e usam dados fictícios ou fontes públicas.",
         "caseLabels": ("Problema", "Abordagem", "Solução", "Validação", "Aprendizados", "Limitações"),
-        "executionLabels": ("Inferência real", "Processamento determinístico", "Dados e fontes", "Material pré-processado", "Execução pública", "Execução local opcional"),
+        "executionLabels": ("Uso de modelos", "Processamento determinístico", "Dados e fontes", "Material pré-processado", "Execução pública", "Execução local opcional"),
         "metricKinds": {"deterministic": "Teste determinístico", "inference": "Experimento com modelo", "predictive": "Validação preditiva"},
         "title": "Gabriel Santa Rosa | Liderança de RH e IA aplicada",
         "description": "Portfólio bilíngue de Gabriel Santa Rosa, executivo de RH e fundador da ValoraLab. Demonstrações, código e avaliações de aplicações autorais de IA e People Analytics.",
@@ -62,14 +62,14 @@ TEXT = {
         "desktop": "Desktop screenshot", "mobile": "Mobile screenshot", "video": "Application video",
         "back": "Back to journeys", "execution": "How it runs", "evidence": "Evidence",
         "metrics": "Internal test results", "checked": "Links and documentation checked on",
-        "next": "Next case study", "demonstrated": "Demonstrated", "planned": "Planned",
-        "skillsTitle": "Capability map", "skillsDescription": "See where each capability has been applied.",
+        "next": "Next case study", "demonstrated": "Documented", "planned": "Planned",
+        "skillsTitle": "Capability map", "skillsDescription": "These skills cover browser demos and local tests. Each case distinguishes browser features from separately run experiments.",
         "aboutTitle": "Gabriel Santa Rosa", "aboutDescription": "My HR work connects leadership, workforce planning and organizational performance. In this portfolio, I build models and applications to test management decisions. I document assumptions, errors and the reasons to proceed or stop.",
         "contactTitle": "Let’s talk", "businessLabel": "Business solutions", "execLabel": "Executive opportunities", "techLabel": "Technical collaboration",
         "businessDesc": "People strategy and execution for businesses.", "execDesc": "HR leadership, CHRO and HR Director opportunities.", "techDesc": "Experiments, open code and applied AI evaluation.",
         "footer": "Gabriel Santa Rosa’s personal portfolio. These labs are independent of ValoraLab and use synthetic data or public sources.",
         "caseLabels": ("Problem", "Approach", "Solution", "Validation", "Lessons", "Limitations"),
-        "executionLabels": ("Live inference", "Deterministic processing", "Data and sources", "Pre-processed material", "Public execution", "Optional local execution"),
+        "executionLabels": ("Model use", "Deterministic processing", "Data and sources", "Pre-processed material", "Public execution", "Optional local execution"),
         "metricKinds": {"deterministic": "Deterministic test", "inference": "Model experiment", "predictive": "Predictive validation"},
         "title": "Gabriel Santa Rosa | HR Leadership and Applied AI",
         "description": "Explore Gabriel Santa Rosa’s bilingual portfolio. Independent AI and People Analytics applications with demos, public code and evaluation evidence.",
@@ -104,7 +104,8 @@ def load_catalog():
             for metric in project["metrics"]:
                 assert metric["value"] and metric[lang] and metric["kind"] in TEXT[lang]["metricKinds"], slug
         assert project["metrics"] and (project.get("cover_label") or (ROOT / "assets" / image_name(project)).is_file()), slug
-    assert catalog["planned"]["status"] == "planned" and all(catalog["planned"][key] for key in ("name", *LANG))
+    # Public execution is displayed before the demo link on every localized case.
+    assert all(item[lang]["execution"][4].strip() for item in catalog["projects"] for lang in LANG)
     journeys = catalog["journeys"]
     assert len(journeys) == 5 and [len(item["projects"]) for item in journeys] == [1, 2, 1, 2, 1]
     members = [slug for item in journeys for slug in item["projects"]]
@@ -321,16 +322,16 @@ EXEC = {
         "example": "Aurora · empresa fictícia",
         "gap": "R$ 483.760",
         "unit": "de diferença no resultado em 12 meses",
-        "question": "Dois planos atendem 98,2% dos pedidos. O que muda entre investir em retenção e aumentar a produtividade?",
+        "question": "Com arredondamento, os dois planos atendem 98,2% dos pedidos. O que muda entre investir em retenção e aumentar a produtividade?",
         "run": "Comparar os planos",
         "browse": "Ver decisões de RH",
         "talk": "Conversar no LinkedIn",
         "selected": "Três decisões de liderança",
         "note": "Experimentos autorais com dados sintéticos. Os números descrevem os testes do laboratório.",
         "cases": [
-            ("Planejamento", "Quando ampliar a equipe?", "Compare a demanda prevista com a capacidade disponível. Teste o custo de contratar cedo demais ou de esperar até a fila crescer.", "Examinar a previsão", SITE + "/workforce-planning-forecasting-lab/"),
-            ("People Analytics", "O indicador sustenta a conclusão?", "Em 60 perguntas de teste, o motor público identificou 58 intenções. Confira a base de cálculo e os limites antes de levar o resultado à diretoria.", "Investigar os indicadores", SITE + "/people-analytics-ai-copilot/"),
-            ("Governança de IA", "Quem pode autorizar uma mudança?", "Mantive a IA fora da execução. Em 4 de 64 pares, mudar um marcador fictício alterou a triagem. Explore os controles e a revisão humana.", "Explorar a arquitetura", LAB + "architecture.html"),
+            ("Planejamento", "Quando ampliar a equipe?", "Compare a demanda prevista com a capacidade disponível. Compare a perda simulada por pedidos sem atendimento e por capacidade ociosa.", "Examinar a previsão", SITE + "/workforce-planning-forecasting-lab/"),
+            ("People Analytics", "O indicador sustenta a conclusão?", "As regras do navegador acertaram a intenção em 58 de 60 perguntas de teste. Confira a base de cálculo e os limites antes de levar o resultado à diretoria.", "Investigar os indicadores", SITE + "/people-analytics-ai-copilot/"),
+            ("Governança de IA", "Quem pode autorizar uma mudança?", "Mantive a IA fora da execução. Na V1, a rota mudou em 4 de 64 pares sintéticos. Explore os controles e a revisão humana.", "Explorar a arquitetura", LAB + "architecture.html"),
         ],
         "catalog": "Ver os dez projetos",
         "writing": "RH de Valor",
@@ -347,16 +348,16 @@ EXEC = {
         "example": "Aurora · fictional company",
         "gap": "R$483,760",
         "unit": "difference in operating profit over 12 months",
-        "question": "Two plans fill 98.2% of orders. What changes when you invest in retention or improve productivity?",
+        "question": "Both plans fill 98.2% of orders after rounding. What changes when you invest in retention or improve productivity?",
         "run": "Compare plans · select EN",
         "browse": "Explore HR decisions",
         "talk": "Connect on LinkedIn",
         "selected": "Three decisions for HR leaders",
         "note": "These independent experiments use synthetic data. Figures reflect lab results.",
         "cases": [
-            ("Workforce planning", "When should we expand the team?", "Compare demand forecasts with available capacity. Explore the cost of hiring too early or waiting for a backlog to build.", "Explore the forecast", SITE + "/workforce-planning-forecasting-lab/"),
-            ("People analytics", "Does the metric support the conclusion?", "The public engine identified the intent behind 58 of 60 test questions. Check the denominator and limitations before presenting to the board.", "Examine the metrics", SITE + "/people-analytics-ai-copilot/"),
-            ("AI governance", "Who can authorize a change?", "I kept AI out of the execution path. Changing a fictional attribute altered routing in 4 of 64 pairs. Explore the controls and human review process.", "Explore the architecture · PT", LAB + "architecture.html"),
+            ("Workforce planning", "When should we expand the team?", "Compare demand forecasts with available capacity. Compare simulated losses from unfilled orders and idle capacity.", "Explore the forecast", SITE + "/workforce-planning-forecasting-lab/"),
+            ("People analytics", "Does the metric support the conclusion?", "Browser rules matched the expected intent for 58 of 60 test questions. Check the denominator and limitations before presenting to the board.", "Examine the metrics", SITE + "/people-analytics-ai-copilot/"),
+            ("AI governance", "Who can authorize a change?", "I kept AI out of the execution path. In V1, routing changed in 4 of 64 synthetic pairs. Explore the controls and human review process.", "Explore the architecture · PT", LAB + "architecture.html"),
         ],
         "catalog": "Browse all ten projects",
         "writing": "RH de Valor",
@@ -505,6 +506,7 @@ def case(project, following, lang, service=None):
   {link(home_url(lang) + "#projects", "← " + t["back"], cls="back")}
   <p class="eyebrow">{escape(content["category"])}</p>
   <h1>{escape(project["name"])}</h1><p class="lead">{escape(content["description"])}</p>
+  <p class="case-mode"><strong>{t["executionLabels"][4]}</strong> · {escape(content["execution"][4])}</p>
   <div class="actions">{link(project["demo"], t["demo"], cls="button primary", external=True)}
   {link(project["repository"], t["code"], cls="button secondary", external=True)}</div>
 </div></div>
