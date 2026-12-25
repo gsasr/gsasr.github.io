@@ -187,6 +187,15 @@ def layout(lang, body, project=None):
     title = f'{project["name"]} | {PERSON}' if project else t["title"]
     description = project[lang]["description"] if project else t["description"]
     cover = f"/assets/{image_name(project)}" if project else "/assets/social.jpg"
+    preview_metadata = ""
+    if project and project["slug"] == "human-capital-business-simulator":
+        cover = "/assets/Human_Capital_Business_Simulator.png"
+        preview_metadata = (
+            '<meta property="og:image:type" content="image/png">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="675">\n'
+            f'<meta name="twitter:image" content="{SITE}{cover}">\n'
+        )
     alternates = "".join(f'<link rel="alternate" hreflang="{LANG[code]}" href="{SITE}{route}">\n'
                          for code, route in routes.items())
     nav = "".join(link(home_url(lang) + "#" + key, t[key]) for key in ("projects", "skills", "about", "contact"))
@@ -211,7 +220,7 @@ def layout(lang, body, project=None):
 <meta property="og:locale" content="{'pt_BR' if lang == 'pt' else 'en_US'}">
 <meta property="og:locale:alternate" content="{'en_US' if lang == 'pt' else 'pt_BR'}">
 <meta property="og:image" content="{SITE}{cover}">
-<meta property="og:image:alt" content="{escape(project[lang]['alt'] if project else PERSON + ' · ' + ROLE)}">
+{preview_metadata}<meta property="og:image:alt" content="{escape(project[lang]['alt'] if project else PERSON + ' · ' + ROLE)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
