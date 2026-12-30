@@ -76,15 +76,17 @@ try {
         }));
         assert.ok(measured.document <= measured.viewport, `${format} ${route}: horizontal overflow`);
         assert.deepEqual(measured.storage, [0, 0]);
-        assert.equal(measured.forms + measured.interactiveScripts, 0);
+        assert.equal(measured.forms, 0);
+        assert.equal(measured.interactiveScripts, index === 0 ? 1 : 0, route);
         assert.equal((await context.cookies()).length, 0);
         const ax = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
         assert.deepEqual(ax.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })), [], route);
+        const main = index === 0 ? 'inicio' : 'main';
         await page.keyboard.press('Tab');
-        assert.equal(await page.locator(':focus').getAttribute('href'), '#main', route);
+        assert.equal(await page.locator(':focus').getAttribute('href'), '#' + main, route);
         await page.keyboard.press('Enter');
-        assert.equal(await page.locator(':focus').getAttribute('id'), 'main', route);
+        assert.equal(await page.locator(':focus').getAttribute('id'), main, route);
         await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
         if (index < 2 && format !== 'narrow') {
           const name = index === 0 ? 'home' : 'copilot';
@@ -92,6 +94,28 @@ try {
           if (language === 'pt') {
             await page.screenshot({ path: resolve(folder, `${name}-pt-${format}-viewport.png`) });
           }
+        }
+        if (index === 0) {
+          await page.locator('#language').click();
+          assert.equal(new URL(page.url()).pathname, language === 'pt' ? '/en/' : '/');
+          await page.locator('#language').click();
+          assert.equal(new URL(page.url()).pathname, prefix);
+          if (format !== 'desktop') await page.locator('#hamb').click();
+          const returnURL = page.url();
+          await page.locator('.navcatalog').click();
+          const studies = page.locator('#sheet[open] a.study');
+          await studies.first().waitFor();
+          const targets = await studies.evaluateAll(links => links.map(a => new URL(a.href).pathname));
+          assert.deepEqual(targets.sort(), routes.slice(1).sort());
+          await page.locator('#search').fill('NR-1');
+          assert.equal(await studies.count(), 1);
+          await page.locator('#close').click();
+          await page.waitForURL(returnURL);
+          await page.locator('.case-copy [data-open="0"]').click();
+          await page.locator('#sheet [data-choice="2"]').click();
+          assert.equal(await page.locator('#sheet table.compare').count(), 2);
+          await page.keyboard.press('Escape');
+          await page.locator('#sheet').waitFor({ state: 'hidden' });
         }
         assert.deepEqual(failures, [], route);
         assert.deepEqual(network.filter((domain) => domain !== origin), [], `${format} ${route}`);
@@ -108,7 +132,10 @@ try {
       const otherPrefix = language === 'pt' ? '/en/' : '/';
       assert.equal(new URL(page.url()).pathname, otherPrefix);
       await page.locator('a.language').click();
-      await page.locator('.featured h3 a').click();
+      const target = page.locator('a.study[href$="' + routes[1] + '"]');
+      assert.equal(await target.count(), 1);
+      const casePath = new URL(await target.getAttribute('href'), page.url()).pathname;
+      await page.goto(origin + casePath);
       assert.equal(new URL(page.url()).pathname, routes[1]);
       await page.locator('a.language').click();
       assert.equal(new URL(page.url()).pathname.split('/').at(-2), routes[1].split('/').at(-2));
@@ -125,9 +152,10 @@ try {
     const video = page.video();
     await page.goto(origin + '/');
     await page.waitForTimeout(2200);
-    await page.locator('.hero a[href="#projects"]').click();
+    await page.locator('.navcatalog').click();
     await page.waitForTimeout(1800);
-    await page.locator('.featured h3 a').click();
+    const study = await page.locator('a.study').first().getAttribute('href');
+    await page.goto(origin + new URL(study).pathname);
     await page.waitForTimeout(1800);
     await page.locator('#validation').scrollIntoViewIfNeeded();
     await page.waitForTimeout(2200);
@@ -135,7 +163,8 @@ try {
     await page.waitForTimeout(2000);
     await page.locator('a.back').click();
     await page.waitForTimeout(1800);
-    await page.locator('a[href="/en/#contact"]').first().click();
+    await page.locator('#close').click();
+    await page.locator('nav a[href="#contato"]').click();
     await page.waitForTimeout(2200);
     await context.close();
     const temporaryVideo = await video.path();

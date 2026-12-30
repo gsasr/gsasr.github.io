@@ -1,5 +1,7 @@
 """Validate generated navigation and SEO. Pass --external to check public links."""
 import argparse
+import base64
+import hashlib
 import concurrent.futures
 import json
 import posixpath
@@ -28,10 +30,16 @@ class Document(HTMLParser):
         self.lang = None
         self.schema = None
         self.parse_schema = False
+        self.interactive = []
+        self.inline_script = None
+        self.csp = ""
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        assert not any(k.startswith("on") for k in attrs), tag
+        if tag == "meta" and attrs.get("http-equiv") == "Content-Security-Policy":
+            self.csp = attrs["content"]
         self.tags[tag] += 1
         if "id" in attrs:
             self.ids.append(attrs["id"])
@@ -42,7 +50,9 @@ class Document(HTMLParser):
         if tag in ("img", "script", "video", "audio", "iframe") and "src" in attrs:
             self.srcs.append(attrs["src"])
         if tag == "img":
-            assert attrs.get("alt") and attrs.get("width") and attrs.get("height"), attrs
+            assert attrs.get("alt")
+            if not attrs["src"].startswith("data:image/webp;base64,"):
+                assert attrs.get("width") and attrs.get("height")
         if tag == "link":
             self.links.append(attrs)
             if attrs["rel"] in ("stylesheet", "icon"):
@@ -50,15 +60,23 @@ class Document(HTMLParser):
         if tag == "meta" and ("name" in attrs or "property" in attrs):
             self.meta[attrs.get("name", attrs.get("property"))] = attrs["content"]
         if tag == "script":
-            assert attrs.get("type") == "application/ld+json", attrs
-            self.parse_schema = True
+            assert not attrs.get("src")
+            self.parse_schema = attrs.get("type") == "application/ld+json"
+            if not self.parse_schema:
+                assert not attrs, attrs
+                self.inline_script = []
 
     def handle_data(self, data):
         if self.parse_schema:
             self.schema = json.loads(data)
+        elif self.inline_script is not None:
+            self.inline_script.append(data)
 
     def handle_endtag(self, tag):
         if tag == "script":
+            if self.inline_script is not None:
+                self.interactive.append("".join(self.inline_script))
+                self.inline_script = None
             self.parse_schema = False
 
 
@@ -93,16 +111,31 @@ def check(output):
                     for lang, code in LANG.items()}
         assert alternates == {**expected, "x-default": expected["pt-BR"]}, route
         alternate = "en" if lang == "pt" else "pt-BR"
-        assert urlsplit(expected[alternate]).path in page.hrefs, route
-        assert all(source.startswith("/") and not source.startswith("//") for source in page.srcs), route
+        assert expected[alternate] in [urljoin(SITE + route, a) for a in page.hrefs], route
         if project:
+            assert not page.interactive, route
+            assert all(source.startswith("/") and not source.startswith("//") for source in page.srcs), route
             assert {"problem", "approach", "solution", "validation", "learning", "limitations"} <= set(page.ids), route
             assert {project["demo"], project["repository"]} <= set(page.hrefs), route
         else:
             assert {"projects", "skills", "about", "contact"}.issubset(page.ids), route
-            deck = [href for href in page.hrefs if href in routes and routes[href] is not None]
-            assert list(dict.fromkeys(deck)) == [case_url(item, lang) for item in catalog["projects"]], route
+            assert len(page.interactive) == 1 and page.tags["img"] == 2, route
+            digest = hashlib.sha256(page.interactive[0].encode("utf-8")).digest()
+            token = base64.b64encode(digest).decode("ascii")
+            assert f"script-src 'sha256-{token}';" in page.csp and "connect-src 'none'" in page.csp, route
+            assert {"inicio", "decisoes", "lideranca", "projetos", "sobre", "rh", "contato"} <= set(page.ids)
+            # The homepage has its own editorial order and four featured studies.
+            section = SITE + home_url(lang) + ("projetos/" if lang == "pt" else "projects/")
+            deck = {href for href in page.hrefs if href.startswith(section)}
+            assert deck == {SITE + case_url(item, lang) for item in catalog["projects"]}, route
+            for source in page.srcs:
+                if source.startswith("data:image/webp;base64,"):
+                    assert base64.b64decode(source.split(",", 1)[1], validate=True)[8:12] == b"WEBP"
+                else:
+                    assert source.startswith("data:image/svg+xml,"), route
         for href in (*page.hrefs, *page.srcs):
+            if href in page.srcs and href.startswith("data:image/") and not project:
+                continue
             parts = urlsplit(urljoin(SITE + route, href))
             if href.startswith("https://") and (parts.netloc != urlsplit(SITE).netloc or parts.path not in routes):
                 external.add(href)
