@@ -153,14 +153,24 @@ def check(output):
 
 
 def probe(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "Portfolio link validation", "Range": "bytes=0-127"})
-    try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            return {"url": url, "status": response.status, "resolved": response.url}
-    except urllib.error.HTTPError as error:
-        return {"url": url, "status": error.code, "error": str(error)}
-    except OSError as error:
-        return {"url": url, "status": 0, "error": str(error)}
+    # A partial response is enough to check a link. Not all servers accept
+    # Range requests, so try a regular GET as well if the first was refused.
+    headers = {"User-Agent": "Portfolio link validation", "Range": "bytes=0-127"}
+    result = {"url": url}
+    for partial in (True, False):
+        request = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                return {**result, "status": response.status, "resolved": response.url}
+        except urllib.error.HTTPError as error:
+            error.close()
+            if partial and error.code in (400, 403, 416):
+                result["range_status"] = error.code
+                del headers["Range"]
+                continue
+            return {**result, "status": error.code, "error": str(error)}
+        except OSError as error:
+            return {**result, "status": 0, "error": str(error)}
 
 
 if __name__ == "__main__":
