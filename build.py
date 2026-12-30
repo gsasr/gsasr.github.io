@@ -1,6 +1,7 @@
-"""Generate the bilingual, script-free portfolio with Python's standard library."""
+"""Generate the bilingual, portfolio with interactive homepages and static case studies with Python's standard library."""
 import argparse
 import json
+import re
 import shutil
 from datetime import date, datetime
 from html import escape
@@ -423,44 +424,25 @@ def lab_section(lang):
     <p>{copy['labBody']}</p><div class="inline-links">{links}</div></section>"""
 
 
-def home(catalog, lang):
-    t = TEXT[lang]
-    projects = catalog["projects"]
-    jt = JOURNEY_TEXT[lang]
-    lookup = {project["slug"]: project for project in projects}
-    copy = EXEC[lang]
-    cards = "".join(journey_card(item, lookup, lang, featured=index == 0)
-                    for index, item in enumerate(catalog["journeys"]))
-    all_projects = "".join(f'<li>{link(case_url(project, lang), project["name"])}</li>' for project in projects)
-    contacts = "".join(
-        f'<article><h3>{t[key + "Label"]}</h3><p>{t[key + "Desc"]}</p>{link(url, label, external=True, cls="text-link")}</article>'
-        for key, label, url in (("exec", "LinkedIn", LINKEDIN), ("business", "ValoraLab", VALORA), ("tech", "GitHub", GITHUB))
-    )
-    return layout(lang, f"""
-{executive_intro(lang)}
-<section class="wrap section" id="projects">
-  <div class="section-title"><p class="eyebrow">{t["portfolio"]}</p><h2>{jt["heading"]}</h2><p>{jt["intro"]}</p></div>
-  <div class="journey-list">{cards}</div>
-</section>
-<section class="wrap section" id="all-projects">
-  <div class="section-title"><h2>{jt["catalog"]}</h2><p>{jt["catalogIntro"]}</p></div>
-  <ul class="all-projects">{all_projects}</ul>
-</section>
-{quality_section(catalog["quality"], lookup["continuous-quality-pipeline"], lang)}
-<section class="band" id="skills"><div class="wrap section">
-  <div class="section-title"><h2>{t["skillsTitle"]}</h2><p>{t["skillsDescription"]}</p></div>
-  <dl class="skill-map">{skill_map(projects, lang)}</dl>
-</div></section>
-<section class="wrap section about" id="about">
-  <div><p class="eyebrow">{t["about"]}</p><h2>{t["aboutTitle"]}</h2></div>
-  <div><p>{t["aboutDescription"]}</p>{link(LINKEDIN, "LinkedIn", cls="text-link", external=True)}</div>
-</section>
-<section class="band"><div class="wrap section about">
-  <h2>{copy["writing"]}</h2><div><p>{copy["column"]}</p>{link(NEWSLETTER,copy["subscribe"],external=True,cls="text-link")}</div>
-</div></section>
-<section class="contact" id="contact"><div class="wrap section">
-  <h2>{t["contactTitle"]}</h2><div class="contact-grid">{contacts}</div>
-</div></section>""")
+def home(lang):
+    """Use the approved bilingual homepages; keep metadata for shared links."""
+    html = (ROOT / f"home-{lang}.html").read_text(encoding="utf-8")
+    url = SITE + home_url(lang)
+    title = re.search(r"<title>([^<]+)</title>", html)[1]
+    description = re.search(r'<meta name="description" content="([^"]+)"', html)[1]
+    structured = json.dumps(schema(None, lang, url), ensure_ascii=False).replace("<", "\\u003c")
+    metadata = f"""<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="{PERSON}">
+<meta property="og:locale" content="{'pt_BR' if lang == 'pt' else 'en_US'}">
+<meta property="og:locale:alternate" content="{'en_US' if lang == 'pt' else 'pt_BR'}">
+<meta property="og:image" content="{SITE}/assets/social.jpg">
+<meta property="og:image:alt" content="{escape(PERSON + ' · ' + ROLE)}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{structured}</script>"""
+    return html.replace("</head>", metadata + "\n</head>", 1)
 
 
 def metric_list(project, lang):
@@ -569,7 +551,7 @@ def build(output):
             (output / "assets" / image_name(project)).write_text(cover, encoding="utf-8")
     pages = {}
     for lang in LANG:
-        pages[home_url(lang)] = home(catalog, lang)
+        pages[home_url(lang)] = home(lang)
         for index, project in enumerate(projects):
             pages[case_url(project, lang)] = case(project, projects[(index + 1) % len(projects)], lang, catalog["services"].get(project["slug"]))
     for route, html in pages.items():

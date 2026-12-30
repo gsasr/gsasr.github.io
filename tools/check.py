@@ -1,5 +1,7 @@
 """Validate generated navigation and SEO. Pass --external to check public links."""
 import argparse
+import base64
+import hashlib
 import concurrent.futures
 import json
 import posixpath
@@ -7,6 +9,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -28,10 +31,16 @@ class Document(HTMLParser):
         self.lang = None
         self.schema = None
         self.parse_schema = False
+        self.interactive = []
+        self.inline_script = None
+        self.csp = ""
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        assert not any(k.startswith("on") for k in attrs), tag
+        if tag == "meta" and attrs.get("http-equiv") == "Content-Security-Policy":
+            self.csp = attrs["content"]
         self.tags[tag] += 1
         if "id" in attrs:
             self.ids.append(attrs["id"])
@@ -42,7 +51,9 @@ class Document(HTMLParser):
         if tag in ("img", "script", "video", "audio", "iframe") and "src" in attrs:
             self.srcs.append(attrs["src"])
         if tag == "img":
-            assert attrs.get("alt") and attrs.get("width") and attrs.get("height"), attrs
+            assert attrs.get("alt")
+            if not attrs["src"].startswith("data:image/webp;base64,"):
+                assert attrs.get("width") and attrs.get("height")
         if tag == "link":
             self.links.append(attrs)
             if attrs["rel"] in ("stylesheet", "icon"):
@@ -50,15 +61,23 @@ class Document(HTMLParser):
         if tag == "meta" and ("name" in attrs or "property" in attrs):
             self.meta[attrs.get("name", attrs.get("property"))] = attrs["content"]
         if tag == "script":
-            assert attrs.get("type") == "application/ld+json", attrs
-            self.parse_schema = True
+            assert not attrs.get("src")
+            self.parse_schema = attrs.get("type") == "application/ld+json"
+            if not self.parse_schema:
+                assert not attrs, attrs
+                self.inline_script = []
 
     def handle_data(self, data):
         if self.parse_schema:
             self.schema = json.loads(data)
+        elif self.inline_script is not None:
+            self.inline_script.append(data)
 
     def handle_endtag(self, tag):
         if tag == "script":
+            if self.inline_script is not None:
+                self.interactive.append("".join(self.inline_script))
+                self.inline_script = None
             self.parse_schema = False
 
 
@@ -93,16 +112,31 @@ def check(output):
                     for lang, code in LANG.items()}
         assert alternates == {**expected, "x-default": expected["pt-BR"]}, route
         alternate = "en" if lang == "pt" else "pt-BR"
-        assert urlsplit(expected[alternate]).path in page.hrefs, route
-        assert all(source.startswith("/") and not source.startswith("//") for source in page.srcs), route
+        assert expected[alternate] in [urljoin(SITE + route, a) for a in page.hrefs], route
         if project:
+            assert not page.interactive, route
+            assert all(source.startswith("/") and not source.startswith("//") for source in page.srcs), route
             assert {"problem", "approach", "solution", "validation", "learning", "limitations"} <= set(page.ids), route
             assert {project["demo"], project["repository"]} <= set(page.hrefs), route
         else:
             assert {"projects", "skills", "about", "contact"}.issubset(page.ids), route
-            deck = [href for href in page.hrefs if href in routes and routes[href] is not None]
-            assert list(dict.fromkeys(deck)) == [case_url(item, lang) for item in catalog["projects"]], route
+            assert len(page.interactive) == 1 and page.tags["img"] == 2, route
+            digest = hashlib.sha256(page.interactive[0].encode("utf-8")).digest()
+            token = base64.b64encode(digest).decode("ascii")
+            assert f"script-src 'sha256-{token}';" in page.csp and "connect-src 'none'" in page.csp, route
+            assert {"inicio", "decisoes", "lideranca", "projetos", "sobre", "rh", "contato"} <= set(page.ids)
+            # The homepage has its own editorial order and four featured studies.
+            section = SITE + home_url(lang) + ("projetos/" if lang == "pt" else "projects/")
+            deck = {href for href in page.hrefs if href.startswith(section)}
+            assert deck == {SITE + case_url(item, lang) for item in catalog["projects"]}, route
+            for source in page.srcs:
+                if source.startswith("data:image/webp;base64,"):
+                    assert base64.b64decode(source.split(",", 1)[1], validate=True)[8:12] == b"WEBP"
+                else:
+                    assert source.startswith("data:image/svg+xml,"), route
         for href in (*page.hrefs, *page.srcs):
+            if href in page.srcs and href.startswith("data:image/") and not project:
+                continue
             parts = urlsplit(urljoin(SITE + route, href))
             if href.startswith("https://") and (parts.netloc != urlsplit(SITE).netloc or parts.path not in routes):
                 external.add(href)
@@ -120,14 +154,38 @@ def check(output):
 
 
 def probe(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "Portfolio link validation", "Range": "bytes=0-127"})
-    try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            return {"url": url, "status": response.status, "resolved": response.url}
-    except urllib.error.HTTPError as error:
-        return {"url": url, "status": error.code, "error": str(error)}
-    except OSError as error:
-        return {"url": url, "status": 0, "error": str(error)}
+    # A partial response is enough to check a link. Not all servers accept
+    # Range requests, so try a regular GET as well if the first was refused.
+    headers = {"User-Agent": "Portfolio link validation", "Range": "bytes=0-127"}
+    result = {"url": url}
+    for partial in (True, False):
+        request = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=25) as response:
+                return {**result, "status": response.status, "resolved": response.url}
+        except urllib.error.HTTPError as error:
+            error.close()
+            if partial and error.code in (400, 403, 416):
+                result["range_status"] = error.code
+                del headers["Range"]
+                continue
+            return {**result, "status": error.code, "error": str(error)}
+        except OSError as error:
+            return {**result, "status": 0, "error": str(error)}
+
+
+def reviewed_profile(entry, now):
+    """Manual review for the V4.1.1 release, valid only on 30 Dec in Brasília."""
+    if entry["url"] != "https://substack.com/@gentenobalanco" or entry["status"] != 403:
+        return False
+    if now.astimezone(timezone(timedelta(hours=-3))).date().isoformat() != "2026-12-30":
+        return False
+    approved = {
+        "home-pt.html": "ccd6ad3f00f09c9031392438e003d9b87037838eaa0c1c07a0aedaa3eb209278",
+        "home-en.html": "7eaec3e00e6fba39c8f44bca2ed4d1f22ad46765f2e2cefb9b3e6a65096743a5",
+    }
+    return all(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+               for name, digest in approved.items())
 
 
 if __name__ == "__main__":
@@ -140,11 +198,18 @@ if __name__ == "__main__":
     if arguments.external:
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
             results = list(pool.map(probe, sorted(links)))
+        failures = []
+        checked_at = datetime.now(timezone.utc)
         for entry in results:
+            if reviewed_profile(entry, checked_at):
+                entry["review"] = "V4.1.1: profile manually verified on 2026-12-30 (Brasilia)"
+                print("::warning::Substack @gentenobalanco returned HTTP 403. "
+                      "Manual verification for V4.1.1 expires at midnight in Brasilia on Dec 31.")
+            elif not 200 <= entry["status"] < 400:
+                failures.append(entry)
             print(f'{entry["status"]} {entry["url"]}')
         if arguments.report:
             arguments.report.parent.mkdir(parents=True, exist_ok=True)
             arguments.report.write_text(json.dumps(results, indent=2), encoding="utf-8")
-        failures = [entry for entry in results if not 200 <= entry["status"] < 400]
         if failures:
             raise SystemExit(f"{len(failures)} external checks failed")
