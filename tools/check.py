@@ -9,6 +9,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -173,6 +174,20 @@ def probe(url):
             return {**result, "status": 0, "error": str(error)}
 
 
+def reviewed_profile(entry, now):
+    """Manual review for the V4.1.1 release, valid only on 30 Dec in Brasília."""
+    if entry["url"] != "https://substack.com/@gentenobalanco" or entry["status"] != 403:
+        return False
+    if now.astimezone(timezone(timedelta(hours=-3))).date().isoformat() != "2026-12-30":
+        return False
+    approved = {
+        "home-pt.html": "ccd6ad3f00f09c9031392438e003d9b87037838eaa0c1c07a0aedaa3eb209278",
+        "home-en.html": "7eaec3e00e6fba39c8f44bca2ed4d1f22ad46765f2e2cefb9b3e6a65096743a5",
+    }
+    return all(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+               for name, digest in approved.items())
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
@@ -183,11 +198,18 @@ if __name__ == "__main__":
     if arguments.external:
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
             results = list(pool.map(probe, sorted(links)))
+        failures = []
+        checked_at = datetime.now(timezone.utc)
         for entry in results:
+            if reviewed_profile(entry, checked_at):
+                entry["review"] = "V4.1.1: profile manually verified on 2026-12-30 (Brasilia)"
+                print("::warning::Substack @gentenobalanco returned HTTP 403. "
+                      "Manual verification for V4.1.1 expires at midnight in Brasilia on Dec 31.")
+            elif not 200 <= entry["status"] < 400:
+                failures.append(entry)
             print(f'{entry["status"]} {entry["url"]}')
         if arguments.report:
             arguments.report.parent.mkdir(parents=True, exist_ok=True)
             arguments.report.write_text(json.dumps(results, indent=2), encoding="utf-8")
-        failures = [entry for entry in results if not 200 <= entry["status"] < 400]
         if failures:
             raise SystemExit(f"{len(failures)} external checks failed")
