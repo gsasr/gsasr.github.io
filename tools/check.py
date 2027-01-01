@@ -175,14 +175,14 @@ def probe(url):
 
 
 def reviewed_profile(entry, now):
-    """Manual review for the V4.1.1 release, valid only on 30 Dec in Brasília."""
+    """Manual review for the portrait update, valid only on 1 Jan 2027 in Brasília."""
     if entry["url"] != "https://substack.com/@gentenobalanco" or entry["status"] != 403:
         return False
-    if now.astimezone(timezone(timedelta(hours=-3))).date().isoformat() != "2026-12-30":
+    if now.astimezone(timezone(timedelta(hours=-3))).date().isoformat() != "2027-01-01":
         return False
     approved = {
-        "home-pt.html": "ccd6ad3f00f09c9031392438e003d9b87037838eaa0c1c07a0aedaa3eb209278",
-        "home-en.html": "7eaec3e00e6fba39c8f44bca2ed4d1f22ad46765f2e2cefb9b3e6a65096743a5",
+        "home-pt.html": "2dd1f31f35fd46a9505741ad9d9b5b1ad61b61f649db0d87cfe0420af831c293",
+        "home-en.html": "6d83c0bec5c0391855e0d9ca31617bf219a9d5f55b272f2daf6d44d71865dd79",
     }
     return all(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
                for name, digest in approved.items())
@@ -202,9 +202,9 @@ if __name__ == "__main__":
         checked_at = datetime.now(timezone.utc)
         for entry in results:
             if reviewed_profile(entry, checked_at):
-                entry["review"] = "V4.1.1: profile manually verified on 2026-12-30 (Brasilia)"
+                entry["review"] = "Portrait update: signed-in profile manually verified on 2027-01-01 (Brasilia)"
                 print("::warning::Substack @gentenobalanco returned HTTP 403. "
-                      "Manual verification for V4.1.1 expires at midnight in Brasilia on Dec 31.")
+                      "Manual verification for the portrait update expires on Jan 2, 2027 at 00:00 Brasilia time.")
             elif not 200 <= entry["status"] < 400:
                 failures.append(entry)
             print(f'{entry["status"]} {entry["url"]}')
